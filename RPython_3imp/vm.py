@@ -99,7 +99,7 @@ class VM(object):
                 n = ops[pc + 1]
                 free = [None] * n
                 for i in range(n):
-                    free[i] = self.stack[s - n + i]
+                    free[i] = self.stack[s - n + i] #自由変数の値をスタックからコピー
                 a = W_Closure(pc + 4, ops[pc + 2], free)
                 s -= n
                 pc = ops[pc + 3]
@@ -167,8 +167,8 @@ class VM(object):
                 if isinstance(proc, W_Closure):
                     if proc.nparams != n:
                         raise SchemeError()
-                    f = s - n
-                    c = proc
+                    f = s - n#積んだ変数の位置
+                    c = proc#呼ばれるクロージャ
                     newpc = proc.body
                 elif isinstance(proc, W_Functional):
                     if proc.nparams != n:

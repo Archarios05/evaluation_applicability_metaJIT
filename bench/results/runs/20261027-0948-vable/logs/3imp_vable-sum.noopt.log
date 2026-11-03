@@ -1,0 +1,1448 @@
+[3da630a8d] {jit-tracing
+JIT starting (x86)
+4: frame 15
+6: refer-global 11 ; zero?
+8: argument
+9: refer 0 0
+12: argument
+13: apply 1
+15: test 21
+21: refer-global 0 ; +
+23: argument
+24: refer 0 0
+27: argument
+28: frame 50
+30: refer-global 22 ; sum
+32: argument
+33: frame 47
+35: refer-global 1 ; -
+37: argument
+38: refer 0 0
+41: argument
+42: constant 1 ; 1
+44: argument
+45: apply 2
+47: argument
+48: apply 1
+4: frame 15
+6: refer-global 11 ; zero?
+8: argument
+9: refer 0 0
+12: argument
+13: apply 1
+15: test 21
+21: refer-global 0 ; +
+23: argument
+24: refer 0 0
+27: argument
+28: frame 50
+30: refer-global 22 ; sum
+32: argument
+33: frame 47
+35: refer-global 1 ; -
+37: argument
+38: refer 0 0
+41: argument
+42: constant 1 ; 1
+44: argument
+45: apply 2
+47: argument
+48: apply 1
+4: frame 15
+6: refer-global 11 ; zero?
+8: argument
+9: refer 0 0
+12: argument
+13: apply 1
+15: test 21
+21: refer-global 0 ; +
+23: argument
+24: refer 0 0
+27: argument
+28: frame 50
+30: refer-global 22 ; sum
+32: argument
+33: frame 47
+35: refer-global 1 ; -
+37: argument
+38: refer 0 0
+41: argument
+42: constant 1 ; 1
+44: argument
+45: apply 2
+47: argument
+48: apply 1
+4: frame 15
+6: refer-global 11 ; zero?
+8: argument
+9: refer 0 0
+12: argument
+13: apply 1
+15: test 21
+21: refer-global 0 ; +
+23: argument
+24: refer 0 0
+27: argument
+28: frame 50
+30: refer-global 22 ; sum
+32: argument
+33: frame 47
+35: refer-global 1 ; -
+37: argument
+38: refer 0 0
+41: argument
+42: constant 1 ; 1
+44: argument
+45: apply 2
+47: argument
+48: apply 1
+4: frame 15
+6: refer-global 11 ; zero?
+8: argument
+9: refer 0 0
+12: argument
+13: apply 1
+15: test 21
+21: refer-global 0 ; +
+23: argument
+24: refer 0 0
+27: argument
+28: frame 50
+30: refer-global 22 ; sum
+32: argument
+33: frame 47
+35: refer-global 1 ; -
+37: argument
+38: refer 0 0
+41: argument
+42: constant 1 ; 1
+44: argument
+45: apply 2
+47: argument
+48: apply 1
+4: frame 15
+6: refer-global 11 ; zero?
+8: argument
+9: refer 0 0
+12: argument
+13: apply 1
+15: test 21
+21: refer-global 0 ; +
+23: argument
+24: refer 0 0
+27: argument
+28: frame 50
+30: refer-global 22 ; sum
+32: argument
+33: frame 47
+35: refer-global 1 ; -
+37: argument
+38: refer 0 0
+41: argument
+42: constant 1 ; 1
+44: argument
+45: apply 2
+47: argument
+48: apply 1
+4: frame 15
+6: refer-global 11 ; zero?
+8: argument
+9: refer 0 0
+12: argument
+13: apply 1
+15: test 21
+21: refer-global 0 ; +
+23: argument
+24: refer 0 0
+27: argument
+28: frame 50
+30: refer-global 22 ; sum
+32: argument
+33: frame 47
+35: refer-global 1 ; -
+37: argument
+38: refer 0 0
+41: argument
+42: constant 1 ; 1
+44: argument
+45: apply 2
+47: argument
+48: apply 1
+4: frame 15
+6: refer-global 11 ; zero?
+8: argument
+9: refer 0 0
+12: argument
+13: apply 1
+15: test 21
+21: refer-global 0 ; +
+23: argument
+24: refer 0 0
+27: argument
+28: frame 50
+30: refer-global 22 ; sum
+32: argument
+33: frame 47
+35: refer-global 1 ; -
+37: argument
+38: refer 0 0
+41: argument
+42: constant 1 ; 1
+44: argument
+45: apply 2
+47: argument
+48: apply 1
+recursive function (not inlined): 4: frame 15
+[3da93d9f1] {jit-log-noopt
+# Traced loop or bridge with 875 ops
+[i0, i1, p2, p3, p4, p5, p6, p7, p8, p9, p10, p11, p12, p13, p14, p15]
+debug_merge_point(0, 0, '4: frame 15')
+guard_value(i1, 2)
+guard_value(i0, 1)
+p18 = new_with_vtable(descr=<SizeDescr 32>)
+setfield_gc(p18, 15, descr=<FieldS RPython_3imp_vable.value.W_Frame.inst_ret 24 pure>)
+setfield_gc(p18, 1, descr=<FieldS RPython_3imp_vable.value.W_Frame.inst_fp 16 pure>)
+setfield_gc(p18, p3, descr=<FieldP RPython_3imp_vable.value.W_Frame.inst_closure 8 pure>)
+debug_merge_point(0, 0, '6: refer-global 11 ; zero?')
+p21 = getfield_gc_r(p5, descr=<FieldP RPython_3imp_vable.vm.VM.inst_globals_w 16>)
+p23 = getarrayitem_gc_r(p21, 11, descr=<ArrayP 8>)
+i25 = instance_ptr_eq(p23, ConstPtr(ptr24))
+guard_false(i25)
+debug_merge_point(0, 0, '8: argument')
+debug_merge_point(0, 0, '9: refer 0 0')
+debug_merge_point(0, 0, '12: argument')
+debug_merge_point(0, 0, '13: apply 1')
+guard_nonnull(p23)
+guard_class(p23, ConstClass(W_Primitive))
+i27 = getfield_gc_i(p23, descr=<FieldS RPython_3imp_vable.value.W_Primitive.inst_pid 24 pure>)
+i29 = int_eq(i27, 21)
+guard_false(i29)
+i30 = getfield_gc_i(p23, descr=<FieldS RPython_3imp_vable.value.W_Primitive.inst_arity 8 pure>)
+i32 = int_ne(i30, 1)
+guard_false(i32)
+guard_value(i27, 11)
+guard_nonnull(p7)
+guard_class(p7, ConstClass(W_Int))
+i35 = getfield_gc_i(p7, descr=<FieldS RPython_3imp_vable.value.W_Int.inst_value 8 pure>)
+i36 = int_is_zero(i35)
+guard_false(i36)
+debug_merge_point(0, 0, '15: test 21')
+debug_merge_point(0, 0, '21: refer-global 0 ; +')
+p38 = getarrayitem_gc_r(p21, 0, descr=<ArrayP 8>)
+i40 = instance_ptr_eq(p38, ConstPtr(ptr39))
+guard_false(i40)
+debug_merge_point(0, 0, '23: argument')
+debug_merge_point(0, 0, '24: refer 0 0')
+debug_merge_point(0, 0, '27: argument')
+debug_merge_point(0, 0, '28: frame 50')
+p41 = new_with_vtable(descr=<SizeDescr 32>)
+setfield_gc(p41, 50, descr=<FieldS RPython_3imp_vable.value.W_Frame.inst_ret 24 pure>)
+setfield_gc(p41, 1, descr=<FieldS RPython_3imp_vable.value.W_Frame.inst_fp 16 pure>)
+setfield_gc(p41, p3, descr=<FieldP RPython_3imp_vable.value.W_Frame.inst_closure 8 pure>)
+debug_merge_point(0, 0, '30: refer-global 22 ; sum')
+p45 = getarrayitem_gc_r(p21, 22, descr=<ArrayP 8>)
+i47 = instance_ptr_eq(p45, ConstPtr(ptr46))
+guard_false(i47)
+debug_merge_point(0, 0, '32: argument')
+debug_merge_point(0, 0, '33: frame 47')
+p48 = new_with_vtable(descr=<SizeDescr 32>)
+setfield_gc(p48, 47, descr=<FieldS RPython_3imp_vable.value.W_Frame.inst_ret 24 pure>)
+setfield_gc(p48, 1, descr=<FieldS RPython_3imp_vable.value.W_Frame.inst_fp 16 pure>)
+setfield_gc(p48, p3, descr=<FieldP RPython_3imp_vable.value.W_Frame.inst_closure 8 pure>)
+debug_merge_point(0, 0, '35: refer-global 1 ; -')
+p52 = getarrayitem_gc_r(p21, 1, descr=<ArrayP 8>)
+i54 = instance_ptr_eq(p52, ConstPtr(ptr53))
+guard_false(i54)
+debug_merge_point(0, 0, '37: argument')
+debug_merge_point(0, 0, '38: refer 0 0')
+debug_merge_point(0, 0, '41: argument')
+debug_merge_point(0, 0, '42: constant 1 ; 1')
+debug_merge_point(0, 0, '44: argument')
+debug_merge_point(0, 0, '45: apply 2')
+guard_nonnull(p52)
+guard_class(p52, ConstClass(W_Primitive))
+i56 = getfield_gc_i(p52, descr=<FieldS RPython_3imp_vable.value.W_Primitive.inst_pid 24 pure>)
+i58 = int_eq(i56, 21)
+guard_false(i58)
+i59 = getfield_gc_i(p52, descr=<FieldS RPython_3imp_vable.value.W_Primitive.inst_arity 8 pure>)
+i61 = int_ne(i59, 2)
+guard_false(i61)
+i63 = int_eq(i56, 11)
+guard_false(i63)
+i65 = int_eq(i56, 12)
+guard_false(i65)
+i67 = int_eq(i56, 13)
+guard_false(i67)
+i69 = int_eq(i56, 14)
+guard_false(i69)
+i71 = int_eq(i56, 15)
+guard_false(i71)
+i73 = int_eq(i56, 16)
+guard_false(i73)
+i75 = int_eq(i56, 17)
+guard_false(i75)
+i77 = int_eq(i56, 18)
+guard_false(i77)
+i79 = int_eq(i56, 19)
+guard_false(i79)
+i81 = int_eq(i56, 20)
+guard_false(i81)
+i83 = int_le(i56, 5)
+guard_true(i83)
+guard_value(i56, 1)
+i86 = int_sub_ovf(i35, 1)
+guard_no_overflow()
+p87 = new_with_vtable(descr=<SizeDescr 16>)
+setfield_gc(p87, i86, descr=<FieldS RPython_3imp_vable.value.W_Int.inst_value 8 pure>)
+debug_merge_point(0, 0, '47: argument')
+debug_merge_point(0, 0, '48: apply 1')
+guard_nonnull(p45)
+guard_class(p45, ConstClass(W_Closure))
+i89 = getfield_gc_i(p45, descr=<FieldS RPython_3imp_vable.value.W_Closure.inst_nparams 24 pure>)
+i91 = int_ne(i89, 1)
+guard_false(i91)
+p92 = new_with_vtable(descr=<SizeDescr 32>)
+p94 = new_array_clear(10, descr=<ArrayP 8>)
+setfield_gc(p92, p94, descr=<FieldP RPython_3imp_vable.vm.Frame.inst_slots 16>)
+setfield_gc(p92, 1, descr=<FieldU RPython_3imp_vable.vm.Frame.inst_live 24>)
+setarrayitem_gc(p94, 0, p45, descr=<ArrayP 8>)
+setarrayitem_gc(p94, 1, p87, descr=<ArrayP 8>)
+i98 = getfield_gc_i(p45, descr=<FieldS RPython_3imp_vable.value.W_Closure.inst_body 8 pure>)
+p99 = getfield_gc_r(p5, descr=<FieldP RPython_3imp_vable.vm.VM.inst_code 8>)
+guard_value(i98, 4)
+guard_value(p99, ConstPtr(ptr101))
+enter_portal_frame(0, 0)
+debug_merge_point(1, 1, '4: frame 15')
+p104 = new_with_vtable(descr=<SizeDescr 32>)
+setfield_gc(p104, 15, descr=<FieldS RPython_3imp_vable.value.W_Frame.inst_ret 24 pure>)
+setfield_gc(p104, 1, descr=<FieldS RPython_3imp_vable.value.W_Frame.inst_fp 16 pure>)
+setfield_gc(p104, p45, descr=<FieldP RPython_3imp_vable.value.W_Frame.inst_closure 8 pure>)
+setarrayitem_gc(p94, 2, p104, descr=<ArrayP 8>)
+debug_merge_point(1, 1, '6: refer-global 11 ; zero?')
+i109 = instance_ptr_eq(p23, ConstPtr(ptr108))
+guard_false(i109)
+debug_merge_point(1, 1, '8: argument')
+setarrayitem_gc(p94, 3, p23, descr=<ArrayP 8>)
+debug_merge_point(1, 1, '9: refer 0 0')
+debug_merge_point(1, 1, '12: argument')
+setarrayitem_gc(p94, 4, p87, descr=<ArrayP 8>)
+debug_merge_point(1, 1, '13: apply 1')
+i113 = int_ne(i30, 1)
+guard_false(i113)
+i114 = int_is_zero(i86)
+guard_false(i114)
+debug_merge_point(1, 1, '15: test 21')
+debug_merge_point(1, 1, '21: refer-global 0 ; +')
+p116 = getarrayitem_gc_r(p21, 0, descr=<ArrayP 8>)
+i118 = instance_ptr_eq(p116, ConstPtr(ptr117))
+guard_false(i118)
+debug_merge_point(1, 1, '23: argument')
+setarrayitem_gc(p94, 2, p116, descr=<ArrayP 8>)
+debug_merge_point(1, 1, '24: refer 0 0')
+debug_merge_point(1, 1, '27: argument')
+setarrayitem_gc(p94, 3, p87, descr=<ArrayP 8>)
+debug_merge_point(1, 1, '28: frame 50')
+p121 = new_with_vtable(descr=<SizeDescr 32>)
+setfield_gc(p121, 50, descr=<FieldS RPython_3imp_vable.value.W_Frame.inst_ret 24 pure>)
+setfield_gc(p121, 1, descr=<FieldS RPython_3imp_vable.value.W_Frame.inst_fp 16 pure>)
+setfield_gc(p121, p45, descr=<FieldP RPython_3imp_vable.value.W_Frame.inst_closure 8 pure>)
+setarrayitem_gc(p94, 4, p121, descr=<ArrayP 8>)
+debug_merge_point(1, 1, '30: refer-global 22 ; sum')
+i126 = instance_ptr_eq(p45, ConstPtr(ptr125))
+guard_false(i126)
+debug_merge_point(1, 1, '32: argument')
+setarrayitem_gc(p94, 5, p45, descr=<ArrayP 8>)
+debug_merge_point(1, 1, '33: frame 47')
+p128 = new_with_vtable(descr=<SizeDescr 32>)
+setfield_gc(p128, 47, descr=<FieldS RPython_3imp_vable.value.W_Frame.inst_ret 24 pure>)
+setfield_gc(p128, 1, descr=<FieldS RPython_3imp_vable.value.W_Frame.inst_fp 16 pure>)
+setfield_gc(p128, p45, descr=<FieldP RPython_3imp_vable.value.W_Frame.inst_closure 8 pure>)
+setarrayitem_gc(p94, 6, p128, descr=<ArrayP 8>)
+debug_merge_point(1, 1, '35: refer-global 1 ; -')
+p133 = getarrayitem_gc_r(p21, 1, descr=<ArrayP 8>)
+i135 = instance_ptr_eq(p133, ConstPtr(ptr134))
+guard_false(i135)
+debug_merge_point(1, 1, '37: argument')
+setarrayitem_gc(p94, 7, p133, descr=<ArrayP 8>)
+debug_merge_point(1, 1, '38: refer 0 0')
+debug_merge_point(1, 1, '41: argument')
+setarrayitem_gc(p94, 8, p87, descr=<ArrayP 8>)
+debug_merge_point(1, 1, '42: constant 1 ; 1')
+debug_merge_point(1, 1, '44: argument')
+setarrayitem_gc(p94, 9, ConstPtr(ptr139), descr=<ArrayP 8>)
+debug_merge_point(1, 1, '45: apply 2')
+guard_nonnull(p133)
+guard_class(p133, ConstClass(W_Primitive))
+i141 = getfield_gc_i(p133, descr=<FieldS RPython_3imp_vable.value.W_Primitive.inst_pid 24 pure>)
+i143 = int_eq(i141, 21)
+guard_false(i143)
+i144 = getfield_gc_i(p133, descr=<FieldS RPython_3imp_vable.value.W_Primitive.inst_arity 8 pure>)
+i146 = int_ne(i144, 2)
+guard_false(i146)
+i148 = int_eq(i141, 11)
+guard_false(i148)
+i150 = int_eq(i141, 12)
+guard_false(i150)
+i152 = int_eq(i141, 13)
+guard_false(i152)
+i154 = int_eq(i141, 14)
+guard_false(i154)
+i156 = int_eq(i141, 15)
+guard_false(i156)
+i158 = int_eq(i141, 16)
+guard_false(i158)
+i160 = int_eq(i141, 17)
+guard_false(i160)
+i162 = int_eq(i141, 18)
+guard_false(i162)
+i164 = int_eq(i141, 19)
+guard_false(i164)
+i166 = int_eq(i141, 20)
+guard_false(i166)
+i168 = int_le(i141, 5)
+guard_true(i168)
+guard_value(i141, 1)
+i171 = int_sub_ovf(i86, 1)
+guard_no_overflow()
+p172 = new_with_vtable(descr=<SizeDescr 16>)
+setfield_gc(p172, i171, descr=<FieldS RPython_3imp_vable.value.W_Int.inst_value 8 pure>)
+debug_merge_point(1, 1, '47: argument')
+setarrayitem_gc(p94, 6, p172, descr=<ArrayP 8>)
+debug_merge_point(1, 1, '48: apply 1')
+i175 = int_ne(i89, 1)
+guard_false(i175)
+p176 = new_with_vtable(descr=<SizeDescr 32>)
+p178 = new_array_clear(10, descr=<ArrayP 8>)
+setfield_gc(p176, p178, descr=<FieldP RPython_3imp_vable.vm.Frame.inst_slots 16>)
+setfield_gc(p176, 1, descr=<FieldU RPython_3imp_vable.vm.Frame.inst_live 24>)
+setarrayitem_gc(p178, 0, p45, descr=<ArrayP 8>)
+setarrayitem_gc(p178, 1, p172, descr=<ArrayP 8>)
+enter_portal_frame(0, 0)
+debug_merge_point(2, 2, '4: frame 15')
+p184 = new_with_vtable(descr=<SizeDescr 32>)
+setfield_gc(p184, 15, descr=<FieldS RPython_3imp_vable.value.W_Frame.inst_ret 24 pure>)
+setfield_gc(p184, 1, descr=<FieldS RPython_3imp_vable.value.W_Frame.inst_fp 16 pure>)
+setfield_gc(p184, p45, descr=<FieldP RPython_3imp_vable.value.W_Frame.inst_closure 8 pure>)
+setarrayitem_gc(p178, 2, p184, descr=<ArrayP 8>)
+debug_merge_point(2, 2, '6: refer-global 11 ; zero?')
+i189 = instance_ptr_eq(p23, ConstPtr(ptr188))
+guard_false(i189)
+debug_merge_point(2, 2, '8: argument')
+setarrayitem_gc(p178, 3, p23, descr=<ArrayP 8>)
+debug_merge_point(2, 2, '9: refer 0 0')
+debug_merge_point(2, 2, '12: argument')
+setarrayitem_gc(p178, 4, p172, descr=<ArrayP 8>)
+debug_merge_point(2, 2, '13: apply 1')
+i193 = int_ne(i30, 1)
+guard_false(i193)
+i194 = int_is_zero(i171)
+guard_false(i194)
+debug_merge_point(2, 2, '15: test 21')
+debug_merge_point(2, 2, '21: refer-global 0 ; +')
+p196 = getarrayitem_gc_r(p21, 0, descr=<ArrayP 8>)
+i198 = instance_ptr_eq(p196, ConstPtr(ptr197))
+guard_false(i198)
+debug_merge_point(2, 2, '23: argument')
+setarrayitem_gc(p178, 2, p196, descr=<ArrayP 8>)
+debug_merge_point(2, 2, '24: refer 0 0')
+debug_merge_point(2, 2, '27: argument')
+setarrayitem_gc(p178, 3, p172, descr=<ArrayP 8>)
+debug_merge_point(2, 2, '28: frame 50')
+p201 = new_with_vtable(descr=<SizeDescr 32>)
+setfield_gc(p201, 50, descr=<FieldS RPython_3imp_vable.value.W_Frame.inst_ret 24 pure>)
+setfield_gc(p201, 1, descr=<FieldS RPython_3imp_vable.value.W_Frame.inst_fp 16 pure>)
+setfield_gc(p201, p45, descr=<FieldP RPython_3imp_vable.value.W_Frame.inst_closure 8 pure>)
+setarrayitem_gc(p178, 4, p201, descr=<ArrayP 8>)
+debug_merge_point(2, 2, '30: refer-global 22 ; sum')
+i206 = instance_ptr_eq(p45, ConstPtr(ptr205))
+guard_false(i206)
+debug_merge_point(2, 2, '32: argument')
+setarrayitem_gc(p178, 5, p45, descr=<ArrayP 8>)
+debug_merge_point(2, 2, '33: frame 47')
+p208 = new_with_vtable(descr=<SizeDescr 32>)
+setfield_gc(p208, 47, descr=<FieldS RPython_3imp_vable.value.W_Frame.inst_ret 24 pure>)
+setfield_gc(p208, 1, descr=<FieldS RPython_3imp_vable.value.W_Frame.inst_fp 16 pure>)
+setfield_gc(p208, p45, descr=<FieldP RPython_3imp_vable.value.W_Frame.inst_closure 8 pure>)
+setarrayitem_gc(p178, 6, p208, descr=<ArrayP 8>)
+debug_merge_point(2, 2, '35: refer-global 1 ; -')
+p213 = getarrayitem_gc_r(p21, 1, descr=<ArrayP 8>)
+i215 = instance_ptr_eq(p213, ConstPtr(ptr214))
+guard_false(i215)
+debug_merge_point(2, 2, '37: argument')
+setarrayitem_gc(p178, 7, p213, descr=<ArrayP 8>)
+debug_merge_point(2, 2, '38: refer 0 0')
+debug_merge_point(2, 2, '41: argument')
+setarrayitem_gc(p178, 8, p172, descr=<ArrayP 8>)
+debug_merge_point(2, 2, '42: constant 1 ; 1')
+debug_merge_point(2, 2, '44: argument')
+setarrayitem_gc(p178, 9, ConstPtr(ptr219), descr=<ArrayP 8>)
+debug_merge_point(2, 2, '45: apply 2')
+guard_nonnull(p213)
+guard_class(p213, ConstClass(W_Primitive))
+i221 = getfield_gc_i(p213, descr=<FieldS RPython_3imp_vable.value.W_Primitive.inst_pid 24 pure>)
+i223 = int_eq(i221, 21)
+guard_false(i223)
+i224 = getfield_gc_i(p213, descr=<FieldS RPython_3imp_vable.value.W_Primitive.inst_arity 8 pure>)
+i226 = int_ne(i224, 2)
+guard_false(i226)
+i228 = int_eq(i221, 11)
+guard_false(i228)
+i230 = int_eq(i221, 12)
+guard_false(i230)
+i232 = int_eq(i221, 13)
+guard_false(i232)
+i234 = int_eq(i221, 14)
+guard_false(i234)
+i236 = int_eq(i221, 15)
+guard_false(i236)
+i238 = int_eq(i221, 16)
+guard_false(i238)
+i240 = int_eq(i221, 17)
+guard_false(i240)
+i242 = int_eq(i221, 18)
+guard_false(i242)
+i244 = int_eq(i221, 19)
+guard_false(i244)
+i246 = int_eq(i221, 20)
+guard_false(i246)
+i248 = int_le(i221, 5)
+guard_true(i248)
+guard_value(i221, 1)
+i251 = int_sub_ovf(i171, 1)
+guard_no_overflow()
+p252 = new_with_vtable(descr=<SizeDescr 16>)
+setfield_gc(p252, i251, descr=<FieldS RPython_3imp_vable.value.W_Int.inst_value 8 pure>)
+debug_merge_point(2, 2, '47: argument')
+setarrayitem_gc(p178, 6, p252, descr=<ArrayP 8>)
+debug_merge_point(2, 2, '48: apply 1')
+i255 = int_ne(i89, 1)
+guard_false(i255)
+p256 = new_with_vtable(descr=<SizeDescr 32>)
+p258 = new_array_clear(10, descr=<ArrayP 8>)
+setfield_gc(p256, p258, descr=<FieldP RPython_3imp_vable.vm.Frame.inst_slots 16>)
+setfield_gc(p256, 1, descr=<FieldU RPython_3imp_vable.vm.Frame.inst_live 24>)
+setarrayitem_gc(p258, 0, p45, descr=<ArrayP 8>)
+setarrayitem_gc(p258, 1, p252, descr=<ArrayP 8>)
+enter_portal_frame(0, 0)
+debug_merge_point(3, 3, '4: frame 15')
+p264 = new_with_vtable(descr=<SizeDescr 32>)
+setfield_gc(p264, 15, descr=<FieldS RPython_3imp_vable.value.W_Frame.inst_ret 24 pure>)
+setfield_gc(p264, 1, descr=<FieldS RPython_3imp_vable.value.W_Frame.inst_fp 16 pure>)
+setfield_gc(p264, p45, descr=<FieldP RPython_3imp_vable.value.W_Frame.inst_closure 8 pure>)
+setarrayitem_gc(p258, 2, p264, descr=<ArrayP 8>)
+debug_merge_point(3, 3, '6: refer-global 11 ; zero?')
+i269 = instance_ptr_eq(p23, ConstPtr(ptr268))
+guard_false(i269)
+debug_merge_point(3, 3, '8: argument')
+setarrayitem_gc(p258, 3, p23, descr=<ArrayP 8>)
+debug_merge_point(3, 3, '9: refer 0 0')
+debug_merge_point(3, 3, '12: argument')
+setarrayitem_gc(p258, 4, p252, descr=<ArrayP 8>)
+debug_merge_point(3, 3, '13: apply 1')
+i273 = int_ne(i30, 1)
+guard_false(i273)
+i274 = int_is_zero(i251)
+guard_false(i274)
+debug_merge_point(3, 3, '15: test 21')
+debug_merge_point(3, 3, '21: refer-global 0 ; +')
+p276 = getarrayitem_gc_r(p21, 0, descr=<ArrayP 8>)
+i278 = instance_ptr_eq(p276, ConstPtr(ptr277))
+guard_false(i278)
+debug_merge_point(3, 3, '23: argument')
+setarrayitem_gc(p258, 2, p276, descr=<ArrayP 8>)
+debug_merge_point(3, 3, '24: refer 0 0')
+debug_merge_point(3, 3, '27: argument')
+setarrayitem_gc(p258, 3, p252, descr=<ArrayP 8>)
+debug_merge_point(3, 3, '28: frame 50')
+p281 = new_with_vtable(descr=<SizeDescr 32>)
+setfield_gc(p281, 50, descr=<FieldS RPython_3imp_vable.value.W_Frame.inst_ret 24 pure>)
+setfield_gc(p281, 1, descr=<FieldS RPython_3imp_vable.value.W_Frame.inst_fp 16 pure>)
+setfield_gc(p281, p45, descr=<FieldP RPython_3imp_vable.value.W_Frame.inst_closure 8 pure>)
+setarrayitem_gc(p258, 4, p281, descr=<ArrayP 8>)
+debug_merge_point(3, 3, '30: refer-global 22 ; sum')
+i286 = instance_ptr_eq(p45, ConstPtr(ptr285))
+guard_false(i286)
+debug_merge_point(3, 3, '32: argument')
+setarrayitem_gc(p258, 5, p45, descr=<ArrayP 8>)
+debug_merge_point(3, 3, '33: frame 47')
+p288 = new_with_vtable(descr=<SizeDescr 32>)
+setfield_gc(p288, 47, descr=<FieldS RPython_3imp_vable.value.W_Frame.inst_ret 24 pure>)
+setfield_gc(p288, 1, descr=<FieldS RPython_3imp_vable.value.W_Frame.inst_fp 16 pure>)
+setfield_gc(p288, p45, descr=<FieldP RPython_3imp_vable.value.W_Frame.inst_closure 8 pure>)
+setarrayitem_gc(p258, 6, p288, descr=<ArrayP 8>)
+debug_merge_point(3, 3, '35: refer-global 1 ; -')
+p293 = getarrayitem_gc_r(p21, 1, descr=<ArrayP 8>)
+i295 = instance_ptr_eq(p293, ConstPtr(ptr294))
+guard_false(i295)
+debug_merge_point(3, 3, '37: argument')
+setarrayitem_gc(p258, 7, p293, descr=<ArrayP 8>)
+debug_merge_point(3, 3, '38: refer 0 0')
+debug_merge_point(3, 3, '41: argument')
+setarrayitem_gc(p258, 8, p252, descr=<ArrayP 8>)
+debug_merge_point(3, 3, '42: constant 1 ; 1')
+debug_merge_point(3, 3, '44: argument')
+setarrayitem_gc(p258, 9, ConstPtr(ptr299), descr=<ArrayP 8>)
+debug_merge_point(3, 3, '45: apply 2')
+guard_nonnull(p293)
+guard_class(p293, ConstClass(W_Primitive))
+i301 = getfield_gc_i(p293, descr=<FieldS RPython_3imp_vable.value.W_Primitive.inst_pid 24 pure>)
+i303 = int_eq(i301, 21)
+guard_false(i303)
+i304 = getfield_gc_i(p293, descr=<FieldS RPython_3imp_vable.value.W_Primitive.inst_arity 8 pure>)
+i306 = int_ne(i304, 2)
+guard_false(i306)
+i308 = int_eq(i301, 11)
+guard_false(i308)
+i310 = int_eq(i301, 12)
+guard_false(i310)
+i312 = int_eq(i301, 13)
+guard_false(i312)
+i314 = int_eq(i301, 14)
+guard_false(i314)
+i316 = int_eq(i301, 15)
+guard_false(i316)
+i318 = int_eq(i301, 16)
+guard_false(i318)
+i320 = int_eq(i301, 17)
+guard_false(i320)
+i322 = int_eq(i301, 18)
+guard_false(i322)
+i324 = int_eq(i301, 19)
+guard_false(i324)
+i326 = int_eq(i301, 20)
+guard_false(i326)
+i328 = int_le(i301, 5)
+guard_true(i328)
+guard_value(i301, 1)
+i331 = int_sub_ovf(i251, 1)
+guard_no_overflow()
+p332 = new_with_vtable(descr=<SizeDescr 16>)
+setfield_gc(p332, i331, descr=<FieldS RPython_3imp_vable.value.W_Int.inst_value 8 pure>)
+debug_merge_point(3, 3, '47: argument')
+setarrayitem_gc(p258, 6, p332, descr=<ArrayP 8>)
+debug_merge_point(3, 3, '48: apply 1')
+i335 = int_ne(i89, 1)
+guard_false(i335)
+p336 = new_with_vtable(descr=<SizeDescr 32>)
+p338 = new_array_clear(10, descr=<ArrayP 8>)
+setfield_gc(p336, p338, descr=<FieldP RPython_3imp_vable.vm.Frame.inst_slots 16>)
+setfield_gc(p336, 1, descr=<FieldU RPython_3imp_vable.vm.Frame.inst_live 24>)
+setarrayitem_gc(p338, 0, p45, descr=<ArrayP 8>)
+setarrayitem_gc(p338, 1, p332, descr=<ArrayP 8>)
+enter_portal_frame(0, 0)
+debug_merge_point(4, 4, '4: frame 15')
+p344 = new_with_vtable(descr=<SizeDescr 32>)
+setfield_gc(p344, 15, descr=<FieldS RPython_3imp_vable.value.W_Frame.inst_ret 24 pure>)
+setfield_gc(p344, 1, descr=<FieldS RPython_3imp_vable.value.W_Frame.inst_fp 16 pure>)
+setfield_gc(p344, p45, descr=<FieldP RPython_3imp_vable.value.W_Frame.inst_closure 8 pure>)
+setarrayitem_gc(p338, 2, p344, descr=<ArrayP 8>)
+debug_merge_point(4, 4, '6: refer-global 11 ; zero?')
+i349 = instance_ptr_eq(p23, ConstPtr(ptr348))
+guard_false(i349)
+debug_merge_point(4, 4, '8: argument')
+setarrayitem_gc(p338, 3, p23, descr=<ArrayP 8>)
+debug_merge_point(4, 4, '9: refer 0 0')
+debug_merge_point(4, 4, '12: argument')
+setarrayitem_gc(p338, 4, p332, descr=<ArrayP 8>)
+debug_merge_point(4, 4, '13: apply 1')
+i353 = int_ne(i30, 1)
+guard_false(i353)
+i354 = int_is_zero(i331)
+guard_false(i354)
+debug_merge_point(4, 4, '15: test 21')
+debug_merge_point(4, 4, '21: refer-global 0 ; +')
+p356 = getarrayitem_gc_r(p21, 0, descr=<ArrayP 8>)
+i358 = instance_ptr_eq(p356, ConstPtr(ptr357))
+guard_false(i358)
+debug_merge_point(4, 4, '23: argument')
+setarrayitem_gc(p338, 2, p356, descr=<ArrayP 8>)
+debug_merge_point(4, 4, '24: refer 0 0')
+debug_merge_point(4, 4, '27: argument')
+setarrayitem_gc(p338, 3, p332, descr=<ArrayP 8>)
+debug_merge_point(4, 4, '28: frame 50')
+p361 = new_with_vtable(descr=<SizeDescr 32>)
+setfield_gc(p361, 50, descr=<FieldS RPython_3imp_vable.value.W_Frame.inst_ret 24 pure>)
+setfield_gc(p361, 1, descr=<FieldS RPython_3imp_vable.value.W_Frame.inst_fp 16 pure>)
+setfield_gc(p361, p45, descr=<FieldP RPython_3imp_vable.value.W_Frame.inst_closure 8 pure>)
+setarrayitem_gc(p338, 4, p361, descr=<ArrayP 8>)
+debug_merge_point(4, 4, '30: refer-global 22 ; sum')
+i366 = instance_ptr_eq(p45, ConstPtr(ptr365))
+guard_false(i366)
+debug_merge_point(4, 4, '32: argument')
+setarrayitem_gc(p338, 5, p45, descr=<ArrayP 8>)
+debug_merge_point(4, 4, '33: frame 47')
+p368 = new_with_vtable(descr=<SizeDescr 32>)
+setfield_gc(p368, 47, descr=<FieldS RPython_3imp_vable.value.W_Frame.inst_ret 24 pure>)
+setfield_gc(p368, 1, descr=<FieldS RPython_3imp_vable.value.W_Frame.inst_fp 16 pure>)
+setfield_gc(p368, p45, descr=<FieldP RPython_3imp_vable.value.W_Frame.inst_closure 8 pure>)
+setarrayitem_gc(p338, 6, p368, descr=<ArrayP 8>)
+debug_merge_point(4, 4, '35: refer-global 1 ; -')
+p373 = getarrayitem_gc_r(p21, 1, descr=<ArrayP 8>)
+i375 = instance_ptr_eq(p373, ConstPtr(ptr374))
+guard_false(i375)
+debug_merge_point(4, 4, '37: argument')
+setarrayitem_gc(p338, 7, p373, descr=<ArrayP 8>)
+debug_merge_point(4, 4, '38: refer 0 0')
+debug_merge_point(4, 4, '41: argument')
+setarrayitem_gc(p338, 8, p332, descr=<ArrayP 8>)
+debug_merge_point(4, 4, '42: constant 1 ; 1')
+debug_merge_point(4, 4, '44: argument')
+setarrayitem_gc(p338, 9, ConstPtr(ptr379), descr=<ArrayP 8>)
+debug_merge_point(4, 4, '45: apply 2')
+guard_nonnull(p373)
+guard_class(p373, ConstClass(W_Primitive))
+i381 = getfield_gc_i(p373, descr=<FieldS RPython_3imp_vable.value.W_Primitive.inst_pid 24 pure>)
+i383 = int_eq(i381, 21)
+guard_false(i383)
+i384 = getfield_gc_i(p373, descr=<FieldS RPython_3imp_vable.value.W_Primitive.inst_arity 8 pure>)
+i386 = int_ne(i384, 2)
+guard_false(i386)
+i388 = int_eq(i381, 11)
+guard_false(i388)
+i390 = int_eq(i381, 12)
+guard_false(i390)
+i392 = int_eq(i381, 13)
+guard_false(i392)
+i394 = int_eq(i381, 14)
+guard_false(i394)
+i396 = int_eq(i381, 15)
+guard_false(i396)
+i398 = int_eq(i381, 16)
+guard_false(i398)
+i400 = int_eq(i381, 17)
+guard_false(i400)
+i402 = int_eq(i381, 18)
+guard_false(i402)
+i404 = int_eq(i381, 19)
+guard_false(i404)
+i406 = int_eq(i381, 20)
+guard_false(i406)
+i408 = int_le(i381, 5)
+guard_true(i408)
+guard_value(i381, 1)
+i411 = int_sub_ovf(i331, 1)
+guard_no_overflow()
+p412 = new_with_vtable(descr=<SizeDescr 16>)
+setfield_gc(p412, i411, descr=<FieldS RPython_3imp_vable.value.W_Int.inst_value 8 pure>)
+debug_merge_point(4, 4, '47: argument')
+setarrayitem_gc(p338, 6, p412, descr=<ArrayP 8>)
+debug_merge_point(4, 4, '48: apply 1')
+i415 = int_ne(i89, 1)
+guard_false(i415)
+p416 = new_with_vtable(descr=<SizeDescr 32>)
+p418 = new_array_clear(10, descr=<ArrayP 8>)
+setfield_gc(p416, p418, descr=<FieldP RPython_3imp_vable.vm.Frame.inst_slots 16>)
+setfield_gc(p416, 1, descr=<FieldU RPython_3imp_vable.vm.Frame.inst_live 24>)
+setarrayitem_gc(p418, 0, p45, descr=<ArrayP 8>)
+setarrayitem_gc(p418, 1, p412, descr=<ArrayP 8>)
+enter_portal_frame(0, 0)
+debug_merge_point(5, 5, '4: frame 15')
+p424 = new_with_vtable(descr=<SizeDescr 32>)
+setfield_gc(p424, 15, descr=<FieldS RPython_3imp_vable.value.W_Frame.inst_ret 24 pure>)
+setfield_gc(p424, 1, descr=<FieldS RPython_3imp_vable.value.W_Frame.inst_fp 16 pure>)
+setfield_gc(p424, p45, descr=<FieldP RPython_3imp_vable.value.W_Frame.inst_closure 8 pure>)
+setarrayitem_gc(p418, 2, p424, descr=<ArrayP 8>)
+debug_merge_point(5, 5, '6: refer-global 11 ; zero?')
+i429 = instance_ptr_eq(p23, ConstPtr(ptr428))
+guard_false(i429)
+debug_merge_point(5, 5, '8: argument')
+setarrayitem_gc(p418, 3, p23, descr=<ArrayP 8>)
+debug_merge_point(5, 5, '9: refer 0 0')
+debug_merge_point(5, 5, '12: argument')
+setarrayitem_gc(p418, 4, p412, descr=<ArrayP 8>)
+debug_merge_point(5, 5, '13: apply 1')
+i433 = int_ne(i30, 1)
+guard_false(i433)
+i434 = int_is_zero(i411)
+guard_false(i434)
+debug_merge_point(5, 5, '15: test 21')
+debug_merge_point(5, 5, '21: refer-global 0 ; +')
+p436 = getarrayitem_gc_r(p21, 0, descr=<ArrayP 8>)
+i438 = instance_ptr_eq(p436, ConstPtr(ptr437))
+guard_false(i438)
+debug_merge_point(5, 5, '23: argument')
+setarrayitem_gc(p418, 2, p436, descr=<ArrayP 8>)
+debug_merge_point(5, 5, '24: refer 0 0')
+debug_merge_point(5, 5, '27: argument')
+setarrayitem_gc(p418, 3, p412, descr=<ArrayP 8>)
+debug_merge_point(5, 5, '28: frame 50')
+p441 = new_with_vtable(descr=<SizeDescr 32>)
+setfield_gc(p441, 50, descr=<FieldS RPython_3imp_vable.value.W_Frame.inst_ret 24 pure>)
+setfield_gc(p441, 1, descr=<FieldS RPython_3imp_vable.value.W_Frame.inst_fp 16 pure>)
+setfield_gc(p441, p45, descr=<FieldP RPython_3imp_vable.value.W_Frame.inst_closure 8 pure>)
+setarrayitem_gc(p418, 4, p441, descr=<ArrayP 8>)
+debug_merge_point(5, 5, '30: refer-global 22 ; sum')
+i446 = instance_ptr_eq(p45, ConstPtr(ptr445))
+guard_false(i446)
+debug_merge_point(5, 5, '32: argument')
+setarrayitem_gc(p418, 5, p45, descr=<ArrayP 8>)
+debug_merge_point(5, 5, '33: frame 47')
+p448 = new_with_vtable(descr=<SizeDescr 32>)
+setfield_gc(p448, 47, descr=<FieldS RPython_3imp_vable.value.W_Frame.inst_ret 24 pure>)
+setfield_gc(p448, 1, descr=<FieldS RPython_3imp_vable.value.W_Frame.inst_fp 16 pure>)
+setfield_gc(p448, p45, descr=<FieldP RPython_3imp_vable.value.W_Frame.inst_closure 8 pure>)
+setarrayitem_gc(p418, 6, p448, descr=<ArrayP 8>)
+debug_merge_point(5, 5, '35: refer-global 1 ; -')
+p453 = getarrayitem_gc_r(p21, 1, descr=<ArrayP 8>)
+i455 = instance_ptr_eq(p453, ConstPtr(ptr454))
+guard_false(i455)
+debug_merge_point(5, 5, '37: argument')
+setarrayitem_gc(p418, 7, p453, descr=<ArrayP 8>)
+debug_merge_point(5, 5, '38: refer 0 0')
+debug_merge_point(5, 5, '41: argument')
+setarrayitem_gc(p418, 8, p412, descr=<ArrayP 8>)
+debug_merge_point(5, 5, '42: constant 1 ; 1')
+debug_merge_point(5, 5, '44: argument')
+setarrayitem_gc(p418, 9, ConstPtr(ptr459), descr=<ArrayP 8>)
+debug_merge_point(5, 5, '45: apply 2')
+guard_nonnull(p453)
+guard_class(p453, ConstClass(W_Primitive))
+i461 = getfield_gc_i(p453, descr=<FieldS RPython_3imp_vable.value.W_Primitive.inst_pid 24 pure>)
+i463 = int_eq(i461, 21)
+guard_false(i463)
+i464 = getfield_gc_i(p453, descr=<FieldS RPython_3imp_vable.value.W_Primitive.inst_arity 8 pure>)
+i466 = int_ne(i464, 2)
+guard_false(i466)
+i468 = int_eq(i461, 11)
+guard_false(i468)
+i470 = int_eq(i461, 12)
+guard_false(i470)
+i472 = int_eq(i461, 13)
+guard_false(i472)
+i474 = int_eq(i461, 14)
+guard_false(i474)
+i476 = int_eq(i461, 15)
+guard_false(i476)
+i478 = int_eq(i461, 16)
+guard_false(i478)
+i480 = int_eq(i461, 17)
+guard_false(i480)
+i482 = int_eq(i461, 18)
+guard_false(i482)
+i484 = int_eq(i461, 19)
+guard_false(i484)
+i486 = int_eq(i461, 20)
+guard_false(i486)
+i488 = int_le(i461, 5)
+guard_true(i488)
+guard_value(i461, 1)
+i491 = int_sub_ovf(i411, 1)
+guard_no_overflow()
+p492 = new_with_vtable(descr=<SizeDescr 16>)
+setfield_gc(p492, i491, descr=<FieldS RPython_3imp_vable.value.W_Int.inst_value 8 pure>)
+debug_merge_point(5, 5, '47: argument')
+setarrayitem_gc(p418, 6, p492, descr=<ArrayP 8>)
+debug_merge_point(5, 5, '48: apply 1')
+i495 = int_ne(i89, 1)
+guard_false(i495)
+p496 = new_with_vtable(descr=<SizeDescr 32>)
+p498 = new_array_clear(10, descr=<ArrayP 8>)
+setfield_gc(p496, p498, descr=<FieldP RPython_3imp_vable.vm.Frame.inst_slots 16>)
+setfield_gc(p496, 1, descr=<FieldU RPython_3imp_vable.vm.Frame.inst_live 24>)
+setarrayitem_gc(p498, 0, p45, descr=<ArrayP 8>)
+setarrayitem_gc(p498, 1, p492, descr=<ArrayP 8>)
+enter_portal_frame(0, 0)
+debug_merge_point(6, 6, '4: frame 15')
+p504 = new_with_vtable(descr=<SizeDescr 32>)
+setfield_gc(p504, 15, descr=<FieldS RPython_3imp_vable.value.W_Frame.inst_ret 24 pure>)
+setfield_gc(p504, 1, descr=<FieldS RPython_3imp_vable.value.W_Frame.inst_fp 16 pure>)
+setfield_gc(p504, p45, descr=<FieldP RPython_3imp_vable.value.W_Frame.inst_closure 8 pure>)
+setarrayitem_gc(p498, 2, p504, descr=<ArrayP 8>)
+debug_merge_point(6, 6, '6: refer-global 11 ; zero?')
+i509 = instance_ptr_eq(p23, ConstPtr(ptr508))
+guard_false(i509)
+debug_merge_point(6, 6, '8: argument')
+setarrayitem_gc(p498, 3, p23, descr=<ArrayP 8>)
+debug_merge_point(6, 6, '9: refer 0 0')
+debug_merge_point(6, 6, '12: argument')
+setarrayitem_gc(p498, 4, p492, descr=<ArrayP 8>)
+debug_merge_point(6, 6, '13: apply 1')
+i513 = int_ne(i30, 1)
+guard_false(i513)
+i514 = int_is_zero(i491)
+guard_false(i514)
+debug_merge_point(6, 6, '15: test 21')
+debug_merge_point(6, 6, '21: refer-global 0 ; +')
+p516 = getarrayitem_gc_r(p21, 0, descr=<ArrayP 8>)
+i518 = instance_ptr_eq(p516, ConstPtr(ptr517))
+guard_false(i518)
+debug_merge_point(6, 6, '23: argument')
+setarrayitem_gc(p498, 2, p516, descr=<ArrayP 8>)
+debug_merge_point(6, 6, '24: refer 0 0')
+debug_merge_point(6, 6, '27: argument')
+setarrayitem_gc(p498, 3, p492, descr=<ArrayP 8>)
+debug_merge_point(6, 6, '28: frame 50')
+p521 = new_with_vtable(descr=<SizeDescr 32>)
+setfield_gc(p521, 50, descr=<FieldS RPython_3imp_vable.value.W_Frame.inst_ret 24 pure>)
+setfield_gc(p521, 1, descr=<FieldS RPython_3imp_vable.value.W_Frame.inst_fp 16 pure>)
+setfield_gc(p521, p45, descr=<FieldP RPython_3imp_vable.value.W_Frame.inst_closure 8 pure>)
+setarrayitem_gc(p498, 4, p521, descr=<ArrayP 8>)
+debug_merge_point(6, 6, '30: refer-global 22 ; sum')
+i526 = instance_ptr_eq(p45, ConstPtr(ptr525))
+guard_false(i526)
+debug_merge_point(6, 6, '32: argument')
+setarrayitem_gc(p498, 5, p45, descr=<ArrayP 8>)
+debug_merge_point(6, 6, '33: frame 47')
+p528 = new_with_vtable(descr=<SizeDescr 32>)
+setfield_gc(p528, 47, descr=<FieldS RPython_3imp_vable.value.W_Frame.inst_ret 24 pure>)
+setfield_gc(p528, 1, descr=<FieldS RPython_3imp_vable.value.W_Frame.inst_fp 16 pure>)
+setfield_gc(p528, p45, descr=<FieldP RPython_3imp_vable.value.W_Frame.inst_closure 8 pure>)
+setarrayitem_gc(p498, 6, p528, descr=<ArrayP 8>)
+debug_merge_point(6, 6, '35: refer-global 1 ; -')
+p533 = getarrayitem_gc_r(p21, 1, descr=<ArrayP 8>)
+i535 = instance_ptr_eq(p533, ConstPtr(ptr534))
+guard_false(i535)
+debug_merge_point(6, 6, '37: argument')
+setarrayitem_gc(p498, 7, p533, descr=<ArrayP 8>)
+debug_merge_point(6, 6, '38: refer 0 0')
+debug_merge_point(6, 6, '41: argument')
+setarrayitem_gc(p498, 8, p492, descr=<ArrayP 8>)
+debug_merge_point(6, 6, '42: constant 1 ; 1')
+debug_merge_point(6, 6, '44: argument')
+setarrayitem_gc(p498, 9, ConstPtr(ptr539), descr=<ArrayP 8>)
+debug_merge_point(6, 6, '45: apply 2')
+guard_nonnull(p533)
+guard_class(p533, ConstClass(W_Primitive))
+i541 = getfield_gc_i(p533, descr=<FieldS RPython_3imp_vable.value.W_Primitive.inst_pid 24 pure>)
+i543 = int_eq(i541, 21)
+guard_false(i543)
+i544 = getfield_gc_i(p533, descr=<FieldS RPython_3imp_vable.value.W_Primitive.inst_arity 8 pure>)
+i546 = int_ne(i544, 2)
+guard_false(i546)
+i548 = int_eq(i541, 11)
+guard_false(i548)
+i550 = int_eq(i541, 12)
+guard_false(i550)
+i552 = int_eq(i541, 13)
+guard_false(i552)
+i554 = int_eq(i541, 14)
+guard_false(i554)
+i556 = int_eq(i541, 15)
+guard_false(i556)
+i558 = int_eq(i541, 16)
+guard_false(i558)
+i560 = int_eq(i541, 17)
+guard_false(i560)
+i562 = int_eq(i541, 18)
+guard_false(i562)
+i564 = int_eq(i541, 19)
+guard_false(i564)
+i566 = int_eq(i541, 20)
+guard_false(i566)
+i568 = int_le(i541, 5)
+guard_true(i568)
+guard_value(i541, 1)
+i571 = int_sub_ovf(i491, 1)
+guard_no_overflow()
+p572 = new_with_vtable(descr=<SizeDescr 16>)
+setfield_gc(p572, i571, descr=<FieldS RPython_3imp_vable.value.W_Int.inst_value 8 pure>)
+debug_merge_point(6, 6, '47: argument')
+setarrayitem_gc(p498, 6, p572, descr=<ArrayP 8>)
+debug_merge_point(6, 6, '48: apply 1')
+i575 = int_ne(i89, 1)
+guard_false(i575)
+p576 = new_with_vtable(descr=<SizeDescr 32>)
+p578 = new_array_clear(10, descr=<ArrayP 8>)
+setfield_gc(p576, p578, descr=<FieldP RPython_3imp_vable.vm.Frame.inst_slots 16>)
+setfield_gc(p576, 1, descr=<FieldU RPython_3imp_vable.vm.Frame.inst_live 24>)
+setarrayitem_gc(p578, 0, p45, descr=<ArrayP 8>)
+setarrayitem_gc(p578, 1, p572, descr=<ArrayP 8>)
+enter_portal_frame(0, 0)
+debug_merge_point(7, 7, '4: frame 15')
+p584 = new_with_vtable(descr=<SizeDescr 32>)
+setfield_gc(p584, 15, descr=<FieldS RPython_3imp_vable.value.W_Frame.inst_ret 24 pure>)
+setfield_gc(p584, 1, descr=<FieldS RPython_3imp_vable.value.W_Frame.inst_fp 16 pure>)
+setfield_gc(p584, p45, descr=<FieldP RPython_3imp_vable.value.W_Frame.inst_closure 8 pure>)
+setarrayitem_gc(p578, 2, p584, descr=<ArrayP 8>)
+debug_merge_point(7, 7, '6: refer-global 11 ; zero?')
+i589 = instance_ptr_eq(p23, ConstPtr(ptr588))
+guard_false(i589)
+debug_merge_point(7, 7, '8: argument')
+setarrayitem_gc(p578, 3, p23, descr=<ArrayP 8>)
+debug_merge_point(7, 7, '9: refer 0 0')
+debug_merge_point(7, 7, '12: argument')
+setarrayitem_gc(p578, 4, p572, descr=<ArrayP 8>)
+debug_merge_point(7, 7, '13: apply 1')
+i593 = int_ne(i30, 1)
+guard_false(i593)
+i594 = int_is_zero(i571)
+guard_false(i594)
+debug_merge_point(7, 7, '15: test 21')
+debug_merge_point(7, 7, '21: refer-global 0 ; +')
+p596 = getarrayitem_gc_r(p21, 0, descr=<ArrayP 8>)
+i598 = instance_ptr_eq(p596, ConstPtr(ptr597))
+guard_false(i598)
+debug_merge_point(7, 7, '23: argument')
+setarrayitem_gc(p578, 2, p596, descr=<ArrayP 8>)
+debug_merge_point(7, 7, '24: refer 0 0')
+debug_merge_point(7, 7, '27: argument')
+setarrayitem_gc(p578, 3, p572, descr=<ArrayP 8>)
+debug_merge_point(7, 7, '28: frame 50')
+p601 = new_with_vtable(descr=<SizeDescr 32>)
+setfield_gc(p601, 50, descr=<FieldS RPython_3imp_vable.value.W_Frame.inst_ret 24 pure>)
+setfield_gc(p601, 1, descr=<FieldS RPython_3imp_vable.value.W_Frame.inst_fp 16 pure>)
+setfield_gc(p601, p45, descr=<FieldP RPython_3imp_vable.value.W_Frame.inst_closure 8 pure>)
+setarrayitem_gc(p578, 4, p601, descr=<ArrayP 8>)
+debug_merge_point(7, 7, '30: refer-global 22 ; sum')
+i606 = instance_ptr_eq(p45, ConstPtr(ptr605))
+guard_false(i606)
+debug_merge_point(7, 7, '32: argument')
+setarrayitem_gc(p578, 5, p45, descr=<ArrayP 8>)
+debug_merge_point(7, 7, '33: frame 47')
+p608 = new_with_vtable(descr=<SizeDescr 32>)
+setfield_gc(p608, 47, descr=<FieldS RPython_3imp_vable.value.W_Frame.inst_ret 24 pure>)
+setfield_gc(p608, 1, descr=<FieldS RPython_3imp_vable.value.W_Frame.inst_fp 16 pure>)
+setfield_gc(p608, p45, descr=<FieldP RPython_3imp_vable.value.W_Frame.inst_closure 8 pure>)
+setarrayitem_gc(p578, 6, p608, descr=<ArrayP 8>)
+debug_merge_point(7, 7, '35: refer-global 1 ; -')
+p613 = getarrayitem_gc_r(p21, 1, descr=<ArrayP 8>)
+i615 = instance_ptr_eq(p613, ConstPtr(ptr614))
+guard_false(i615)
+debug_merge_point(7, 7, '37: argument')
+setarrayitem_gc(p578, 7, p613, descr=<ArrayP 8>)
+debug_merge_point(7, 7, '38: refer 0 0')
+debug_merge_point(7, 7, '41: argument')
+setarrayitem_gc(p578, 8, p572, descr=<ArrayP 8>)
+debug_merge_point(7, 7, '42: constant 1 ; 1')
+debug_merge_point(7, 7, '44: argument')
+setarrayitem_gc(p578, 9, ConstPtr(ptr619), descr=<ArrayP 8>)
+debug_merge_point(7, 7, '45: apply 2')
+guard_nonnull(p613)
+guard_class(p613, ConstClass(W_Primitive))
+i621 = getfield_gc_i(p613, descr=<FieldS RPython_3imp_vable.value.W_Primitive.inst_pid 24 pure>)
+i623 = int_eq(i621, 21)
+guard_false(i623)
+i624 = getfield_gc_i(p613, descr=<FieldS RPython_3imp_vable.value.W_Primitive.inst_arity 8 pure>)
+i626 = int_ne(i624, 2)
+guard_false(i626)
+i628 = int_eq(i621, 11)
+guard_false(i628)
+i630 = int_eq(i621, 12)
+guard_false(i630)
+i632 = int_eq(i621, 13)
+guard_false(i632)
+i634 = int_eq(i621, 14)
+guard_false(i634)
+i636 = int_eq(i621, 15)
+guard_false(i636)
+i638 = int_eq(i621, 16)
+guard_false(i638)
+i640 = int_eq(i621, 17)
+guard_false(i640)
+i642 = int_eq(i621, 18)
+guard_false(i642)
+i644 = int_eq(i621, 19)
+guard_false(i644)
+i646 = int_eq(i621, 20)
+guard_false(i646)
+i648 = int_le(i621, 5)
+guard_true(i648)
+guard_value(i621, 1)
+i651 = int_sub_ovf(i571, 1)
+guard_no_overflow()
+p652 = new_with_vtable(descr=<SizeDescr 16>)
+setfield_gc(p652, i651, descr=<FieldS RPython_3imp_vable.value.W_Int.inst_value 8 pure>)
+debug_merge_point(7, 7, '47: argument')
+setarrayitem_gc(p578, 6, p652, descr=<ArrayP 8>)
+debug_merge_point(7, 7, '48: apply 1')
+i655 = int_ne(i89, 1)
+guard_false(i655)
+p656 = new_with_vtable(descr=<SizeDescr 32>)
+p658 = new_array_clear(10, descr=<ArrayP 8>)
+setfield_gc(p656, p658, descr=<FieldP RPython_3imp_vable.vm.Frame.inst_slots 16>)
+setfield_gc(p656, 1, descr=<FieldU RPython_3imp_vable.vm.Frame.inst_live 24>)
+setarrayitem_gc(p658, 0, p45, descr=<ArrayP 8>)
+setarrayitem_gc(p658, 1, p652, descr=<ArrayP 8>)
+p662 = force_token()
+setfield_gc(p4, p662, descr=<FieldP RPython_3imp_vable.vm.Frame.vable_token 8>)
+p666 = call_assembler_r(1, 2, ConstPtr(ptr665), p45, p656, p5, descr=<Loop-1>)
+guard_not_forced()
+keepalive(p656)
+p668 = guard_exception(110274817531632)
+leave_portal_frame(0)
+leave_portal_frame(0)
+leave_portal_frame(0)
+leave_portal_frame(0)
+leave_portal_frame(0)
+leave_portal_frame(0)
+leave_portal_frame(0)
+leave_portal_frame(0)
+p677 = force_token()
+setfield_gc(p4, p677, descr=<FieldP RPython_3imp_vable.vm.Frame.vable_token 8>)
+guard_not_forced_2()
+finish(p668, descr=<ExitFrameWithExceptionDescrRef object at 0x644b5b569130>)
+[3dab726bd] jit-log-noopt}
+compiled new entry bridge
+[3dad98889] {jit-log-opt-loop
+# Loop 1 (4: frame 15) : entry bridge with 333 ops
+[i0, i1, p2, p3, p4, p5]
++584: p6 = getfield_gc_r(p4, descr=<FieldP RPython_3imp_vable.vm.Frame.inst_slots 16>)
++595: p8 = getarrayitem_gc_r(p6, 0, descr=<ArrayP 8>)
++599: p10 = getarrayitem_gc_r(p6, 1, descr=<ArrayP 8>)
++603: p12 = getarrayitem_gc_r(p6, 2, descr=<ArrayP 8>)
++607: p14 = getarrayitem_gc_r(p6, 3, descr=<ArrayP 8>)
++611: p16 = getarrayitem_gc_r(p6, 4, descr=<ArrayP 8>)
++615: p18 = getarrayitem_gc_r(p6, 5, descr=<ArrayP 8>)
++619: p20 = getarrayitem_gc_r(p6, 6, descr=<ArrayP 8>)
++623: p22 = getarrayitem_gc_r(p6, 7, descr=<ArrayP 8>)
++627: p24 = getarrayitem_gc_r(p6, 8, descr=<ArrayP 8>)
++631: p26 = getarrayitem_gc_r(p6, 9, descr=<ArrayP 8>)
+debug_merge_point(0, 0, '4: frame 15')
++635: guard_value(i1, 2, descr=<Guard0x7e755be5c020>) [p4, p8, p10, p12, p14, p16, p18, p20, p22, p24, p26, i0, i1, p2, p3, p5]
++652: guard_value(i0, 1, descr=<Guard0x7e755be5e020>) [p4, p8, p10, p12, p14, p16, p18, p20, p22, p24, p26, i0, i1, p2, p3, p5]
+debug_merge_point(0, 0, '6: refer-global 11 ; zero?')
++669: p29 = getfield_gc_r(p5, descr=<FieldP RPython_3imp_vable.vm.VM.inst_globals_w 16>)
++694: p31 = getarrayitem_gc_r(p29, 11, descr=<ArrayP 8>)
++719: i33 = instance_ptr_eq(p31, ConstPtr(ptr32))
++722: guard_false(i33, descr=<Guard0x7e755be5e050>) [p4, p8, p10, p12, p14, p16, p18, p20, p22, p24, p26, i0, i1, p2, p3, p5]
+debug_merge_point(0, 0, '8: argument')
+debug_merge_point(0, 0, '9: refer 0 0')
+debug_merge_point(0, 0, '12: argument')
+debug_merge_point(0, 0, '13: apply 1')
++728: guard_nonnull_class(p31, ConstClass(W_Primitive), descr=<Guard0x7e755be5c068>) [p4, p8, p10, p12, p14, p16, p18, p20, p22, p24, p26, i0, i1, p2, p3, p5]
++746: i35 = getfield_gc_i(p31, descr=<FieldS RPython_3imp_vable.value.W_Primitive.inst_pid 24 pure>)
++757: i37 = int_eq(i35, 21)
++761: guard_false(i37, descr=<Guard0x7e755be5e080>) [p4, p8, p10, p12, p14, p16, p18, p20, p22, p24, p26, i0, i1, p2, p3, p5]
++767: i38 = getfield_gc_i(p31, descr=<FieldS RPython_3imp_vable.value.W_Primitive.inst_arity 8 pure>)
++778: i40 = int_ne(i38, 1)
++782: guard_false(i40, descr=<Guard0x7e755be5e0b0>) [p4, p8, p10, p12, p14, p16, p18, p20, p22, p24, p26, i0, i1, p2, p3, p5]
++788: guard_value(i35, 11, descr=<Guard0x7e755be5e0e0>) [p4, p8, p10, p12, p14, p16, p18, p20, p22, p24, p26, i0, i1, p2, p3, p5]
++798: guard_nonnull_class(p10, ConstClass(W_Int), descr=<Guard0x7e755be5c0b0>) [p4, p8, p10, p12, p14, p16, p18, p20, p22, p24, p26, i0, i1, p2, p3, p5]
++816: i43 = getfield_gc_i(p10, descr=<FieldS RPython_3imp_vable.value.W_Int.inst_value 8 pure>)
++820: i44 = int_is_zero(i43)
++823: guard_false(i44, descr=<Guard0x7e755be5e110>) [p4, p8, p10, p12, p14, p16, p18, p20, p22, p24, p26, i0, i1, p2, p3, p5]
+debug_merge_point(0, 0, '15: test 21')
+debug_merge_point(0, 0, '21: refer-global 0 ; +')
++829: p46 = getarrayitem_gc_r(p29, 0, descr=<ArrayP 8>)
++833: i48 = instance_ptr_eq(p46, ConstPtr(ptr47))
++836: guard_false(i48, descr=<Guard0x7e755be5e140>) [p4, p8, p10, p12, p14, p16, p18, p20, p22, p24, p26, i0, i1, p2, p3, p5]
+debug_merge_point(0, 0, '23: argument')
+debug_merge_point(0, 0, '24: refer 0 0')
+debug_merge_point(0, 0, '27: argument')
+debug_merge_point(0, 0, '28: frame 50')
+debug_merge_point(0, 0, '30: refer-global 22 ; sum')
++842: p50 = getarrayitem_gc_r(p29, 22, descr=<ArrayP 8>)
++849: i52 = instance_ptr_eq(p50, ConstPtr(ptr51))
++852: guard_false(i52, descr=<Guard0x7e755be5e170>) [p4, p8, p10, p12, p14, p16, p18, p20, p22, p24, p26, i0, i1, p2, p3, p5]
+debug_merge_point(0, 0, '32: argument')
+debug_merge_point(0, 0, '33: frame 47')
+debug_merge_point(0, 0, '35: refer-global 1 ; -')
++858: p54 = getarrayitem_gc_r(p29, 1, descr=<ArrayP 8>)
++869: i56 = instance_ptr_eq(p54, ConstPtr(ptr55))
++872: guard_false(i56, descr=<Guard0x7e755be5e1a0>) [p4, p8, p10, p12, p14, p16, p18, p20, p22, p24, p26, i0, i1, p2, p3, p5]
+debug_merge_point(0, 0, '37: argument')
+debug_merge_point(0, 0, '38: refer 0 0')
+debug_merge_point(0, 0, '41: argument')
+debug_merge_point(0, 0, '42: constant 1 ; 1')
+debug_merge_point(0, 0, '44: argument')
+debug_merge_point(0, 0, '45: apply 2')
++878: guard_nonnull_class(p54, ConstClass(W_Primitive), descr=<Guard0x7e755be5c0f8>) [p4, p8, p10, p12, p14, p16, p18, p20, p22, p24, p26, i0, i1, p2, p3, p5]
++896: i58 = getfield_gc_i(p54, descr=<FieldS RPython_3imp_vable.value.W_Primitive.inst_pid 24 pure>)
++900: i60 = int_eq(i58, 21)
++904: guard_false(i60, descr=<Guard0x7e755be5e1d0>) [p4, p8, p10, p12, p14, p16, p18, p20, p22, p24, p26, i0, i1, p2, p3, p5]
++910: i61 = getfield_gc_i(p54, descr=<FieldS RPython_3imp_vable.value.W_Primitive.inst_arity 8 pure>)
++921: i63 = int_ne(i61, 2)
++925: guard_false(i63, descr=<Guard0x7e755be5e200>) [p4, p8, p10, p12, p14, p16, p18, p20, p22, p24, p26, i0, i1, p2, p3, p5]
++931: i65 = int_eq(i58, 11)
++935: guard_false(i65, descr=<Guard0x7e755be5e230>) [p4, p8, p10, p12, p14, p16, p18, p20, p22, p24, p26, i0, i1, p2, p3, p5]
++941: i67 = int_eq(i58, 12)
++945: guard_false(i67, descr=<Guard0x7e755be5e260>) [p4, p8, p10, p12, p14, p16, p18, p20, p22, p24, p26, i0, i1, p2, p3, p5]
++951: i69 = int_eq(i58, 13)
++955: guard_false(i69, descr=<Guard0x7e755be5e290>) [p4, p8, p10, p12, p14, p16, p18, p20, p22, p24, p26, i0, i1, p2, p3, p5]
++961: i71 = int_eq(i58, 14)
++965: guard_false(i71, descr=<Guard0x7e755be5e2c0>) [p4, p8, p10, p12, p14, p16, p18, p20, p22, p24, p26, i0, i1, p2, p3, p5]
++971: i73 = int_eq(i58, 15)
++975: guard_false(i73, descr=<Guard0x7e755be5e2f0>) [p4, p8, p10, p12, p14, p16, p18, p20, p22, p24, p26, i0, i1, p2, p3, p5]
++981: i75 = int_eq(i58, 16)
++985: guard_false(i75, descr=<Guard0x7e755be5e320>) [p4, p8, p10, p12, p14, p16, p18, p20, p22, p24, p26, i0, i1, p2, p3, p5]
++991: i77 = int_eq(i58, 17)
++995: guard_false(i77, descr=<Guard0x7e755be5e350>) [p4, p8, p10, p12, p14, p16, p18, p20, p22, p24, p26, i0, i1, p2, p3, p5]
++1001: i79 = int_eq(i58, 18)
++1005: guard_false(i79, descr=<Guard0x7e755be5e380>) [p4, p8, p10, p12, p14, p16, p18, p20, p22, p24, p26, i0, i1, p2, p3, p5]
++1011: i81 = int_eq(i58, 19)
++1015: guard_false(i81, descr=<Guard0x7e755be5e3b0>) [p4, p8, p10, p12, p14, p16, p18, p20, p22, p24, p26, i0, i1, p2, p3, p5]
++1021: i83 = int_eq(i58, 20)
++1025: guard_false(i83, descr=<Guard0x7e755be5e3e0>) [p4, p8, p10, p12, p14, p16, p18, p20, p22, p24, p26, i0, i1, p2, p3, p5]
++1031: i85 = int_le(i58, 5)
++1035: guard_true(i85, descr=<Guard0x7e755be5e410>) [p4, p8, p10, p12, p14, p16, p18, p20, p22, p24, p26, i0, i1, p2, p3, p5]
++1041: guard_value(i58, 1, descr=<Guard0x7e755be5e440>) [p4, p8, p10, p12, p14, p16, p18, p20, p22, p24, p26, i0, i1, p2, p3, p5]
++1051: i88 = int_sub_ovf(i43, 1)
++1055: guard_no_overflow(descr=<Guard0x7e755be5e470>) [p4, p8, p10, p12, p14, p16, p18, p20, p22, p24, p26, i0, i1, p2, p3, p5]
+debug_merge_point(0, 0, '47: argument')
+debug_merge_point(0, 0, '48: apply 1')
++1061: guard_nonnull_class(p50, ConstClass(W_Closure), descr=<Guard0x7e755be5c140>) [p4, p8, p10, p12, p14, p16, p18, p20, p22, p24, p26, i0, i1, p2, p3, p5]
++1079: i90 = getfield_gc_i(p50, descr=<FieldS RPython_3imp_vable.value.W_Closure.inst_nparams 24 pure>)
++1083: i92 = int_ne(i90, 1)
++1087: guard_false(i92, descr=<Guard0x7e755be5e4a0>) [p4, p8, p10, p12, p14, p16, p18, p20, p22, p24, p26, i0, i1, p2, p3, p5]
++1093: i93 = getfield_gc_i(p50, descr=<FieldS RPython_3imp_vable.value.W_Closure.inst_body 8 pure>)
++1097: p94 = getfield_gc_r(p5, descr=<FieldP RPython_3imp_vable.vm.VM.inst_code 8>)
++1101: guard_value(i93, 4, descr=<Guard0x7e755be5e4d0>) [p4, p8, p10, p12, p14, p16, p18, p20, p22, p24, p26, i0, i1, p2, p3, p5]
++1118: guard_value(p94, ConstPtr(ptr96), descr=<Guard0x7e755be5e500>) [p4, p8, p10, p12, p14, p16, p18, p20, p22, p24, p26, i0, i1, p2, p3, p5]
++1127: enter_portal_frame(0, 0)
+debug_merge_point(1, 1, '4: frame 15')
+debug_merge_point(1, 1, '6: refer-global 11 ; zero?')
+debug_merge_point(1, 1, '8: argument')
+debug_merge_point(1, 1, '9: refer 0 0')
+debug_merge_point(1, 1, '12: argument')
+debug_merge_point(1, 1, '13: apply 1')
++1127: i99 = int_is_zero(i88)
++1130: guard_false(i99, descr=<Guard0x7e755be5e530>) [p4, p8, p10, p12, p14, p16, p18, p20, p22, p24, p26, i0, i1, p2, p3, p5]
+debug_merge_point(1, 1, '15: test 21')
+debug_merge_point(1, 1, '21: refer-global 0 ; +')
+debug_merge_point(1, 1, '23: argument')
+debug_merge_point(1, 1, '24: refer 0 0')
+debug_merge_point(1, 1, '27: argument')
+debug_merge_point(1, 1, '28: frame 50')
+debug_merge_point(1, 1, '30: refer-global 22 ; sum')
+debug_merge_point(1, 1, '32: argument')
+debug_merge_point(1, 1, '33: frame 47')
+debug_merge_point(1, 1, '35: refer-global 1 ; -')
+debug_merge_point(1, 1, '37: argument')
+debug_merge_point(1, 1, '38: refer 0 0')
+debug_merge_point(1, 1, '41: argument')
+debug_merge_point(1, 1, '42: constant 1 ; 1')
+debug_merge_point(1, 1, '44: argument')
+debug_merge_point(1, 1, '45: apply 2')
++1136: i101 = int_sub_ovf(i88, 1)
++1143: guard_no_overflow(descr=<Guard0x7e755be5e560>) [p4, p8, p10, p12, p14, p16, p18, p20, p22, p24, p26, i0, i1, p2, p3, p5]
+debug_merge_point(1, 1, '47: argument')
+debug_merge_point(1, 1, '48: apply 1')
++1149: enter_portal_frame(0, 0)
+debug_merge_point(2, 2, '4: frame 15')
+debug_merge_point(2, 2, '6: refer-global 11 ; zero?')
+debug_merge_point(2, 2, '8: argument')
+debug_merge_point(2, 2, '9: refer 0 0')
+debug_merge_point(2, 2, '12: argument')
+debug_merge_point(2, 2, '13: apply 1')
++1149: i104 = int_is_zero(i101)
++1152: guard_false(i104, descr=<Guard0x7e755be5e590>) [p4, p8, p10, p12, p14, p16, p18, p20, p22, p24, p26, i0, i1, p2, p3, p5]
+debug_merge_point(2, 2, '15: test 21')
+debug_merge_point(2, 2, '21: refer-global 0 ; +')
+debug_merge_point(2, 2, '23: argument')
+debug_merge_point(2, 2, '24: refer 0 0')
+debug_merge_point(2, 2, '27: argument')
+debug_merge_point(2, 2, '28: frame 50')
+debug_merge_point(2, 2, '30: refer-global 22 ; sum')
+debug_merge_point(2, 2, '32: argument')
+debug_merge_point(2, 2, '33: frame 47')
+debug_merge_point(2, 2, '35: refer-global 1 ; -')
+debug_merge_point(2, 2, '37: argument')
+debug_merge_point(2, 2, '38: refer 0 0')
+debug_merge_point(2, 2, '41: argument')
+debug_merge_point(2, 2, '42: constant 1 ; 1')
+debug_merge_point(2, 2, '44: argument')
+debug_merge_point(2, 2, '45: apply 2')
++1158: i106 = int_sub_ovf(i101, 1)
++1165: guard_no_overflow(descr=<Guard0x7e755be5e5c0>) [p4, p8, p10, p12, p14, p16, p18, p20, p22, p24, p26, i0, i1, p2, p3, p5]
+debug_merge_point(2, 2, '47: argument')
+debug_merge_point(2, 2, '48: apply 1')
++1171: enter_portal_frame(0, 0)
+debug_merge_point(3, 3, '4: frame 15')
+debug_merge_point(3, 3, '6: refer-global 11 ; zero?')
+debug_merge_point(3, 3, '8: argument')
+debug_merge_point(3, 3, '9: refer 0 0')
+debug_merge_point(3, 3, '12: argument')
+debug_merge_point(3, 3, '13: apply 1')
++1171: i109 = int_is_zero(i106)
++1174: guard_false(i109, descr=<Guard0x7e755be5e5f0>) [p4, p8, p10, p12, p14, p16, p18, p20, p22, p24, p26, i0, i1, p2, p3, p5]
+debug_merge_point(3, 3, '15: test 21')
+debug_merge_point(3, 3, '21: refer-global 0 ; +')
+debug_merge_point(3, 3, '23: argument')
+debug_merge_point(3, 3, '24: refer 0 0')
+debug_merge_point(3, 3, '27: argument')
+debug_merge_point(3, 3, '28: frame 50')
+debug_merge_point(3, 3, '30: refer-global 22 ; sum')
+debug_merge_point(3, 3, '32: argument')
+debug_merge_point(3, 3, '33: frame 47')
+debug_merge_point(3, 3, '35: refer-global 1 ; -')
+debug_merge_point(3, 3, '37: argument')
+debug_merge_point(3, 3, '38: refer 0 0')
+debug_merge_point(3, 3, '41: argument')
+debug_merge_point(3, 3, '42: constant 1 ; 1')
+debug_merge_point(3, 3, '44: argument')
+debug_merge_point(3, 3, '45: apply 2')
++1180: i111 = int_sub_ovf(i106, 1)
++1191: guard_no_overflow(descr=<Guard0x7e755be5e620>) [p4, p8, p10, p12, p14, p16, p18, p20, p22, p24, p26, i0, i1, p2, p3, p5]
+debug_merge_point(3, 3, '47: argument')
+debug_merge_point(3, 3, '48: apply 1')
++1197: enter_portal_frame(0, 0)
+debug_merge_point(4, 4, '4: frame 15')
+debug_merge_point(4, 4, '6: refer-global 11 ; zero?')
+debug_merge_point(4, 4, '8: argument')
+debug_merge_point(4, 4, '9: refer 0 0')
+debug_merge_point(4, 4, '12: argument')
+debug_merge_point(4, 4, '13: apply 1')
++1197: i114 = int_is_zero(i111)
++1200: guard_false(i114, descr=<Guard0x7e755be5e650>) [p4, p8, p10, p12, p14, p16, p18, p20, p22, p24, p26, i0, i1, p2, p3, p5]
+debug_merge_point(4, 4, '15: test 21')
+debug_merge_point(4, 4, '21: refer-global 0 ; +')
++1206: i116 = instance_ptr_eq(p46, ConstPtr(ptr115))
++1209: guard_false(i116, descr=<Guard0x7e755be5e680>) [p4, p8, p10, p12, p14, p16, p18, p20, p22, p24, p26, i0, i1, p2, p3, p5]
+debug_merge_point(4, 4, '23: argument')
+debug_merge_point(4, 4, '24: refer 0 0')
+debug_merge_point(4, 4, '27: argument')
+debug_merge_point(4, 4, '28: frame 50')
+debug_merge_point(4, 4, '30: refer-global 22 ; sum')
+debug_merge_point(4, 4, '32: argument')
+debug_merge_point(4, 4, '33: frame 47')
+debug_merge_point(4, 4, '35: refer-global 1 ; -')
+debug_merge_point(4, 4, '37: argument')
+debug_merge_point(4, 4, '38: refer 0 0')
+debug_merge_point(4, 4, '41: argument')
+debug_merge_point(4, 4, '42: constant 1 ; 1')
+debug_merge_point(4, 4, '44: argument')
+debug_merge_point(4, 4, '45: apply 2')
++1215: i118 = int_sub_ovf(i111, 1)
++1222: guard_no_overflow(descr=<Guard0x7e755be5e6b0>) [p4, p8, p10, p12, p14, p16, p18, p20, p22, p24, p26, i0, i1, p2, p3, p5]
+debug_merge_point(4, 4, '47: argument')
+debug_merge_point(4, 4, '48: apply 1')
++1228: enter_portal_frame(0, 0)
+debug_merge_point(5, 5, '4: frame 15')
+debug_merge_point(5, 5, '6: refer-global 11 ; zero?')
+debug_merge_point(5, 5, '8: argument')
+debug_merge_point(5, 5, '9: refer 0 0')
+debug_merge_point(5, 5, '12: argument')
+debug_merge_point(5, 5, '13: apply 1')
++1228: i121 = int_is_zero(i118)
++1231: guard_false(i121, descr=<Guard0x7e755be5e6e0>) [p4, p8, p10, p12, p14, p16, p18, p20, p22, p24, p26, i0, i1, p2, p3, p5]
+debug_merge_point(5, 5, '15: test 21')
+debug_merge_point(5, 5, '21: refer-global 0 ; +')
+debug_merge_point(5, 5, '23: argument')
+debug_merge_point(5, 5, '24: refer 0 0')
+debug_merge_point(5, 5, '27: argument')
+debug_merge_point(5, 5, '28: frame 50')
+debug_merge_point(5, 5, '30: refer-global 22 ; sum')
+debug_merge_point(5, 5, '32: argument')
+debug_merge_point(5, 5, '33: frame 47')
+debug_merge_point(5, 5, '35: refer-global 1 ; -')
+debug_merge_point(5, 5, '37: argument')
+debug_merge_point(5, 5, '38: refer 0 0')
+debug_merge_point(5, 5, '41: argument')
+debug_merge_point(5, 5, '42: constant 1 ; 1')
+debug_merge_point(5, 5, '44: argument')
+debug_merge_point(5, 5, '45: apply 2')
++1237: i123 = int_sub_ovf(i118, 1)
++1248: guard_no_overflow(descr=<Guard0x7e755be5e710>) [p4, p8, p10, p12, p14, p16, p18, p20, p22, p24, p26, i0, i1, p2, p3, p5]
+debug_merge_point(5, 5, '47: argument')
+debug_merge_point(5, 5, '48: apply 1')
++1254: enter_portal_frame(0, 0)
+debug_merge_point(6, 6, '4: frame 15')
+debug_merge_point(6, 6, '6: refer-global 11 ; zero?')
+debug_merge_point(6, 6, '8: argument')
+debug_merge_point(6, 6, '9: refer 0 0')
+debug_merge_point(6, 6, '12: argument')
+debug_merge_point(6, 6, '13: apply 1')
++1254: i126 = int_is_zero(i123)
++1257: guard_false(i126, descr=<Guard0x7e755be5e740>) [p4, p8, p10, p12, p14, p16, p18, p20, p22, p24, p26, i0, i1, p2, p3, p5]
+debug_merge_point(6, 6, '15: test 21')
+debug_merge_point(6, 6, '21: refer-global 0 ; +')
+debug_merge_point(6, 6, '23: argument')
+debug_merge_point(6, 6, '24: refer 0 0')
+debug_merge_point(6, 6, '27: argument')
+debug_merge_point(6, 6, '28: frame 50')
+debug_merge_point(6, 6, '30: refer-global 22 ; sum')
+debug_merge_point(6, 6, '32: argument')
+debug_merge_point(6, 6, '33: frame 47')
+debug_merge_point(6, 6, '35: refer-global 1 ; -')
+debug_merge_point(6, 6, '37: argument')
+debug_merge_point(6, 6, '38: refer 0 0')
+debug_merge_point(6, 6, '41: argument')
+debug_merge_point(6, 6, '42: constant 1 ; 1')
+debug_merge_point(6, 6, '44: argument')
+debug_merge_point(6, 6, '45: apply 2')
++1263: i128 = int_sub_ovf(i123, 1)
++1274: guard_no_overflow(descr=<Guard0x7e755be5e770>) [p4, p8, p10, p12, p14, p16, p18, p20, p22, p24, p26, i0, i1, p2, p3, p5]
+debug_merge_point(6, 6, '47: argument')
+debug_merge_point(6, 6, '48: apply 1')
++1280: enter_portal_frame(0, 0)
+debug_merge_point(7, 7, '4: frame 15')
+debug_merge_point(7, 7, '6: refer-global 11 ; zero?')
+debug_merge_point(7, 7, '8: argument')
+debug_merge_point(7, 7, '9: refer 0 0')
+debug_merge_point(7, 7, '12: argument')
+debug_merge_point(7, 7, '13: apply 1')
++1280: i131 = int_is_zero(i128)
++1283: guard_false(i131, descr=<Guard0x7e755be5e7a0>) [p4, p8, p10, p12, p14, p16, p18, p20, p22, p24, p26, i0, i1, p2, p3, p5]
+debug_merge_point(7, 7, '15: test 21')
+debug_merge_point(7, 7, '21: refer-global 0 ; +')
+debug_merge_point(7, 7, '23: argument')
+debug_merge_point(7, 7, '24: refer 0 0')
+debug_merge_point(7, 7, '27: argument')
+debug_merge_point(7, 7, '28: frame 50')
+debug_merge_point(7, 7, '30: refer-global 22 ; sum')
+debug_merge_point(7, 7, '32: argument')
+debug_merge_point(7, 7, '33: frame 47')
+debug_merge_point(7, 7, '35: refer-global 1 ; -')
+debug_merge_point(7, 7, '37: argument')
+debug_merge_point(7, 7, '38: refer 0 0')
+debug_merge_point(7, 7, '41: argument')
+debug_merge_point(7, 7, '42: constant 1 ; 1')
+debug_merge_point(7, 7, '44: argument')
+debug_merge_point(7, 7, '45: apply 2')
++1289: i133 = int_sub_ovf(i128, 1)
++1300: guard_no_overflow(descr=<Guard0x7e755be5e7d0>) [p4, p8, p10, p12, p14, p16, p18, p20, p22, p24, p26, i0, i1, p2, p3, p5]
+debug_merge_point(7, 7, '47: argument')
+debug_merge_point(7, 7, '48: apply 1')
++1306: p134 = force_token()
++1309: p135 = new_with_vtable(descr=<SizeDescr 32>)
++1352: p137 = new_array_clear(10, descr=<ArrayP 8>)
++1395: setarrayitem_gc(p137, 0, p50, descr=<ArrayP 8>)
++1399: p139 = new_with_vtable(descr=<SizeDescr 16>)
++1411: setfield_gc(p139, i133, descr=<FieldS RPython_3imp_vable.value.W_Int.inst_value 8 pure>)
++1415: setarrayitem_gc(p137, 1, p139, descr=<ArrayP 8>)
++1429: setfield_gc(p4, p134, descr=<FieldP RPython_3imp_vable.vm.Frame.vable_token 8>)
++1433: setfield_gc(p135, p137, descr=<FieldP RPython_3imp_vable.vm.Frame.inst_slots 16>)
++1437: setfield_gc(p135, 1, descr=<FieldU RPython_3imp_vable.vm.Frame.inst_live 24>)
++1621: p145 = call_assembler_r(1, 2, ConstPtr(ptr144), p50, p135, p5, descr=<Loop-1>)
++1842: guard_not_forced(descr=<Guard0x7e755be5c188>) [p4, p8, p10, p46, p50, p54, p5, p135, p145, p139, i128, i123, i118, i111, i106, i101, i88, p3]
++1853: keepalive(p135)
++1853: p147 = guard_exception(110274817531632, descr=<Guard0x7e755be5c1d0>) [p4, p8, p10, p46, p50, p54, p5, p135, p145, p139, i128, i123, i118, i111, i106, i101, i88, p3]
++1911: leave_portal_frame(0)
++1911: leave_portal_frame(0)
++1911: leave_portal_frame(0)
++1911: leave_portal_frame(0)
++1911: leave_portal_frame(0)
++1911: leave_portal_frame(0)
++1911: leave_portal_frame(0)
++1911: leave_portal_frame(0)
++1911: p156 = force_token()
++1931: setfield_gc(p4, p156, descr=<FieldP RPython_3imp_vable.vm.Frame.vable_token 8>)
++1935: guard_not_forced_2(descr=<Guard0x7e755be5c218>) [p4, p8, p10, p46, p50, p54, None, None, None, None, None, None, None, i88, p3]
++1953: finish(p147, descr=<ExitFrameWithExceptionDescrRef object at 0x644b5b569130>)
++2080: --end of the loop--
+[3dae5f1b9] jit-log-opt-loop}
+[3dae65db1] jit-tracing}
+[3dae9ffd9] {jit-summary
+Tracing:      	1	0.003762
+Backend:      	1	0.000421
+TOTAL:      		0.004305
+ops:             	1741
+heapcached ops:  	725
+recorded ops:    	454
+  calls:         	0
+guards:          	207
+opt ops:         	325
+opt guards:      	53
+opt guards shared:	46
+forcings:        	0
+abort: trace too long:	0
+abort: compiling:	0
+abort: vable escape:	0
+abort: bad loop: 	0
+abort: force quasi-immut:	0
+abort: segmenting trace:	0
+virtualizables forced:	0
+nvirtuals:       	80
+nvholes:         	20
+nvreused:        	31
+vecopt tried:    	0
+vecopt success:  	0
+Total # of loops:	2
+Total # of bridges:	0
+Freed # of loops:	0
+Freed # of bridges:	0
+[3daea63ed] jit-summary}
+[3daea81c5] {jit-backend-counts
+entry -1:0
+entry 1:0
+[3daea87dd] jit-backend-counts}

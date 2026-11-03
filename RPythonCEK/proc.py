@@ -25,7 +25,7 @@ class ClosureVal(ProcVal):
         # β規則: <body, ρ'[x*=v*], κ>
         if len(args) != self.lam.nparams:
             raise SchemeError()
-        return EvalState(self.lam.body, Frame(args, self.env), kont)
+        return EvalState(self.lam.body, Frame(args, self.env), kont)#手続きの適用の時フレームを作る
 
 
 class PrimVal(ProcVal):

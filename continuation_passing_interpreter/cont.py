@@ -34,7 +34,7 @@ class IfCont(Cont):
         self.cont = cont
 
     def apply_cont(self, val):
-        if val is not FALSE:
+        if val is not FALSE:# #f以外の値は真
             return self.conseq.eval_cps(self.env, self.cont)
         return self.alt.eval_cps(self.env, self.cont)
 

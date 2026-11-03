@@ -22,11 +22,13 @@
   "min1",
   "min2",
   "min3",
-  "min4"
+  "min4",
+  "noopt"
  ],
  "pypylog": {
   "full": "gc-hardware,jit-tracing,jit-log-opt,jit-abort,jit-summary,jit-backend-counts",
-  "min": "gc-hardware,jit-tracing,jit-summary"
+  "min": "gc-hardware,jit-tracing,jit-summary",
+  "noopt": "jit-tracing,jit-log-noopt,jit-log-opt,jit-summary,jit-backend-counts"
  },
  "cpu": "AMD Ryzen 7 7730U with Radeon Graphics (taskset -c 2)",
  "host": "Linux KAGAJOTAISHIHP 6.6.87.2-microsoft-standard-WSL2 #1 SMP PREEMPT_DYNAMIC Thu Jun  5 18:30:46 UTC 2025 x86_64 x86_64",
@@ -46,5 +48,12 @@
   "fib.scm": "5bc01228a95cc4eb869173c4f36de9e8a5df28c39f2d27eaf96cc9a6e67dc2ae",
   "let-loop.scm": "627b6f5d05277154ab9e0a476e1d405a7328789ba86c60a2d83cdfe65907b6c1",
   "sum.scm": "f75b09b959537fec54e1d4981dc1b5ebd60740f2a66bd1362343c35199677961"
- }
+ },
+ "noopt_binaries": {
+  "CEK-jit": "c9e9912fa902e49489bff2ce6ce4e542b0396319088f7b4ec6a46382c712c443",
+  "CPS-jit": "d8fc7eabc9f752747ae83078ff265e58cfb945030cd442693164ded167a1df12",
+  "3imp-jit": "aabbc3f85c68a033ce8eba1956143e69df924add3b8ca6b45fc1b04700e5b149",
+  "3imp_vable-jit": "0fffe385d7df2d8894876098aecf166aeb6b5db80955c042444c464e237030f0"
+ },
+ "noopt_date": "2026-10-27 22:32"
 }
