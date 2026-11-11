@@ -1,0 +1,199 @@
+[1640aeef8d53] {gc-hardware
+L2cache = 524288
+[1640aefbd76b] gc-hardware}
+[1640aefc7eff] {gc-hardware
+memtotal = 7981953024.000000
+[1640aefdd273] gc-hardware}
+[1640af1879cf] {jit-tracing
+JIT starting (x86)
+15: frame 85
+17: refer-global 22 ; seq
+19: argument
+20: frame 34
+22: refer-global 6 ; =
+24: argument
+25: refer 0 0
+28: argument
+29: constant 0 ; 10
+31: argument
+32: apply 2
+34: test 65
+65: constant 1 ; #f
+67: argument
+68: frame 82
+70: refer-global 6 ; =
+72: argument
+73: refer 0 1
+76: argument
+77: constant 2 ; 0
+79: argument
+80: apply 2
+82: argument
+83: apply 2
+4: refer 0 1
+7: return 3
+85: test 91
+91: refer-global 24 ; loop
+93: argument
+94: frame 108
+96: refer-global 1 ; -
+98: argument
+99: refer 0 1
+102: argument
+103: constant 4 ; 1
+105: argument
+106: apply 2
+108: argument
+109: shift 2 3
+112: apply 1
+120: refer-global 23 ; aux
+122: argument
+123: frame 183
+125: refer-global 0 ; +
+127: argument
+128: frame 165
+130: refer-global 0 ; +
+132: argument
+133: frame 147
+135: refer-global 3 ; quotient
+137: argument
+138: refer 0 0
+141: argument
+142: constant 5 ; 100
+144: argument
+145: apply 2
+147: argument
+148: frame 162
+150: refer-global 3 ; quotient
+152: argument
+153: refer 0 0
+156: argument
+157: constant 6 ; 10
+159: argument
+160: apply 2
+162: argument
+163: apply 2
+165: argument
+166: frame 180
+168: refer-global 4 ; remainder
+170: argument
+171: refer 0 0
+174: argument
+175: constant 7 ; 10
+177: argument
+178: apply 2
+180: argument
+181: apply 2
+183: argument
+184: refer 0 0
+187: argument
+188: shift 3 2
+191: apply 2
+15: frame 85
+compiled new loop
+[1640b0552243] jit-tracing}
+[1640b05ac72f] {jit-tracing
+162: argument
+163: apply 2
+165: argument
+166: frame 180
+168: refer-global 4 ; remainder
+170: argument
+171: refer 0 0
+174: argument
+175: constant 7 ; 10
+177: argument
+178: apply 2
+180: argument
+181: apply 2
+183: argument
+184: refer 0 0
+187: argument
+188: shift 3 2
+191: apply 2
+15: frame 85
+compiled new bridge
+[1640b077aea3] jit-tracing}
+[1640b07bff53] {jit-tracing
+162: argument
+163: apply 2
+165: argument
+166: frame 180
+168: refer-global 4 ; remainder
+170: argument
+171: refer 0 0
+174: argument
+175: constant 7 ; 10
+177: argument
+178: apply 2
+180: argument
+181: apply 2
+183: argument
+184: refer 0 0
+187: argument
+188: shift 3 2
+191: apply 2
+15: frame 85
+compiled new bridge
+[1640b0981247] jit-tracing}
+[1640b0cbcd8f] {jit-tracing
+147: argument
+148: frame 162
+150: refer-global 3 ; quotient
+152: argument
+153: refer 0 0
+156: argument
+157: constant 6 ; 10
+159: argument
+160: apply 2
+162: argument
+163: apply 2
+165: argument
+166: frame 180
+168: refer-global 4 ; remainder
+170: argument
+171: refer 0 0
+174: argument
+175: constant 7 ; 10
+177: argument
+178: apply 2
+180: argument
+181: apply 2
+183: argument
+184: refer 0 0
+187: argument
+188: shift 3 2
+191: apply 2
+15: frame 85
+compiled new bridge
+[1640b0ed42a3] jit-tracing}
+[16410de1af66] {jit-summary
+Tracing:      	4	0.006769
+Backend:      	4	0.006457
+TOTAL:      		0.796486
+ops:             	2123
+heapcached ops:  	597
+recorded ops:    	1430
+  calls:         	10
+guards:          	789
+opt ops:         	2828
+opt guards:      	901
+opt guards shared:	675
+forcings:        	0
+abort: trace too long:	0
+abort: compiling:	0
+abort: vable escape:	0
+abort: bad loop: 	0
+abort: force quasi-immut:	0
+abort: segmenting trace:	0
+virtualizables forced:	0
+nvirtuals:       	22
+nvholes:         	0
+nvreused:        	0
+vecopt tried:    	0
+vecopt success:  	0
+Total # of loops:	1
+Total # of bridges:	3
+Freed # of loops:	0
+Freed # of bridges:	0
+[16410de23a12] jit-summary}

@@ -206,8 +206,8 @@ class Compiler(object):
             if loc.boxed:
                 self.emit0(INDIRECT)
             self.emit_return(tail, k)
-        elif isinstance(exp, LambdaExp):
-            self.compile_close(exp, env)
+        elif isinstance(exp, LambdaExp):#関数位置以外のlambda
+            self.compile_close(exp, env)#クロージャ
             self.emit_return(tail, k)
         elif isinstance(exp, IfExp):
             self.compile_if(exp, env, tail, k)

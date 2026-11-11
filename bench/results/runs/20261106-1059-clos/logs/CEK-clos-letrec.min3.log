@@ -1,0 +1,180 @@
+[163a7b3cac67] {gc-hardware
+L2cache = 524288
+[163a7b46ebff] gc-hardware}
+[163a7b47828b] {gc-hardware
+memtotal = 7981953024.000000
+[163a7b48a3af] gc-hardware}
+[163a7bdbb3f7] {jit-tracing
+JIT starting (x86)
+letrec/1
+app/2
+var(aux)
+app/2
+prim(+)
+app/2
+prim(+)
+app/2
+prim(quotient)
+var(n)
+const(100)
+app/2
+prim(quotient)
+var(n)
+const(10)
+app/2
+prim(remainder)
+var(n)
+const(10)
+var(n)
+if
+app/2
+global(seq)
+if
+app/2
+prim(=)
+var(m)
+const(10)
+const(#f)
+app/2
+prim(=)
+var(n)
+const(0)
+var(b)
+app/1
+global(loop)
+app/2
+prim(-)
+var(n)
+const(1)
+letrec/1
+compiled new loop
+[163a7c115467] jit-tracing}
+[163a7c161957] {jit-tracing
+app/2
+prim(quotient)
+var(n)
+const(10)
+app/2
+prim(remainder)
+var(n)
+const(10)
+var(n)
+if
+app/2
+global(seq)
+if
+app/2
+prim(=)
+var(m)
+const(10)
+const(#f)
+app/2
+prim(=)
+var(n)
+const(0)
+var(b)
+app/1
+global(loop)
+app/2
+prim(-)
+var(n)
+const(1)
+letrec/1
+compiled new entry bridge
+[163a7c427f47] jit-tracing}
+[163a7c49febb] {jit-tracing
+app/2
+prim(quotient)
+var(n)
+const(10)
+app/2
+prim(remainder)
+var(n)
+const(10)
+var(n)
+if
+app/2
+global(seq)
+if
+app/2
+prim(=)
+var(m)
+const(10)
+const(#f)
+app/2
+prim(=)
+var(n)
+const(0)
+var(b)
+app/1
+global(loop)
+app/2
+prim(-)
+var(n)
+const(1)
+letrec/1
+compiled new bridge
+[163a7c632797] jit-tracing}
+[163a7c6ab7c3] {jit-tracing
+app/2
+prim(quotient)
+var(n)
+const(10)
+app/2
+prim(remainder)
+var(n)
+const(10)
+var(n)
+if
+app/2
+global(seq)
+if
+app/2
+prim(=)
+var(m)
+const(10)
+const(#f)
+app/2
+prim(=)
+var(n)
+const(0)
+var(b)
+app/1
+global(loop)
+app/2
+prim(-)
+var(n)
+const(1)
+letrec/1
+compiled new bridge
+[163a7c80f1eb] jit-tracing}
+[163a7f9d955e] {jit-summary
+Tracing:      	4	0.003680
+Backend:      	4	0.000969
+TOTAL:      		0.031454
+ops:             	5137
+heapcached ops:  	1001
+recorded ops:    	4309
+  calls:         	273
+guards:          	1227
+opt ops:         	587
+opt guards:      	124
+opt guards shared:	109
+forcings:        	0
+abort: trace too long:	0
+abort: compiling:	0
+abort: vable escape:	0
+abort: bad loop: 	0
+abort: force quasi-immut:	0
+abort: segmenting trace:	0
+virtualizables forced:	0
+nvirtuals:       	47
+nvholes:         	0
+nvreused:        	0
+vecopt tried:    	0
+vecopt success:  	0
+Total # of loops:	2
+Total # of bridges:	2
+Freed # of loops:	0
+Freed # of bridges:	0
+[163a7f9e0dea] jit-summary}

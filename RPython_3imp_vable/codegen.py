@@ -45,7 +45,7 @@ class Binding(object):
         self.boxed = boxed
 
 
-class CEnv(object):
+class CEnv(object):#コンパイル時の環境
     # ribs: 今のクロージャ本体の中で静的リンクでたどれる変数 (内側から)
     # free: 今のクロージャの自由変数。3imp の CB より外側にあたる
     def __init__(self, ribs, free):
@@ -170,7 +170,7 @@ class Compiler(object):
         self.consts.append(w)
         self.emit1(CONSTANT, len(self.consts) - 1)
 
-    def lookup(self, name, env):
+    def lookup(self, name, env):#変数の解決
         for n in range(len(env.ribs)):
             rib = env.ribs[n]
             for m in range(len(rib)):

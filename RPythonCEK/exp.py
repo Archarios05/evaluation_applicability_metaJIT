@@ -75,7 +75,6 @@ class GlobalVarExp(Exp):
     def to_string(self):
         return "global(%s)" % (self.cell.name,)
 
-
 class LambdaExp(Exp):
     # <(lambda (x*) body), ρ, κ> -> <(closure lambda ρ), κ>
     _immutable_fields_ = ["nparams", "body"]

@@ -32,10 +32,10 @@ class Globals(object):
             self.cells[cell.name] = cell
 
 
-def find_local(scope, name):
+def find_local(scope, name):#lexical addressing
     # (depth, index)。見つからなければ depth = -1
     depth = 0
-    while scope is not None:
+    while scope is not None:#parentをたどった回数を深さにする
         for i in range(len(scope.names)):
             if scope.names[i] == name:
                 return depth, i
@@ -64,11 +64,11 @@ def convert(e, scope, glob):
         return ConstExp(FALSE)
     if isinstance(e, syntax.NilExp):
         return ConstExp(NIL)
-    if isinstance(e, syntax.VarExp):
+    if isinstance(e, syntax.VarExp):#変数をインデックスに変換する
         depth, index = find_local(scope, e.name)
         if depth >= 0:
             return LocalVarExp(e.name, depth, index)
-        if e.name in glob.cells:
+        if e.name in glob.cells:#グローバルセルを
             return GlobalVarExp(glob.cells[e.name])
         return ConstExp(PRIM_VALS[find_primitive(e.name)])
     if isinstance(e, syntax.LambdaExp):

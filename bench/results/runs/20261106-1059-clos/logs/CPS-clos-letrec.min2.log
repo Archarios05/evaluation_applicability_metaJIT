@@ -1,0 +1,62 @@
+[163ad2cf8ce7] {gc-hardware
+L2cache = 524288
+[163ad2dbffef] gc-hardware}
+[163ad2dcb0f7] {gc-hardware
+memtotal = 7981953024.000000
+[163ad2ddfe3f] gc-hardware}
+[163ad3632493] {jit-tracing
+JIT starting (x86)
+letrec/1
+if
+var(b)
+letrec/1
+compiled new loop
+[163ad38afc43] jit-tracing}
+[163ad390165b] {jit-tracing
+if
+var(b)
+letrec/1
+compiled new entry bridge
+[163ad39a76c3] jit-tracing}
+[163ad3a5cfeb] {jit-tracing
+if
+var(b)
+letrec/1
+compiled new bridge
+[163ad3b6a3cf] jit-tracing}
+[163ad3c40d03] {jit-tracing
+if
+var(b)
+letrec/1
+compiled new bridge
+[163ad3d12d67] jit-tracing}
+[163ad6a73a4f] {jit-summary
+Tracing:      	4	0.001902
+Backend:      	4	0.000563
+TOTAL:      		0.027279
+ops:             	2786
+heapcached ops:  	994
+recorded ops:    	1602
+  calls:         	243
+guards:          	213
+opt ops:         	217
+opt guards:      	62
+opt guards shared:	55
+forcings:        	0
+abort: trace too long:	0
+abort: compiling:	0
+abort: vable escape:	0
+abort: bad loop: 	0
+abort: force quasi-immut:	0
+abort: segmenting trace:	0
+virtualizables forced:	0
+nvirtuals:       	48
+nvholes:         	0
+nvreused:        	0
+vecopt tried:    	0
+vecopt success:  	0
+Total # of loops:	2
+Total # of bridges:	2
+Freed # of loops:	0
+Freed # of bridges:	0
+[163ad6a7a88b] jit-summary}

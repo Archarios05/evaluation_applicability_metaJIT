@@ -1,0 +1,792 @@
+[163a46f545c7] {gc-hardware
+L2cache = 524288
+[163a46ffaaf3] gc-hardware}
+[163a47079b37] {gc-hardware
+memtotal = 7981953024.000000
+[163a471ede4b] gc-hardware}
+[163a47c11edb] {jit-tracing
+JIT starting (x86)
+app/2
+lambda/2
+app/2
+prim(+)
+app/2
+prim(+)
+app/2
+prim(quotient)
+var(n)
+const(100)
+app/2
+prim(quotient)
+var(n)
+const(10)
+app/2
+prim(remainder)
+var(n)
+const(10)
+var(n)
+if
+app/2
+global(seq)
+if
+app/2
+prim(=)
+var(m)
+const(10)
+const(#f)
+app/2
+prim(=)
+var(n)
+const(0)
+var(b)
+app/1
+global(loop)
+app/2
+prim(-)
+var(n)
+const(1)
+app/2
+compiled new loop
+[163a481f69eb] {jit-log-opt-loop
+# Loop 1 (app/2) : loop with 166 ops
+[p0, p1]
++360: label(p0, p1, descr=TargetToken(139455610699808))
+debug_merge_point(0, 0, 'app/2')
+debug_merge_point(0, 0, 'lambda/2')
+debug_merge_point(0, 0, 'app/2')
+debug_merge_point(0, 0, 'prim(+)')
+debug_merge_point(0, 0, 'app/2')
+debug_merge_point(0, 0, 'prim(+)')
+debug_merge_point(0, 0, 'app/2')
+debug_merge_point(0, 0, 'prim(quotient)')
+debug_merge_point(0, 0, 'var(n)')
++381: p2 = getfield_gc_r(p0, descr=<FieldP env.Frame.inst_vals 16>)
++392: p4 = getarrayitem_gc_r(p2, 0, descr=<ArrayP 8>)
+debug_merge_point(0, 0, 'const(100)')
++396: guard_class(p4, ConstClass(IntVal), descr=<Guard0x7ed58a2300b0>) [p4, p1, p0]
++408: i6 = getfield_gc_i(p4, descr=<FieldS value.IntVal.inst_value 8 pure>)
++412: i8 = int_rshift(i6, 63)
++419: i9 = int_xor(i6, i8)
++425: i11 = uint_mul_high(i9, -6640827866535438581)
++438: i13 = uint_rshift(i11, 6)
++442: i14 = int_xor(i13, i8)
++445: i16 = int_mul(i14, 100)
++452: i17 = int_sub(i6, i16)
++458: i18 = int_is_true(i17)
++461: guard_true(i18, descr=<Guard0x7ed58a22e680>) [p4, p1, p0]
++467: i20 = int_lt(i6, 0)
++480: i22 = int_ne(i20, 0)
++484: guard_false(i22, descr=<Guard0x7ed58a22e6b0>) [p4, p1, p0]
+debug_merge_point(0, 0, 'app/2')
+debug_merge_point(0, 0, 'prim(quotient)')
+debug_merge_point(0, 0, 'var(n)')
+debug_merge_point(0, 0, 'const(10)')
++490: i24 = uint_mul_high(i6, -3689348814741910323)
++510: i26 = uint_rshift(i24, 3)
++514: i28 = int_mul(i26, 10)
++521: i29 = int_sub(i6, i28)
++527: i30 = int_is_true(i29)
++530: guard_true(i30, descr=<Guard0x7ed58a22e6e0>) [p4, p1, p0]
++536: i31 = int_add(i14, i26)
+debug_merge_point(0, 0, 'app/2')
+debug_merge_point(0, 0, 'prim(remainder)')
+debug_merge_point(0, 0, 'var(n)')
+debug_merge_point(0, 0, 'const(10)')
++546: i32 = int_sub(i6, i28)
++552: i33 = int_is_true(i32)
++555: guard_true(i33, descr=<Guard0x7ed58a22e710>) [p4, p1, p0]
++561: i34 = int_add(i31, i32)
+debug_merge_point(0, 0, 'var(n)')
+debug_merge_point(0, 0, 'if')
+debug_merge_point(0, 0, 'app/2')
+debug_merge_point(0, 0, 'global(seq)')
++571: p36 = getfield_gc_r(ConstPtr(ptr35), descr=<FieldP env.GlobalCell.inst_value 16>)
++582: i38 = instance_ptr_eq(p36, ConstPtr(ptr37))
++585: guard_false(i38, descr=<Guard0x7ed58a22e740>) [p4, p1, p0]
+debug_merge_point(0, 0, 'if')
+debug_merge_point(0, 0, 'app/2')
+debug_merge_point(0, 0, 'prim(=)')
+debug_merge_point(0, 0, 'var(m)')
+debug_merge_point(0, 0, 'const(10)')
++591: i40 = int_eq(i34, 10)
++595: guard_false(i40, descr=<Guard0x7ed58a22e770>) [p4, p1, p0]
+debug_merge_point(0, 0, 'const(#f)')
+debug_merge_point(0, 0, 'app/2')
+debug_merge_point(0, 0, 'prim(=)')
+debug_merge_point(0, 0, 'var(n)')
+debug_merge_point(0, 0, 'const(0)')
++601: i42 = int_eq(i6, 0)
++605: guard_false(i42, descr=<Guard0x7ed58a22e7a0>) [p4, p1, p0]
++611: guard_class(p36, 95047295101672, descr=<Guard0x7ed58a22e7d0>) [p4, p1, p0]
++624: p44 = getfield_gc_r(p36, descr=<FieldP proc.ClosureVal.inst_lam 16 pure>)
++628: i45 = getfield_gc_i(p44, descr=<FieldS exp.LambdaExp.inst_nparams 16 pure>)
++632: i47 = int_ne(2, i45)
++636: guard_false(i47, descr=<Guard0x7ed58a22e800>) [p4, p1, p0]
++642: p48 = getfield_gc_r(p44, descr=<FieldP exp.LambdaExp.inst_body 8 pure>)
++646: p49 = getfield_gc_r(p36, descr=<FieldP proc.ClosureVal.inst_env 8 pure>)
++653: guard_value(p48, ConstPtr(ptr50), descr=<Guard0x7ed58a22e830>) [p4, p1, p0]
+debug_merge_point(0, 0, 'var(b)')
+debug_merge_point(0, 0, 'app/1')
+debug_merge_point(0, 0, 'global(loop)')
++669: p52 = getfield_gc_r(ConstPtr(ptr51), descr=<FieldP env.GlobalCell.inst_value 16>)
++673: i54 = instance_ptr_eq(p52, ConstPtr(ptr53))
++676: guard_false(i54, descr=<Guard0x7ed58a22e860>) [p4, p1, p0]
+debug_merge_point(0, 0, 'app/2')
+debug_merge_point(0, 0, 'prim(-)')
+debug_merge_point(0, 0, 'var(n)')
+debug_merge_point(0, 0, 'const(1)')
++682: i56 = int_sub(i6, 1)
++686: guard_class(p52, 95047295101672, descr=<Guard0x7ed58a22e890>) [p4, p1, p0]
++699: p58 = getfield_gc_r(p52, descr=<FieldP proc.ClosureVal.inst_lam 16 pure>)
++703: i59 = getfield_gc_i(p58, descr=<FieldS exp.LambdaExp.inst_nparams 16 pure>)
++707: i61 = int_ne(1, i59)
++711: guard_false(i61, descr=<Guard0x7ed58a22e8c0>) [p4, p1, p0]
++717: p62 = getfield_gc_r(p58, descr=<FieldP exp.LambdaExp.inst_body 8 pure>)
++721: p63 = getfield_gc_r(p52, descr=<FieldP proc.ClosureVal.inst_env 8 pure>)
++732: guard_value(p62, ConstPtr(ptr64), descr=<Guard0x7ed58a22e8f0>) [p4, p1, p0]
+debug_merge_point(0, 0, 'app/2')
++741: p65 = same_as_r(p63)
++744: label(p63, i56, p1, p36, p44, p52, p58, p65, descr=TargetToken(139455610699872))
+debug_merge_point(0, 0, 'app/2')
+debug_merge_point(0, 0, 'lambda/2')
+debug_merge_point(0, 0, 'app/2')
+debug_merge_point(0, 0, 'prim(+)')
+debug_merge_point(0, 0, 'app/2')
+debug_merge_point(0, 0, 'prim(+)')
+debug_merge_point(0, 0, 'app/2')
+debug_merge_point(0, 0, 'prim(quotient)')
+debug_merge_point(0, 0, 'var(n)')
+debug_merge_point(0, 0, 'const(100)')
++813: i67 = int_rshift(i56, 63)
++820: i68 = int_xor(i56, i67)
++826: i70 = uint_mul_high(i68, -6640827866535438581)
++839: i72 = uint_rshift(i70, 6)
++843: i73 = int_xor(i72, i67)
++846: i75 = int_mul(i73, 100)
++853: i76 = int_sub(i56, i75)
++859: i77 = int_is_true(i76)
++862: guard_true(i77, descr=<Guard0x7ed58a2300f8>) [i76, i56, i73, p1, p63]
++868: i79 = int_lt(i56, 0)
++881: i81 = int_ne(i79, 0)
++885: guard_false(i81, descr=<Guard0x7ed58a22e920>) [i76, i56, i73, p1, p63]
+debug_merge_point(0, 0, 'app/2')
+debug_merge_point(0, 0, 'prim(quotient)')
+debug_merge_point(0, 0, 'var(n)')
+debug_merge_point(0, 0, 'const(10)')
++891: i83 = uint_mul_high(i56, -3689348814741910323)
++911: i85 = uint_rshift(i83, 3)
++915: i87 = int_mul(i85, 10)
++922: i88 = int_sub(i56, i87)
++928: i89 = int_is_true(i88)
++931: guard_true(i89, descr=<Guard0x7ed58a22e950>) [i76, i56, i73, p1, p63]
++937: i90 = int_add(i73, i85)
+debug_merge_point(0, 0, 'app/2')
+debug_merge_point(0, 0, 'prim(remainder)')
+debug_merge_point(0, 0, 'var(n)')
+debug_merge_point(0, 0, 'const(10)')
++944: i91 = int_sub(i56, i87)
++950: i92 = int_is_true(i91)
++953: guard_true(i92, descr=<Guard0x7ed58a22e980>) [i76, i56, i73, p1, p63]
++959: i93 = int_add(i90, i91)
+debug_merge_point(0, 0, 'var(n)')
+debug_merge_point(0, 0, 'if')
+debug_merge_point(0, 0, 'app/2')
+debug_merge_point(0, 0, 'global(seq)')
+debug_merge_point(0, 0, 'if')
+debug_merge_point(0, 0, 'app/2')
+debug_merge_point(0, 0, 'prim(=)')
+debug_merge_point(0, 0, 'var(m)')
+debug_merge_point(0, 0, 'const(10)')
++962: i95 = int_eq(i93, 10)
++966: guard_false(i95, descr=<Guard0x7ed58a22e9b0>) [i76, i56, i73, p1, p63]
+debug_merge_point(0, 0, 'const(#f)')
+debug_merge_point(0, 0, 'app/2')
+debug_merge_point(0, 0, 'prim(=)')
+debug_merge_point(0, 0, 'var(n)')
+debug_merge_point(0, 0, 'const(0)')
++972: i97 = int_eq(i56, 0)
++976: guard_false(i97, descr=<Guard0x7ed58a22e9e0>) [i76, i56, i73, p1, p63]
+debug_merge_point(0, 0, 'var(b)')
+debug_merge_point(0, 0, 'app/1')
+debug_merge_point(0, 0, 'global(loop)')
+debug_merge_point(0, 0, 'app/2')
+debug_merge_point(0, 0, 'prim(-)')
+debug_merge_point(0, 0, 'var(n)')
+debug_merge_point(0, 0, 'const(1)')
++982: i99 = int_sub(i56, 1)
+debug_merge_point(0, 0, 'app/2')
++986: jump(p65, i99, p1, p36, p44, p52, p58, p65, descr=TargetToken(139455610699872))
++1008: --end of the loop--
+[163a4823b3f7] jit-log-opt-loop}
+[163a4823fe57] jit-tracing}
+[163a4827f953] {jit-tracing
+app/2
+prim(quotient)
+var(n)
+const(10)
+app/2
+prim(remainder)
+var(n)
+const(10)
+var(n)
+if
+app/2
+global(seq)
+if
+app/2
+prim(=)
+var(m)
+const(10)
+const(#f)
+app/2
+prim(=)
+var(n)
+const(0)
+var(b)
+app/1
+global(loop)
+app/2
+prim(-)
+var(n)
+const(1)
+app/2
+compiled new entry bridge
+[163a485b3b83] {jit-log-opt-loop
+# Loop 2 (app/2) : entry bridge with 268 ops
+[p0, p1]
+debug_merge_point(0, 0, 'app/2')
+debug_merge_point(0, 0, 'prim(quotient)')
+debug_merge_point(0, 0, 'var(n)')
++792: p2 = getfield_gc_r(p0, descr=<FieldP env.Frame.inst_vals 16>)
++803: p4 = getarrayitem_gc_r(p2, 0, descr=<ArrayP 8>)
+debug_merge_point(0, 0, 'const(10)')
++807: guard_class(p4, ConstClass(IntVal), descr=<Guard0x7ed58a230920>) [p1, p4]
++819: i6 = getfield_gc_i(p4, descr=<FieldS value.IntVal.inst_value 8 pure>)
++823: i8 = int_rshift(i6, 63)
++830: i9 = int_xor(i6, i8)
++836: i11 = uint_mul_high(i9, -3689348814741910323)
++849: i13 = uint_rshift(i11, 3)
++853: i14 = int_xor(i13, i8)
++856: i16 = int_mul(i14, 10)
++863: i17 = int_sub(i6, i16)
++866: i18 = int_is_true(i17)
++869: guard_false(i18, descr=<Guard0x7ed58a22fa00>) [p1, p4]
++875: guard_class(p1, 95047295101504, descr=<Guard0x7ed58a22f9d0>) [p1, p4]
++894: p20 = getfield_gc_r(p1, descr=<FieldP cont.AppKont.inst_vals 32 pure>)
++898: i21 = arraylen_gc(p20, descr=<ArrayP 8>)
++902: i23 = int_add_ovf(i21, 1)
++909: guard_no_overflow(descr=<Guard0x7ed58a22f9a0>) [p1, p4]
++915: p24 = new_array_clear(i23, descr=<ArrayP 8>)
++1021: call_n(ConstClass(ll_arraycopy__arrayPtr_arrayPtr_Signed_Signed_Signed), p20, p24, 0, 0, i21, descr=<Callv 0 rriii EF=2 OS=1>)
++1053: p29 = new_array_clear(1, descr=<ArrayP 8>)
++1098: p30 = new_with_vtable(descr=<SizeDescr 16>)
++1109: setfield_gc(p30, i14, descr=<FieldS value.IntVal.inst_value 8 pure>)
++1113: setarrayitem_gc(p29, 0, p30, descr=<ArrayP 8>)
++1117: call_n(ConstClass(ll_arraycopy__arrayPtr_arrayPtr_Signed_Signed_Signed), p29, p24, 0, i21, 1, descr=<Callv 0 rriii EF=2 OS=1>)
++1147: p35 = getfield_gc_r(p1, descr=<FieldP cont.AppKont.inst_app 8 pure>)
++1151: p36 = getfield_gc_r(p35, descr=<FieldP exp.AppExp.inst_rands 8 pure>)
++1155: i37 = arraylen_gc(p36, descr=<ArrayP 8>)
++1159: i38 = int_lt(i21, i37)
++1162: guard_false(i38, descr=<Guard0x7ed58a2308d8>) [i37, i21, p1, p36, p24]
++1168: p40 = getarrayitem_gc_pure_r(p24, 0, descr=<ArrayP 8>)
++1172: p41 = new_array_clear(i21, descr=<ArrayP 8>)
++1275: call_n(ConstClass(ll_arraycopy__arrayPtr_arrayPtr_Signed_Signed_Signed), p24, p41, 1, 0, i21, descr=<Callv 0 rriii EF=2 OS=1>)
++1307: p45 = getfield_gc_r(p1, descr=<FieldP cont.AppKont.inst_kont 24 pure>)
++1311: guard_class(p40, 95047295101848, descr=<Guard0x7ed58a230890>) [p40, p41, p45]
++1325: i47 = getfield_gc_i(p40, descr=<FieldS proc.PrimVal.inst_arity 8 pure>)
++1330: i48 = int_ne(i21, i47)
++1333: guard_false(i48, descr=<Guard0x7ed58a22f970>) [p40, p41, p45]
++1339: i49 = getfield_gc_i(p40, descr=<FieldS proc.PrimVal.inst_pid 24 pure>)
++1344: i51 = int_eq(i49, 21)
++1348: guard_false(i51, descr=<Guard0x7ed58a22f940>) [p40, p41, p45]
++1354: i53 = int_eq(i49, 20)
++1358: guard_false(i53, descr=<Guard0x7ed58a22f910>) [p40, p41, p45]
++1364: p55 = getarrayitem_gc_r(p41, 0, descr=<ArrayP 8>)
++1368: i57 = int_eq(i49, 11)
++1372: guard_false(i57, descr=<Guard0x7ed58a22f8e0>) [p40, p41, p45]
++1378: i59 = int_eq(i49, 12)
++1382: guard_false(i59, descr=<Guard0x7ed58a22f8b0>) [p40, p41, p45]
++1388: i61 = int_eq(i49, 15)
++1392: guard_false(i61, descr=<Guard0x7ed58a22f880>) [p40, p41, p45]
++1398: i63 = int_eq(i49, 16)
++1402: guard_false(i63, descr=<Guard0x7ed58a22f850>) [p40, p41, p45]
++1408: i65 = int_eq(i49, 17)
++1412: guard_false(i65, descr=<Guard0x7ed58a22f820>) [p40, p41, p45]
++1418: i67 = int_eq(i49, 18)
++1422: guard_false(i67, descr=<Guard0x7ed58a22f7f0>) [p40, p41, p45]
++1428: i69 = int_eq(i49, 19)
++1432: guard_false(i69, descr=<Guard0x7ed58a22f7c0>) [p40, p41, p45]
++1438: p71 = getarrayitem_gc_r(p41, 1, descr=<ArrayP 8>)
++1442: i73 = int_eq(i49, 13)
++1446: guard_false(i73, descr=<Guard0x7ed58a22f790>) [p40, p41, p45]
++1452: i75 = int_eq(i49, 14)
++1456: guard_false(i75, descr=<Guard0x7ed58a22f760>) [p40, p41, p45]
++1462: i77 = int_le(i49, 5)
++1466: guard_true(i77, descr=<Guard0x7ed58a22f730>) [p40, p41, p45]
++1472: guard_class(p55, ConstClass(IntVal), descr=<Guard0x7ed58a22f700>) [p40, p41, p45]
++1484: i79 = getfield_gc_i(p55, descr=<FieldS value.IntVal.inst_value 8 pure>)
++1488: guard_class(p71, ConstClass(IntVal), descr=<Guard0x7ed58a22f6d0>) [p40, p41, p45]
++1500: i81 = getfield_gc_i(p71, descr=<FieldS value.IntVal.inst_value 8 pure>)
++1504: guard_value(i49, 0, descr=<Guard0x7ed58a22f6a0>) [p40, p41, p45]
++1514: i83 = int_add_ovf(i79, i81)
++1517: guard_no_overflow(descr=<Guard0x7ed58a22f670>) [p40, p41, p45]
++1523: guard_class(p45, 95047295101504, descr=<Guard0x7ed58a22f640>) [p40, p41, p45]
++1535: p85 = getfield_gc_r(p45, descr=<FieldP cont.AppKont.inst_vals 32 pure>)
++1539: i86 = arraylen_gc(p85, descr=<ArrayP 8>)
++1543: i88 = int_add_ovf(i86, 1)
++1550: guard_no_overflow(descr=<Guard0x7ed58a22f610>) [p40, p41, p45]
++1556: p89 = new_array_clear(i88, descr=<ArrayP 8>)
++1670: call_n(ConstClass(ll_arraycopy__arrayPtr_arrayPtr_Signed_Signed_Signed), p85, p89, 0, 0, i86, descr=<Callv 0 rriii EF=2 OS=1>)
++1706: p94 = new_array_clear(1, descr=<ArrayP 8>)
++1751: p95 = new_with_vtable(descr=<SizeDescr 16>)
++1762: setfield_gc(p95, i83, descr=<FieldS value.IntVal.inst_value 8 pure>)
++1766: setarrayitem_gc(p94, 0, p95, descr=<ArrayP 8>)
++1770: call_n(ConstClass(ll_arraycopy__arrayPtr_arrayPtr_Signed_Signed_Signed), p94, p89, 0, i86, 1, descr=<Callv 0 rriii EF=2 OS=1>)
++1800: p100 = getfield_gc_r(p45, descr=<FieldP cont.AppKont.inst_app 8 pure>)
++1811: p101 = getfield_gc_r(p100, descr=<FieldP exp.AppExp.inst_rands 8 pure>)
++1815: i102 = arraylen_gc(p101, descr=<ArrayP 8>)
++1819: i103 = int_lt(i86, i102)
++1822: guard_true(i103, descr=<Guard0x7ed58a230848>) [i102, i86, p45, p101, p89]
++1828: p104 = getarrayitem_gc_pure_r(p101, i86, descr=<ArrayP 8>)
++1833: p105 = getfield_gc_r(p45, descr=<FieldP cont.AppKont.inst_env 16 pure>)
++1837: p106 = getfield_gc_r(p45, descr=<FieldP cont.AppKont.inst_kont 24 pure>)
++1848: guard_value(p104, ConstPtr(ptr107), descr=<Guard0x7ed58a22f5e0>) [i102, i86, p45, p101, p89]
+debug_merge_point(0, 0, 'app/2')
+debug_merge_point(0, 0, 'prim(remainder)')
+debug_merge_point(0, 0, 'var(n)')
++1857: p108 = getfield_gc_r(p105, descr=<FieldP env.Frame.inst_vals 16>)
++1861: p110 = getarrayitem_gc_r(p108, 0, descr=<ArrayP 8>)
+debug_merge_point(0, 0, 'const(10)')
++1865: guard_class(p110, ConstClass(IntVal), descr=<Guard0x7ed58a252ec0>) [i102, i86, p45, p101, p89]
++1877: i112 = getfield_gc_i(p110, descr=<FieldS value.IntVal.inst_value 8 pure>)
++1881: i114 = int_rshift(i112, 63)
++1888: i115 = int_xor(i112, i114)
++1894: i117 = uint_mul_high(i115, -3689348814741910323)
++1918: i119 = uint_rshift(i117, 3)
++1922: i120 = int_xor(i119, i114)
++1925: i122 = int_mul(i120, 10)
++1929: i123 = int_sub(i112, i122)
++1932: i124 = int_is_true(i123)
++1935: guard_false(i124, descr=<Guard0x7ed58a252ef0>) [i102, i86, p45, p101, p89]
++1941: i126 = int_add_ovf(i88, 1)
++1948: guard_no_overflow(descr=<Guard0x7ed58a252f20>) [i102, i86, p45, p101, p89]
++1954: p127 = new_array_clear(i126, descr=<ArrayP 8>)
++2079: call_n(ConstClass(ll_arraycopy__arrayPtr_arrayPtr_Signed_Signed_Signed), p89, p127, 0, 0, i88, descr=<Callv 0 rriii EF=2 OS=1>)
++2115: p132 = new_array_clear(1, descr=<ArrayP 8>)
++2160: p133 = new_with_vtable(descr=<SizeDescr 16>)
++2171: setfield_gc(p133, 0, descr=<FieldS value.IntVal.inst_value 8 pure>)
++2179: setarrayitem_gc(p132, 0, p133, descr=<ArrayP 8>)
++2183: call_n(ConstClass(ll_arraycopy__arrayPtr_arrayPtr_Signed_Signed_Signed), p132, p127, 0, i88, 1, descr=<Callv 0 rriii EF=2 OS=1>)
++2217: i139 = int_lt(i88, i102)
++2220: guard_false(i139, descr=<Guard0x7ed58a230a40>) [i102, i88, p101, p127, p89, p106, p105, p100]
++2226: p141 = getarrayitem_gc_pure_r(p127, 0, descr=<ArrayP 8>)
++2237: p142 = new_array_clear(i88, descr=<ArrayP 8>)
++2340: call_n(ConstClass(ll_arraycopy__arrayPtr_arrayPtr_Signed_Signed_Signed), p127, p142, 1, 0, i88, descr=<Callv 0 rriii EF=2 OS=1>)
++2372: guard_class(p141, 95047295101848, descr=<Guard0x7ed58a230a88>) [p141, p142, p106, None, None, None, None]
++2386: i148 = getfield_gc_i(p141, descr=<FieldS proc.PrimVal.inst_arity 8 pure>)
++2391: i149 = int_ne(i88, i148)
++2394: guard_false(i149, descr=<Guard0x7ed58a252f50>) [p141, p142, p106, None, None, None, None]
++2400: i150 = getfield_gc_i(p141, descr=<FieldS proc.PrimVal.inst_pid 24 pure>)
++2405: i152 = int_eq(i150, 21)
++2409: guard_false(i152, descr=<Guard0x7ed58a252f80>) [p141, p142, p106, None, None, None, None]
++2415: i154 = int_eq(i150, 20)
++2419: guard_false(i154, descr=<Guard0x7ed58a252fb0>) [p141, p142, p106, None, None, None, None]
++2425: p156 = getarrayitem_gc_r(p142, 0, descr=<ArrayP 8>)
++2429: i158 = int_eq(i150, 11)
++2433: guard_false(i158, descr=<Guard0x7ed58a252fe0>) [p141, p142, p106, None, None, None, None]
++2439: i160 = int_eq(i150, 12)
++2443: guard_false(i160, descr=<Guard0x7ed58a253010>) [p141, p142, p106, None, None, None, None]
++2449: i162 = int_eq(i150, 15)
++2453: guard_false(i162, descr=<Guard0x7ed58a253040>) [p141, p142, p106, None, None, None, None]
++2459: i164 = int_eq(i150, 16)
++2463: guard_false(i164, descr=<Guard0x7ed58a253070>) [p141, p142, p106, None, None, None, None]
++2469: i166 = int_eq(i150, 17)
++2473: guard_false(i166, descr=<Guard0x7ed58a2530a0>) [p141, p142, p106, None, None, None, None]
++2479: i168 = int_eq(i150, 18)
++2483: guard_false(i168, descr=<Guard0x7ed58a2530d0>) [p141, p142, p106, None, None, None, None]
++2489: i170 = int_eq(i150, 19)
++2493: guard_false(i170, descr=<Guard0x7ed58a253100>) [p141, p142, p106, None, None, None, None]
++2499: p172 = getarrayitem_gc_r(p142, 1, descr=<ArrayP 8>)
++2503: i174 = int_eq(i150, 13)
++2507: guard_false(i174, descr=<Guard0x7ed58a253130>) [p141, p142, p106, None, None, None, None]
++2513: i176 = int_eq(i150, 14)
++2517: guard_false(i176, descr=<Guard0x7ed58a253160>) [p141, p142, p106, None, None, None, None]
++2523: i178 = int_le(i150, 5)
++2527: guard_true(i178, descr=<Guard0x7ed58a253190>) [p141, p142, p106, None, None, None, None]
++2533: guard_class(p156, ConstClass(IntVal), descr=<Guard0x7ed58a2531c0>) [p141, p142, p106, None, None, None, None]
++2545: i180 = getfield_gc_i(p156, descr=<FieldS value.IntVal.inst_value 8 pure>)
++2549: guard_class(p172, ConstClass(IntVal), descr=<Guard0x7ed58a2531f0>) [p141, p142, p106, None, None, None, None]
++2561: i182 = getfield_gc_i(p172, descr=<FieldS value.IntVal.inst_value 8 pure>)
++2565: guard_value(i150, 0, descr=<Guard0x7ed58a253220>) [p141, p142, p106, None, None, None, None]
++2575: i184 = int_add_ovf(i180, i182)
++2578: guard_no_overflow(descr=<Guard0x7ed58a253250>) [p141, p142, p106, None, None, None, None]
++2584: guard_class(p106, 95047295101504, descr=<Guard0x7ed58a253280>) [p141, p142, p106, None, None, None, None]
++2603: p186 = getfield_gc_r(p106, descr=<FieldP cont.AppKont.inst_vals 32 pure>)
++2607: i187 = arraylen_gc(p186, descr=<ArrayP 8>)
++2611: i189 = int_add_ovf(i187, 1)
++2618: guard_no_overflow(descr=<Guard0x7ed58a2532b0>) [p141, p142, p106, None, None, None, None]
++2624: p190 = new_array_clear(i189, descr=<ArrayP 8>)
++2731: call_n(ConstClass(ll_arraycopy__arrayPtr_arrayPtr_Signed_Signed_Signed), p186, p190, 0, 0, i187, descr=<Callv 0 rriii EF=2 OS=1>)
++2763: p195 = new_array_clear(1, descr=<ArrayP 8>)
++2808: p196 = new_with_vtable(descr=<SizeDescr 16>)
++2819: setfield_gc(p196, i184, descr=<FieldS value.IntVal.inst_value 8 pure>)
++2823: setarrayitem_gc(p195, 0, p196, descr=<ArrayP 8>)
++2827: call_n(ConstClass(ll_arraycopy__arrayPtr_arrayPtr_Signed_Signed_Signed), p195, p190, 0, i187, 1, descr=<Callv 0 rriii EF=2 OS=1>)
++2857: p201 = getfield_gc_r(p106, descr=<FieldP cont.AppKont.inst_app 8 pure>)
++2868: p202 = getfield_gc_r(p201, descr=<FieldP exp.AppExp.inst_rands 8 pure>)
++2872: i203 = arraylen_gc(p202, descr=<ArrayP 8>)
++2876: i204 = int_lt(i187, i203)
++2879: guard_true(i204, descr=<Guard0x7ed58a230ad0>) [i203, i187, p106, p202, p190, None, None, None, None]
++2885: p205 = getarrayitem_gc_pure_r(p202, i187, descr=<ArrayP 8>)
++2890: p206 = getfield_gc_r(p106, descr=<FieldP cont.AppKont.inst_env 16 pure>)
++2894: p207 = getfield_gc_r(p106, descr=<FieldP cont.AppKont.inst_kont 24 pure>)
++2905: guard_value(p205, ConstPtr(ptr208), descr=<Guard0x7ed58a2532e0>) [i203, i187, p106, p202, p190, None, None, None, None]
+debug_merge_point(0, 0, 'var(n)')
++2914: p209 = getfield_gc_r(p206, descr=<FieldP env.Frame.inst_vals 16>)
++2918: p211 = getarrayitem_gc_r(p209, 0, descr=<ArrayP 8>)
++2922: i213 = int_add_ovf(i189, 1)
++2933: guard_no_overflow(descr=<Guard0x7ed58a253310>) [i203, i187, p106, p202, p190, None, None, None, None]
++2939: p214 = new_array_clear(i213, descr=<ArrayP 8>)
++3064: call_n(ConstClass(ll_arraycopy__arrayPtr_arrayPtr_Signed_Signed_Signed), p190, p214, 0, 0, i189, descr=<Callv 0 rriii EF=2 OS=1>)
++3104: p219 = new_array_clear(1, descr=<ArrayP 8>)
++3149: setarrayitem_gc(p219, 0, p211, descr=<ArrayP 8>)
++3160: call_n(ConstClass(ll_arraycopy__arrayPtr_arrayPtr_Signed_Signed_Signed), p219, p214, 0, i189, 1, descr=<Callv 0 rriii EF=2 OS=1>)
++3198: i224 = int_lt(i189, i203)
++3205: guard_false(i224, descr=<Guard0x7ed58a230b18>) [i203, i189, p202, p214, p190, p207, p206, p201, None, None, None, None]
++3211: p226 = getarrayitem_gc_pure_r(p214, 0, descr=<ArrayP 8>)
++3222: p227 = new_array_clear(i189, descr=<ArrayP 8>)
++3336: call_n(ConstClass(ll_arraycopy__arrayPtr_arrayPtr_Signed_Signed_Signed), p214, p227, 1, 0, i189, descr=<Callv 0 rriii EF=2 OS=1>)
++3372: guard_class(p226, 95047295101672, descr=<Guard0x7ed58a230b60>) [p226, p227, p207, None, None, None, None, None, None, None, None]
++3386: p232 = getfield_gc_r(p226, descr=<FieldP proc.ClosureVal.inst_lam 16 pure>)
++3390: i233 = getfield_gc_i(p232, descr=<FieldS exp.LambdaExp.inst_nparams 16 pure>)
++3394: i234 = int_ne(i189, i233)
++3397: guard_false(i234, descr=<Guard0x7ed58a253340>) [p226, p227, p207, None, None, None, None, None, None, None, None]
++3403: p235 = getfield_gc_r(p232, descr=<FieldP exp.LambdaExp.inst_body 8 pure>)
++3407: p236 = getfield_gc_r(p226, descr=<FieldP proc.ClosureVal.inst_env 8 pure>)
++3414: guard_value(p235, ConstPtr(ptr237), descr=<Guard0x7ed58a253370>) [p226, p227, p207, None, None, None, None, None, None, None, None]
+debug_merge_point(0, 0, 'if')
+debug_merge_point(0, 0, 'app/2')
+debug_merge_point(0, 0, 'global(seq)')
++3430: p239 = getfield_gc_r(ConstPtr(ptr238), descr=<FieldP env.GlobalCell.inst_value 16>)
++3441: i241 = instance_ptr_eq(p239, ConstPtr(ptr240))
++3444: guard_false(i241, descr=<Guard0x7ed58a2533a0>) [p226, p227, p207, None, None, None, None, None, None, None, None]
+debug_merge_point(0, 0, 'if')
+debug_merge_point(0, 0, 'app/2')
+debug_merge_point(0, 0, 'prim(=)')
+debug_merge_point(0, 0, 'var(m)')
++3450: p243 = getarrayitem_gc_r(p227, 0, descr=<ArrayP 8>)
+debug_merge_point(0, 0, 'const(10)')
++3454: guard_class(p243, ConstClass(IntVal), descr=<Guard0x7ed58a2533d0>) [p226, p227, p207, None, None, None, None, None, None, None, None]
++3466: i245 = getfield_gc_i(p243, descr=<FieldS value.IntVal.inst_value 8 pure>)
++3470: i247 = int_eq(i245, 10)
++3474: guard_false(i247, descr=<Guard0x7ed58a253400>) [p226, p227, p207, None, None, None, None, None, None, None, None]
+debug_merge_point(0, 0, 'const(#f)')
+debug_merge_point(0, 0, 'app/2')
+debug_merge_point(0, 0, 'prim(=)')
+debug_merge_point(0, 0, 'var(n)')
++3480: p249 = getarrayitem_gc_r(p227, 1, descr=<ArrayP 8>)
+debug_merge_point(0, 0, 'const(0)')
++3484: guard_class(p249, ConstClass(IntVal), descr=<Guard0x7ed58a253430>) [p226, p227, p207, None, None, None, None, None, None, None, None]
++3497: i251 = getfield_gc_i(p249, descr=<FieldS value.IntVal.inst_value 8 pure>)
++3501: i253 = int_eq(i251, 0)
++3505: guard_false(i253, descr=<Guard0x7ed58a253460>) [p226, p227, p207, None, None, None, None, None, None, None, None]
++3511: guard_class(p239, 95047295101672, descr=<Guard0x7ed58a253490>) [p226, p227, p207, None, None, None, None, None, None, None, None]
++3524: p255 = getfield_gc_r(p239, descr=<FieldP proc.ClosureVal.inst_lam 16 pure>)
++3528: i256 = getfield_gc_i(p255, descr=<FieldS exp.LambdaExp.inst_nparams 16 pure>)
++3532: i258 = int_ne(2, i256)
++3536: guard_false(i258, descr=<Guard0x7ed58a2534c0>) [p226, p227, p207, None, None, None, None, None, None, None, None]
++3542: p259 = getfield_gc_r(p255, descr=<FieldP exp.LambdaExp.inst_body 8 pure>)
++3546: p260 = getfield_gc_r(p239, descr=<FieldP proc.ClosureVal.inst_env 8 pure>)
++3553: guard_value(p259, ConstPtr(ptr261), descr=<Guard0x7ed58a2534f0>) [p226, p227, p207, None, None, None, None, None, None, None, None]
+debug_merge_point(0, 0, 'var(b)')
+debug_merge_point(0, 0, 'app/1')
+debug_merge_point(0, 0, 'global(loop)')
++3569: p263 = getfield_gc_r(ConstPtr(ptr262), descr=<FieldP env.GlobalCell.inst_value 16>)
++3573: i265 = instance_ptr_eq(p263, ConstPtr(ptr264))
++3576: guard_false(i265, descr=<Guard0x7ed58a253520>) [p226, p227, p207, None, None, None, None, None, None, None, None]
+debug_merge_point(0, 0, 'app/2')
+debug_merge_point(0, 0, 'prim(-)')
+debug_merge_point(0, 0, 'var(n)')
+debug_merge_point(0, 0, 'const(1)')
++3582: i267 = int_sub_ovf(i251, 1)
++3586: guard_no_overflow(descr=<Guard0x7ed58a253550>) [p226, p227, p207, None, None, None, None, None, None, None, None]
++3592: guard_class(p263, 95047295101672, descr=<Guard0x7ed58a253580>) [p226, p227, p207, None, None, None, None, None, None, None, None]
++3605: p269 = getfield_gc_r(p263, descr=<FieldP proc.ClosureVal.inst_lam 16 pure>)
++3609: i270 = getfield_gc_i(p269, descr=<FieldS exp.LambdaExp.inst_nparams 16 pure>)
++3614: i272 = int_ne(1, i270)
++3618: guard_false(i272, descr=<Guard0x7ed58a2535b0>) [p226, p227, p207, None, None, None, None, None, None, None, None]
++3624: p273 = getfield_gc_r(p269, descr=<FieldP exp.LambdaExp.inst_body 8 pure>)
++3629: p274 = getfield_gc_r(p263, descr=<FieldP proc.ClosureVal.inst_env 8 pure>)
++3640: guard_value(p273, ConstPtr(ptr275), descr=<Guard0x7ed58a2535e0>) [p226, p227, p207, None, None, None, None, None, None, None, None]
+debug_merge_point(0, 0, 'app/2')
++3649: i277 = int_ge(i267, 0)
++3653: guard_true(i277, descr=<Guard0x7ed58a230ba8>) [p207, i267, p274, None, None, None, None, None, None, None, None]
++3659: jump(p274, i267, p207, p239, p255, p263, p269, p274, descr=TargetToken(139455610699872))
++3728: --end of the loop--
+[163a4862c60f] jit-log-opt-loop}
+[163a48646ee7] jit-tracing}
+[163a486a3acf] {jit-tracing
+app/2
+prim(quotient)
+var(n)
+const(10)
+app/2
+prim(remainder)
+var(n)
+const(10)
+var(n)
+if
+app/2
+global(seq)
+if
+app/2
+prim(=)
+var(m)
+const(10)
+const(#f)
+app/2
+prim(=)
+var(n)
+const(0)
+var(b)
+app/1
+global(loop)
+app/2
+prim(-)
+var(n)
+const(1)
+app/2
+compiled new bridge
+[163a488aa16b] {jit-log-opt-bridge
+# bridge out of Guard 0x7ed58a22e950 with 74 ops
+[i0, i1, i2, p3, p4]
++187: i5 = int_is_true(i0)
++190: guard_true(i5, descr=<Guard0x7ed58a230c38>) [i0, i1, i2, p3, p4]
++196: i7 = int_lt(i1, 0)
++209: i9 = int_ne(i7, 0)
++213: guard_false(i9, descr=<Guard0x7ed58a2539d0>) [i0, i1, i2, p3, p4]
+debug_merge_point(0, 0, 'app/2')
+debug_merge_point(0, 0, 'prim(quotient)')
+debug_merge_point(0, 0, 'var(n)')
+debug_merge_point(0, 0, 'const(10)')
++219: i11 = uint_mul_high(i1, -3689348814741910323)
++232: i13 = uint_rshift(i11, 3)
++236: i15 = int_mul(i13, 10)
++243: i16 = int_sub(i1, i15)
++249: i17 = int_is_true(i16)
++252: guard_false(i17, descr=<Guard0x7ed58a253a00>) [i0, i1, i2, p3, p4]
++258: i18 = int_add_ovf(i2, i13)
++265: guard_no_overflow(descr=<Guard0x7ed58a253a30>) [i0, i1, i2, p3, p4]
+debug_merge_point(0, 0, 'app/2')
+debug_merge_point(0, 0, 'prim(remainder)')
+debug_merge_point(0, 0, 'var(n)')
+debug_merge_point(0, 0, 'const(10)')
++271: i19 = int_sub(i1, i15)
++277: i20 = int_is_true(i19)
++280: guard_false(i20, descr=<Guard0x7ed58a253a60>) [i0, i1, i2, p3, p4]
+debug_merge_point(0, 0, 'var(n)')
+debug_merge_point(0, 0, 'if')
+debug_merge_point(0, 0, 'app/2')
+debug_merge_point(0, 0, 'global(seq)')
++293: p22 = getfield_gc_r(ConstPtr(ptr21), descr=<FieldP env.GlobalCell.inst_value 16>)
++304: i24 = instance_ptr_eq(p22, ConstPtr(ptr23))
++307: guard_false(i24, descr=<Guard0x7ed58a253a90>) [i0, i1, i2, p3, p4]
+debug_merge_point(0, 0, 'if')
+debug_merge_point(0, 0, 'app/2')
+debug_merge_point(0, 0, 'prim(=)')
+debug_merge_point(0, 0, 'var(m)')
+debug_merge_point(0, 0, 'const(10)')
++313: i26 = int_eq(i18, 10)
++317: guard_false(i26, descr=<Guard0x7ed58a253ac0>) [i0, i1, i2, p3, p4]
+debug_merge_point(0, 0, 'const(#f)')
+debug_merge_point(0, 0, 'app/2')
+debug_merge_point(0, 0, 'prim(=)')
+debug_merge_point(0, 0, 'var(n)')
+debug_merge_point(0, 0, 'const(0)')
++323: i28 = int_eq(i1, 0)
++327: guard_false(i28, descr=<Guard0x7ed58a253af0>) [i0, i1, i2, p3, p4]
++333: guard_class(p22, 95047295101672, descr=<Guard0x7ed58a253b20>) [i0, i1, i2, p3, p4]
++346: p30 = getfield_gc_r(p22, descr=<FieldP proc.ClosureVal.inst_lam 16 pure>)
++350: i31 = getfield_gc_i(p30, descr=<FieldS exp.LambdaExp.inst_nparams 16 pure>)
++354: i33 = int_ne(2, i31)
++358: guard_false(i33, descr=<Guard0x7ed58a253b50>) [i0, i1, i2, p3, p4]
++364: p34 = getfield_gc_r(p30, descr=<FieldP exp.LambdaExp.inst_body 8 pure>)
++368: p35 = getfield_gc_r(p22, descr=<FieldP proc.ClosureVal.inst_env 8 pure>)
++375: guard_value(p34, ConstPtr(ptr36), descr=<Guard0x7ed58a253b80>) [i0, i1, i2, p3, p4]
+debug_merge_point(0, 0, 'var(b)')
+debug_merge_point(0, 0, 'app/1')
+debug_merge_point(0, 0, 'global(loop)')
++391: p38 = getfield_gc_r(ConstPtr(ptr37), descr=<FieldP env.GlobalCell.inst_value 16>)
++395: i40 = instance_ptr_eq(p38, ConstPtr(ptr39))
++398: guard_false(i40, descr=<Guard0x7ed58a253bb0>) [i0, i1, i2, p3, p4]
+debug_merge_point(0, 0, 'app/2')
+debug_merge_point(0, 0, 'prim(-)')
+debug_merge_point(0, 0, 'var(n)')
+debug_merge_point(0, 0, 'const(1)')
++404: i42 = int_sub(i1, 1)
++408: guard_class(p38, 95047295101672, descr=<Guard0x7ed58a253be0>) [i0, i1, i2, p3, p4]
++422: p44 = getfield_gc_r(p38, descr=<FieldP proc.ClosureVal.inst_lam 16 pure>)
++427: i45 = getfield_gc_i(p44, descr=<FieldS exp.LambdaExp.inst_nparams 16 pure>)
++431: i47 = int_ne(1, i45)
++435: guard_false(i47, descr=<Guard0x7ed58a253c10>) [i0, i1, i2, p3, p4]
++441: p48 = getfield_gc_r(p44, descr=<FieldP exp.LambdaExp.inst_body 8 pure>)
++445: p49 = getfield_gc_r(p38, descr=<FieldP proc.ClosureVal.inst_env 8 pure>)
++457: guard_value(p48, ConstPtr(ptr50), descr=<Guard0x7ed58a253c40>) [i0, i1, i2, p3, p4]
+debug_merge_point(0, 0, 'app/2')
++466: jump(p49, i42, p3, p22, p30, p38, p44, p49, descr=TargetToken(139455610699872))
++528: --end of the loop--
+[163a488c69fb] jit-log-opt-bridge}
+[163a488c8e77] jit-tracing}
+[163a48936fa3] {jit-tracing
+app/2
+prim(quotient)
+var(n)
+const(10)
+app/2
+prim(remainder)
+var(n)
+const(10)
+var(n)
+if
+app/2
+global(seq)
+if
+app/2
+prim(=)
+var(m)
+const(10)
+const(#f)
+app/2
+prim(=)
+var(n)
+const(0)
+var(b)
+app/1
+global(loop)
+app/2
+prim(-)
+var(n)
+const(1)
+app/2
+compiled new bridge
+[163a48b190af] {jit-log-opt-bridge
+# bridge out of Guard 0x7ed58a2300f8 with 77 ops
+[i0, i1, i2, p3, p4]
++203: i5 = int_is_true(i0)
++206: guard_false(i5, descr=<Guard0x7ed58a230cc8>) [i0, i1, i2, p3, p4]
+debug_merge_point(0, 0, 'app/2')
+debug_merge_point(0, 0, 'prim(quotient)')
+debug_merge_point(0, 0, 'var(n)')
+debug_merge_point(0, 0, 'const(10)')
++212: i7 = int_rshift(i1, 63)
++219: i8 = int_xor(i1, i7)
++225: i10 = uint_mul_high(i8, -3689348814741910323)
++245: i12 = uint_rshift(i10, 3)
++249: i13 = int_xor(i12, i7)
++252: i15 = int_mul(i13, 10)
++259: i16 = int_sub(i1, i15)
++265: i17 = int_is_true(i16)
++268: guard_false(i17, descr=<Guard0x7ed58a260050>) [i0, i1, i2, p3, p4]
++274: i18 = int_add_ovf(i2, i13)
++281: guard_no_overflow(descr=<Guard0x7ed58a260080>) [i0, i1, i2, p3, p4]
+debug_merge_point(0, 0, 'app/2')
+debug_merge_point(0, 0, 'prim(remainder)')
+debug_merge_point(0, 0, 'var(n)')
+debug_merge_point(0, 0, 'const(10)')
++287: i19 = int_sub(i1, i15)
++293: i20 = int_is_true(i19)
++296: guard_false(i20, descr=<Guard0x7ed58a2600b0>) [i0, i1, i2, p3, p4]
+debug_merge_point(0, 0, 'var(n)')
+debug_merge_point(0, 0, 'if')
+debug_merge_point(0, 0, 'app/2')
+debug_merge_point(0, 0, 'global(seq)')
++309: p22 = getfield_gc_r(ConstPtr(ptr21), descr=<FieldP env.GlobalCell.inst_value 16>)
++320: i24 = instance_ptr_eq(p22, ConstPtr(ptr23))
++323: guard_false(i24, descr=<Guard0x7ed58a2600e0>) [i0, i1, i2, p3, p4]
+debug_merge_point(0, 0, 'if')
+debug_merge_point(0, 0, 'app/2')
+debug_merge_point(0, 0, 'prim(=)')
+debug_merge_point(0, 0, 'var(m)')
+debug_merge_point(0, 0, 'const(10)')
++329: i26 = int_eq(i18, 10)
++333: guard_false(i26, descr=<Guard0x7ed58a260110>) [i0, i1, i2, p3, p4]
+debug_merge_point(0, 0, 'const(#f)')
+debug_merge_point(0, 0, 'app/2')
+debug_merge_point(0, 0, 'prim(=)')
+debug_merge_point(0, 0, 'var(n)')
+debug_merge_point(0, 0, 'const(0)')
++339: i28 = int_eq(i1, 0)
++343: guard_false(i28, descr=<Guard0x7ed58a260140>) [i0, i1, i2, p3, p4]
++349: guard_class(p22, 95047295101672, descr=<Guard0x7ed58a260170>) [i0, i1, i2, p3, p4]
++362: p30 = getfield_gc_r(p22, descr=<FieldP proc.ClosureVal.inst_lam 16 pure>)
++366: i31 = getfield_gc_i(p30, descr=<FieldS exp.LambdaExp.inst_nparams 16 pure>)
++370: i33 = int_ne(2, i31)
++374: guard_false(i33, descr=<Guard0x7ed58a2601a0>) [i0, i1, i2, p3, p4]
++380: p34 = getfield_gc_r(p30, descr=<FieldP exp.LambdaExp.inst_body 8 pure>)
++384: p35 = getfield_gc_r(p22, descr=<FieldP proc.ClosureVal.inst_env 8 pure>)
++391: guard_value(p34, ConstPtr(ptr36), descr=<Guard0x7ed58a2601d0>) [i0, i1, i2, p3, p4]
+debug_merge_point(0, 0, 'var(b)')
+debug_merge_point(0, 0, 'app/1')
+debug_merge_point(0, 0, 'global(loop)')
++407: p38 = getfield_gc_r(ConstPtr(ptr37), descr=<FieldP env.GlobalCell.inst_value 16>)
++411: i40 = instance_ptr_eq(p38, ConstPtr(ptr39))
++414: guard_false(i40, descr=<Guard0x7ed58a260200>) [i0, i1, i2, p3, p4]
+debug_merge_point(0, 0, 'app/2')
+debug_merge_point(0, 0, 'prim(-)')
+debug_merge_point(0, 0, 'var(n)')
+debug_merge_point(0, 0, 'const(1)')
++420: i42 = int_sub_ovf(i1, 1)
++427: guard_no_overflow(descr=<Guard0x7ed58a260230>) [i0, i1, i2, p3, p4]
++433: guard_class(p38, 95047295101672, descr=<Guard0x7ed58a260260>) [i0, i1, i2, p3, p4]
++447: p44 = getfield_gc_r(p38, descr=<FieldP proc.ClosureVal.inst_lam 16 pure>)
++452: i45 = getfield_gc_i(p44, descr=<FieldS exp.LambdaExp.inst_nparams 16 pure>)
++456: i47 = int_ne(1, i45)
++460: guard_false(i47, descr=<Guard0x7ed58a260290>) [i0, i1, i2, p3, p4]
++466: p48 = getfield_gc_r(p44, descr=<FieldP exp.LambdaExp.inst_body 8 pure>)
++470: p49 = getfield_gc_r(p38, descr=<FieldP proc.ClosureVal.inst_env 8 pure>)
++482: guard_value(p48, ConstPtr(ptr50), descr=<Guard0x7ed58a2602c0>) [i0, i1, i2, p3, p4]
+debug_merge_point(0, 0, 'app/2')
++491: i52 = int_ge(i42, 0)
++495: guard_true(i52, descr=<Guard0x7ed58a230d10>) [p3, i42, p49, None, None]
++501: jump(p49, i42, p3, p22, p30, p38, p44, p49, descr=TargetToken(139455610699872))
++560: --end of the loop--
+[163a48b4c1cb] jit-log-opt-bridge}
+[163a48b4ed63] jit-tracing}
+[163a4bf11a83] {jit-summary
+Tracing:      	4	0.005799
+Backend:      	4	0.001335
+TOTAL:      		0.034867
+ops:             	5062
+heapcached ops:  	996
+recorded ops:    	4274
+  calls:         	273
+guards:          	1226
+opt ops:         	582
+opt guards:      	124
+opt guards shared:	109
+forcings:        	0
+abort: trace too long:	0
+abort: compiling:	0
+abort: vable escape:	0
+abort: bad loop: 	0
+abort: force quasi-immut:	0
+abort: segmenting trace:	0
+virtualizables forced:	0
+nvirtuals:       	39
+nvholes:         	0
+nvreused:        	0
+vecopt tried:    	0
+vecopt success:  	0
+Total # of loops:	2
+Total # of bridges:	2
+Freed # of loops:	0
+Freed # of bridges:	0
+[163a4bf18de7] jit-summary}
+[163a4bf240cf] {jit-backend-counts
+entry 1:54
+TargetToken(139455610699808):54
+TargetToken(139455610699872):9998907
+entry 2:371
+bridge 139455610677584:899703
+bridge 139455610683640:99789
+[163a4bf2501f] jit-backend-counts}

@@ -1,0 +1,48 @@
+{
+ "id": "20261106-1059-clos",
+ "date": "2026-11-06 11:14",
+ "note": "小宮先生メールの最後の例: let を展開した lambda のクロージャ生成 (毎周 / letrec / トップ・レベルに移動)",
+ "runs": 10,
+ "warm_runs": 5,
+ "impls": [
+  "CEK",
+  "CPS",
+  "3imp",
+  "3imp_vable"
+ ],
+ "examples": [
+  "clos-naive",
+  "clos-letrec",
+  "clos-global"
+ ],
+ "log_kinds": [
+  "full",
+  "min0",
+  "min1",
+  "min2",
+  "min3",
+  "min4"
+ ],
+ "pypylog": {
+  "full": "gc-hardware,jit-tracing,jit-log-opt,jit-abort,jit-summary,jit-backend-counts",
+  "min": "gc-hardware,jit-tracing,jit-summary"
+ },
+ "cpu": "AMD Ryzen 7 7730U with Radeon Graphics (taskset -c 2)",
+ "host": "Linux KAGAJOTAISHIHP 6.6.87.2-microsoft-standard-WSL2 #1 SMP PREEMPT_DYNAMIC Thu Jun  5 18:30:46 UTC 2025 x86_64 x86_64",
+ "binaries": {
+  "3imp-jit": "aabbc3f85c68a033ce8eba1956143e69df924add3b8ca6b45fc1b04700e5b149",
+  "3imp-nojit": "8a9a4e5de8e3f48d10c3274b8e9b2f7ae162fe51c46d5edf1a32ec8a835a806a",
+  "3imp_vable-jit": "0fffe385d7df2d8894876098aecf166aeb6b5db80955c042444c464e237030f0",
+  "3imp_vable-nojit": "defcbfc477f2a74da98099095257181030c44951aaa958b6251667cb4bfca042",
+  "CEK-jit": "c9e9912fa902e49489bff2ce6ce4e542b0396319088f7b4ec6a46382c712c443",
+  "CEK-nojit": "7c52c669b3e4af13fcde3845b519539fb455cfaf903a6e7c4f18ef347fa452eb",
+  "CPS-jit": "d8fc7eabc9f752747ae83078ff265e58cfb945030cd442693164ded167a1df12",
+  "CPS-nojit": "10c6ed68f1c62db0d49df52adb6e52b807d67026a5af437d68d2881d7a98f954"
+ },
+ "examples_sha256": {
+  "clos-global.scm": "498027eee3ec15198c6f9761058f73ba4406be9bb9cd4321e7fcc99f7713df93",
+  "clos-letrec.scm": "354189a7feb102de5d1e4dd48dcdddfde347c5b6c524cda716c288d44bc6e9d5",
+  "clos-naive.scm": "4b50df7e40cbde74d3b36a5b392e50e21e86d7b9e21b114913f17b1e4c976c17",
+  "empty.scm": "bba35ec72ab37294b160ba9ca5709d922a6de4a6cb9a00b26a011361b9253b32"
+ }
+}

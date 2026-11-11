@@ -1,6 +1,6 @@
 # -*- coding: utf-8 -*-
 # WSL 上の python3 で実行する計測スクリプト
-#   python3 bench/run_bench.py [--runs N] [--tag TAG] [--note "メモ"]
+#   python3 bench/run_bench.py [--runs N] [--tag TAG] [--note "メモ"] [--examples a,b,...]
 # バイナリをネイティブ FS にコピーし、時間計測とログ採取を行って JSON に書き出す
 # 結果は計測回ごとに bench/results/runs/<日時>[-TAG]/ に置く (一覧・比較は logtool.py)
 import argparse
@@ -121,13 +121,16 @@ def meta(rid, a):
 
 
 def main():
+    global EXAMPLES
     ap = argparse.ArgumentParser()
     ap.add_argument("--runs", type=int, default=10)
     ap.add_argument("--warm-runs", type=int, default=5)
     ap.add_argument("--tag", default="", help="計測回 ID の末尾に付ける名前")
     ap.add_argument("--note", default="", help="計測回のメモ")
     ap.add_argument("--out", help="出力先 (既定は results/runs/<日時>[-TAG])")
+    ap.add_argument("--examples", default=",".join(EXAMPLES), help="例題名をカンマ区切りで")
     a = ap.parse_args()
+    EXAMPLES = a.examples.split(",")
     rid = os.path.basename(a.out.rstrip("/")) if a.out else logtool.new_run_id(a.tag)
     a.out = a.out or logtool.run_dir(rid)
     if os.path.exists(a.out):
@@ -141,7 +144,7 @@ def main():
         for m in v["min"]:
             m["path"] = os.path.join(a.out, "logs", os.path.basename(m["path"]))
     with open(os.path.join(a.out, "raw.json"), "w") as f:
-        json.dump({"date": time.strftime("%Y-%m-%d %H:%M"), "runs": a.runs,
+        json.dump({"date": time.strftime("%Y-%m-%d %H:%M"), "runs": a.runs, "examples": EXAMPLES,
                    "times": times, "logs": logs}, f, indent=1)
     logtool.save_meta(a.out, meta(rid, a))
     print("-> %s" % a.out)

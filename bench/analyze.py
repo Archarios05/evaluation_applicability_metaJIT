@@ -15,6 +15,9 @@ LABELS = {
     "let-loop": "`let-loop`（letrec + 関数位置の lambda, 10^7 回）",
     "fib": "`fib`（fib 30）",
     "sum": "`sum`（非末尾再帰 10^6 段）",
+    "clos-naive": "`clos-naive`（関数位置の lambda, 毎周クロージャ生成, 10^7 回）",
+    "clos-letrec": "`clos-letrec`（letrec で名前を付けた lambda, 毎周生成, 10^7 回）",
+    "clos-global": "`clos-global`（トップ・レベルに出した lambda, 生成 1 回, 10^7 回）",
 }
 SEC = re.compile(r"^\[([0-9a-f]+)\] (\{)?([a-z0-9-]+)(\})?$")
 
@@ -119,6 +122,7 @@ def analyze(rdir):
     raw = json.load(open(os.path.join(rdir, "raw.json")))
     local = lambda p: os.path.join(rdir, "logs", os.path.basename(p))
     out = {"date": raw["date"], "runs": raw["runs"], "time": {}, "jit": {},
+           "examples": raw.get("examples", EXAMPLES),
            "warm_runs": len(next(iter(raw["logs"].values()))["min"]),
            "impls": [im for im in IMPLS if any(k.startswith(im + "/") for k in raw["logs"])]}
     for k, v in raw["times"].items():
@@ -175,6 +179,7 @@ def ok(r):
 def tables(d):
     T, J = d["time"], d["jit"]
     impls = d.get("impls", IMPLS[:3])
+    EX = d.get("examples", EXAMPLES)
     head = "| 例題 | " + " | ".join(impls) + " |\n| --- |" + " ---: |" * len(impls)
     L = []
     L.append("# 計測結果\n")
@@ -187,7 +192,7 @@ def tables(d):
     L.append("### 1-a. 実行時間 (秒, 最小値)\n")
     L.append("| 例題 | " + " | ".join("%s-%s" % (im, mo) for im in impls for mo in ("nojit", "jit")) + " |")
     L.append("| --- |" + " ---: |" * (2 * len(impls)))
-    for ex in EXAMPLES + ["empty"]:
+    for ex in EX + ["empty"]:
         row = [LABELS.get(ex, "`(display 0)`（起動コスト）")]
         for im in impls:
             for mo in ("nojit", "jit"):
@@ -196,7 +201,7 @@ def tables(d):
         L.append("| " + " | ".join(row) + " |")
     L.append("\n### 1-b. 速度向上比 (nojit ÷ jit)\n")
     L.append(head)
-    for ex in EXAMPLES:
+    for ex in EX:
         row = [LABELS[ex]]
         for im in impls:
             a, b = T["%s-nojit/%s" % (im, ex)], T["%s-jit/%s" % (im, ex)]
@@ -205,7 +210,7 @@ def tables(d):
     L.append("\n### 1-c. 速度向上比 (起動コストを差し引いた場合)\n")
     L.append("`(display 0)` の時間を各バイナリの起動コストとみなして差し引いた比。\n")
     L.append(head)
-    for ex in EXAMPLES:
+    for ex in EX:
         row = [LABELS[ex]]
         for im in impls:
             a, b = T["%s-nojit/%s" % (im, ex)], T["%s-jit/%s" % (im, ex)]
@@ -229,25 +234,25 @@ def tables(d):
     L.append("### 2-a. 生成された全トレース (ループ + ブリッジ) の合計\n")
     L.append("`jit-summary` の `guards` (トレース記録時) と `opt guards` (最適化後) を「記録 → 最適化後」で示す。\n")
     L.append(head)
-    for ex in EXAMPLES:
+    for ex in EX:
         L.append(jrow(ex, lambda j: "%d → %d" % (sv(j, "guards"), sv(j, "opt guards"))))
     L.append("\n### 2-b. 最も多く回ったループ 1 周あたりのガード数 (最適化後)\n")
     L.append("`jit-log-opt` と `jit-backend-counts` を有効にした別の実行から取った値。\n")
     L.append(head)
-    for ex in EXAMPLES:
+    for ex in EX:
         L.append(jrow(ex, lambda j: str(j["hot"]["guards"]) if j["hot"] else "—"))
 
     L.append("\n## 3. 命令数\n")
     L.append("### 3-a. 生成された全トレースの IR 命令数の合計\n")
     L.append("`jit-summary` の `recorded ops` (トレース記録時) と `opt ops` (最適化後) を「記録 → 最適化後」で示す。\n")
     L.append(head)
-    for ex in EXAMPLES:
+    for ex in EX:
         L.append(jrow(ex, lambda j: "%d → %d" % (sv(j, "recorded ops"), sv(j, "opt ops"))))
     L.append("\n### 3-b. 最も多く回ったループ 1 周あたりの IR 命令数 (最適化後)\n")
     L.append("`label` / `jump` / `debug_merge_point` を除いた命令数。括弧内はその 1 周に含まれる"
              "インタプリタのステップ数 (`debug_merge_point` の数 = 合流点を通過した回数)。\n")
     L.append(head)
-    for ex in EXAMPLES:
+    for ex in EX:
         L.append(jrow(ex, lambda j: "%d (%d)" % (j["hot"]["ops"], j["hot"]["steps"]) if j["hot"] else "—"))
 
     L.append("\n## 4. ウォームアップ時間\n")
@@ -255,26 +260,26 @@ def tables(d):
              "時刻は TSC (1996.198 MHz) から換算し、起点は GC 初期化 (`gc-hardware`)。\n" % d["warm_runs"])
     L.append("### 4-a. 起動から最初のループのコンパイル完了まで\n")
     L.append(head)
-    for ex in EXAMPLES:
+    for ex in EX:
         L.append(jrow(ex, lambda j: f(j["warm"]["first_loop"], "%.4f")))
     if any(j["aborts"] for j in J.values()):
         L.append("\n— は abort があったもの。最初のトレースがループとは限らないので出していない。")
     L.append("\n### 4-b. 起動から最後のトレースのコンパイル完了まで (JIT が安定するまで)\n")
     L.append("括弧内は実行全体に占める割合。\n")
     L.append(head)
-    for ex in EXAMPLES:
+    for ex in EX:
         L.append(jrow(ex, lambda j: "%s (%.0f%%)" % (f(j["warm"]["last_compile"], "%.4f"),
                                                      100 * j["warm"]["last_compile"] / j["warm"]["total"])
                       if j["warm"]["last_compile"] is not None else "—"))
     L.append("\n### 4-c. JIT コンパイルに費やした時間の合計 (トレース記録 + 最適化 + 機械語生成)\n")
     L.append(head)
-    for ex in EXAMPLES:
+    for ex in EX:
         L.append(jrow(ex, lambda j: f(j["warm"]["compile"], "%.4f")))
 
     L.append("\n## 参考: 生成されたトレースの数\n")
     L.append("「ループ / ブリッジ / abort」。\n")
     L.append(head)
-    for ex in EXAMPLES:
+    for ex in EX:
         L.append(jrow(ex, lambda j: "%d / %d / %d" % (j["loops"], j["bridges"], j["aborts"])))
     L.append("\n2-a, 3-a と上の表は、4 と同じ最小ログの実行の `jit-summary` から取った (%d 回とも同じ値)。" % d["warm_runs"])
     for k, j in sorted(J.items()):

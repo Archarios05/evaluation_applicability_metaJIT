@@ -13,13 +13,13 @@ class Frame(object):
 
     def __init__(self, vals, parent):
         self.vals = vals
-        self.parent = parent
+        self.parent = parent #連結リスト
 
 
 @unroll_safe
 def frame_at(env, depth):
     for i in range(depth):
-        env = env.parent
+        env = env.parent 
     return env
 
 

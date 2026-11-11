@@ -84,6 +84,7 @@ class W_Procedure(W_Object):
 
 class W_Closure(W_Procedure):
     # clambda の値。自由変数の値 (または box) をコピーして持つ
+    # クロージャの中に外側の変数をすべてコピーする
     _immutable_fields_ = ["body", "nparams", "free[*]"]
 
     def __init__(self, body, nparams, free):
@@ -94,6 +95,7 @@ class W_Closure(W_Procedure):
 
 class W_Functional(W_Procedure):
     # slambda の値。外側の変数は静的リンク link (スタック上のフレーム) からたどる
+    # W_Functional の場合、link が不変でも、たどった先のフレームの vars は書き換わりうるので,変数の値は定数にならない
     _immutable_fields_ = ["body", "nparams", "link"]
 
     def __init__(self, body, nparams, link):

@@ -1,0 +1,825 @@
+{
+ "date": "2026-11-06 11:14",
+ "runs": 10,
+ "examples": [
+  "clos-naive",
+  "clos-letrec",
+  "clos-global"
+ ],
+ "times": {
+  "CEK-nojit/clos-naive": {
+   "times": [
+    9.612578277001376,
+    9.378822431001026,
+    9.220360993000213,
+    9.210915442999976,
+    9.390538891999313,
+    9.252305871999852,
+    9.27859242699924,
+    9.96348397300062,
+    9.94169383299959,
+    9.215482245001112
+   ],
+   "output": "91\n82\n73\n64\n55\n46\n37\n28\n19\n#t",
+   "rc": 0
+  },
+  "CEK-nojit/clos-letrec": {
+   "times": [
+    9.560489229999803,
+    10.13742964999983,
+    10.079671014998894,
+    10.000745297998947,
+    9.88830229999985,
+    10.393568460000097,
+    12.560747961999368,
+    10.78701145299965,
+    9.52894156900038,
+    9.833212626999739
+   ],
+   "output": "91\n82\n73\n64\n55\n46\n37\n28\n19\n#t",
+   "rc": 0
+  },
+  "CEK-nojit/clos-global": {
+   "times": [
+    9.411740925999766,
+    9.38794308300021,
+    9.525397749999684,
+    9.398449685000742,
+    9.247340715999599,
+    9.298020914999142,
+    9.566964379000638,
+    9.374074006000228,
+    9.268866544000048,
+    9.538685051000357
+   ],
+   "output": "91\n82\n73\n64\n55\n46\n37\n28\n19\n#t",
+   "rc": 0
+  },
+  "CEK-nojit/empty": {
+   "times": [
+    0.0030787630003032973,
+    0.0029492369994841283,
+    0.0027379850016586715,
+    0.003221876000679913,
+    0.003658183999505127,
+    0.0031343190003099153,
+    0.0031636439998692367,
+    0.0026381260013295105,
+    0.00314429799982463,
+    0.0031665289989177836
+   ],
+   "output": "0",
+   "rc": 0
+  },
+  "CEK-jit/clos-naive": {
+   "times": [
+    0.04617322199919727,
+    0.040496849000192015,
+    0.04012012400016829,
+    0.04022233899922867,
+    0.040721065999605344,
+    0.04473743099879357,
+    0.04363457600084075,
+    0.04018906999954197,
+    0.040519307998692966,
+    0.04093707600077323
+   ],
+   "output": "91\n82\n73\n64\n55\n46\n37\n28\n19\n#t",
+   "rc": 0
+  },
+  "CEK-jit/clos-letrec": {
+   "times": [
+    0.052850516000034986,
+    0.05219006900006207,
+    0.0473008890003257,
+    0.042521215000306256,
+    0.045551121000244166,
+    0.04245964899928367,
+    0.0404294910003955,
+    0.04341749099876324,
+    0.04193210399898817,
+    0.04226097599894274
+   ],
+   "output": "91\n82\n73\n64\n55\n46\n37\n28\n19\n#t",
+   "rc": 0
+  },
+  "CEK-jit/clos-global": {
+   "times": [
+    0.04177312399951916,
+    0.0414980839996133,
+    0.044041602001016145,
+    0.04238795499986736,
+    0.0414952990013262,
+    0.04172489299890003,
+    0.04209451099995931,
+    0.04501809700013837,
+    0.043995865000397316,
+    0.04124699900057749
+   ],
+   "output": "91\n82\n73\n64\n55\n46\n37\n28\n19\n#t",
+   "rc": 0
+  },
+  "CEK-jit/empty": {
+   "times": [
+    0.004784122000273783,
+    0.004472954000448226,
+    0.003954755999075132,
+    0.0048721889997978,
+    0.005135085999427247,
+    0.004439930999069475,
+    0.004353638998509268,
+    0.004560278999633738,
+    0.004216318999169744,
+    0.004088989000592846
+   ],
+   "output": "0",
+   "rc": 0
+  },
+  "CPS-nojit/clos-naive": {
+   "times": [
+    8.72942621599941,
+    8.68764188500063,
+    8.6711091950001,
+    9.252804530000503,
+    9.88231199600159,
+    9.432608324001194,
+    9.598629607000476,
+    9.348836216999189,
+    10.010956179999994,
+    9.016970699000012
+   ],
+   "output": "91\n82\n73\n64\n55\n46\n37\n28\n19\n#t",
+   "rc": 0
+  },
+  "CPS-nojit/clos-letrec": {
+   "times": [
+    8.923682054999517,
+    10.354377878000378,
+    9.146861926999918,
+    9.982953732000169,
+    9.752847813999324,
+    9.094142897998609,
+    11.834575335000409,
+    9.791233179999836,
+    8.919232170999749,
+    9.606513541999448
+   ],
+   "output": "91\n82\n73\n64\n55\n46\n37\n28\n19\n#t",
+   "rc": 0
+  },
+  "CPS-nojit/clos-global": {
+   "times": [
+    8.738276341000528,
+    9.299604971000008,
+    8.564555957998891,
+    8.767285056999754,
+    10.523821225000574,
+    9.230648796999958,
+    13.181018216999291,
+    10.430526814001496,
+    9.603128239999933,
+    9.01673162499901
+   ],
+   "output": "91\n82\n73\n64\n55\n46\n37\n28\n19\n#t",
+   "rc": 0
+  },
+  "CPS-nojit/empty": {
+   "times": [
+    0.005181137999898056,
+    0.0030487099993479205,
+    0.0035533379996195436,
+    0.003795386999627226,
+    0.0033597390010982053,
+    0.002999104999616975,
+    0.0028610030003619613,
+    0.0033932639998965897,
+    0.003387953998753801,
+    0.0029996960001881234
+   ],
+   "output": "0",
+   "rc": 0
+  },
+  "CPS-jit/clos-naive": {
+   "times": [
+    0.039319094001257326,
+    0.037814909001099295,
+    0.03817858000002161,
+    0.03766334100146196,
+    0.038940586000535404,
+    0.04335493899998255,
+    0.04176753300089331,
+    0.038754592000259436,
+    0.040783017000649124,
+    0.042091932000403176
+   ],
+   "output": "91\n82\n73\n64\n55\n46\n37\n28\n19\n#t",
+   "rc": 0
+  },
+  "CPS-jit/clos-letrec": {
+   "times": [
+    0.04122006699981284,
+    0.0500651829988783,
+    0.0461242029996356,
+    0.04894014099954802,
+    0.04487490500105196,
+    0.04274937000081991,
+    0.042270530000678264,
+    0.043463415999212884,
+    0.04460764700161235,
+    0.038336650000928785
+   ],
+   "output": "91\n82\n73\n64\n55\n46\n37\n28\n19\n#t",
+   "rc": 0
+  },
+  "CPS-jit/clos-global": {
+   "times": [
+    0.039557848998811096,
+    0.040193375998569536,
+    0.047044712000570144,
+    0.06498277699938626,
+    0.04924872099945787,
+    0.03950750299918582,
+    0.039654143000007025,
+    0.039202768999530235,
+    0.04194778300006874,
+    0.041720986999280285
+   ],
+   "output": "91\n82\n73\n64\n55\n46\n37\n28\n19\n#t",
+   "rc": 0
+  },
+  "CPS-jit/empty": {
+   "times": [
+    0.004337816999395727,
+    0.004939299999023206,
+    0.005126906000441522,
+    0.005296737999742618,
+    0.004989434999515652,
+    0.004723183999885805,
+    0.005123295000885264,
+    0.004580269000143744,
+    0.004341233001468936,
+    0.005304213000272284
+   ],
+   "output": "0",
+   "rc": 0
+  },
+  "3imp-nojit/clos-naive": {
+   "times": [
+    4.021453575000123,
+    3.6871422419990267,
+    3.6314264349985024,
+    3.5620290679999016,
+    3.5759856429995125,
+    3.6666235029988457,
+    3.6889458839996223,
+    3.684877248000703,
+    3.58897278600125,
+    3.5526750610006275
+   ],
+   "output": "91\n82\n73\n64\n55\n46\n37\n28\n19\n#t",
+   "rc": 0
+  },
+  "3imp-nojit/clos-letrec": {
+   "times": [
+    4.5851510080010485,
+    4.876246969999556,
+    4.2993549940001685,
+    4.296176083000319,
+    4.408521172999826,
+    4.252291457998581,
+    4.0609935259999475,
+    4.6040073669992125,
+    4.1008938049999415,
+    4.092637078001644
+   ],
+   "output": "91\n82\n73\n64\n55\n46\n37\n28\n19\n#t",
+   "rc": 0
+  },
+  "3imp-nojit/clos-global": {
+   "times": [
+    3.6768604650005727,
+    3.6552860849988065,
+    3.6137964320005267,
+    4.0815703210009815,
+    3.9222561759997916,
+    3.9596478549992753,
+    3.8556422980000207,
+    4.0618251920004695,
+    3.6333335549988988,
+    3.7270682839989604
+   ],
+   "output": "91\n82\n73\n64\n55\n46\n37\n28\n19\n#t",
+   "rc": 0
+  },
+  "3imp-nojit/empty": {
+   "times": [
+    0.0030193720012903214,
+    0.003312740000183112,
+    0.0032927109987213043,
+    0.0034637459993973607,
+    0.0033853479999379488,
+    0.0036243009999452624,
+    0.003096509999522823,
+    0.0035068180004600435,
+    0.003130322000288288,
+    0.0031995350000215694
+   ],
+   "output": "0",
+   "rc": 0
+  },
+  "3imp-jit/clos-naive": {
+   "times": [
+    0.8077577710009791,
+    0.7546525140005542,
+    0.7435098249989096,
+    0.7457095990012022,
+    0.7641338459998224,
+    0.7371120499992685,
+    0.7371725600005448,
+    0.7428136380003707,
+    0.7327955170003406,
+    0.7769935500000429
+   ],
+   "output": "91\n82\n73\n64\n55\n46\n37\n28\n19\n#t",
+   "rc": 0
+  },
+  "3imp-jit/clos-letrec": {
+   "times": [
+    0.8456096520003484,
+    0.8483244029994239,
+    0.819730076000269,
+    0.8481727419984963,
+    0.8833913799990114,
+    0.8552894300009939,
+    0.8607263290014089,
+    0.8179596399986622,
+    0.8718702440000925,
+    0.8888385649988777
+   ],
+   "output": "91\n82\n73\n64\n55\n46\n37\n28\n19\n#t",
+   "rc": 0
+  },
+  "3imp-jit/clos-global": {
+   "times": [
+    0.773764988000039,
+    0.8097711760001403,
+    0.7578570450004918,
+    0.7559214169996267,
+    0.7812028490006924,
+    0.7701424500010035,
+    0.7661455460001889,
+    0.7497309720001795,
+    0.8282619519995933,
+    0.7715354810006829
+   ],
+   "output": "91\n82\n73\n64\n55\n46\n37\n28\n19\n#t",
+   "rc": 0
+  },
+  "3imp-jit/empty": {
+   "times": [
+    0.004284292999727768,
+    0.005175165000764537,
+    0.004737482999189524,
+    0.004190235000351095,
+    0.004198300001007738,
+    0.004413582999404753,
+    0.004754400999445352,
+    0.004382449998956872,
+    0.004272660999049549,
+    0.0045977890003996436
+   ],
+   "output": "0",
+   "rc": 0
+  },
+  "3imp_vable-nojit/clos-naive": {
+   "times": [
+    2.4760653610010195,
+    2.4601870759997837,
+    2.4097693629992136,
+    2.4926437639987853,
+    2.548404376999315,
+    2.6377305630012415,
+    2.339296886999364,
+    2.335455009000725,
+    2.355804695000188,
+    2.3708753869996144
+   ],
+   "output": "91\n82\n73\n64\n55\n46\n37\n28\n19\n#t",
+   "rc": 0
+  },
+  "3imp_vable-nojit/clos-letrec": {
+   "times": [
+    3.369060121000075,
+    3.1468800000002375,
+    3.910642557999381,
+    3.7753535530009685,
+    3.871531958999185,
+    3.1530460369995126,
+    2.9256131920010375,
+    3.040796085000693,
+    2.8658222670001123,
+    2.762918783000714
+   ],
+   "output": "91\n82\n73\n64\n55\n46\n37\n28\n19\n#t",
+   "rc": 0
+  },
+  "3imp_vable-nojit/clos-global": {
+   "times": [
+    2.548944821000987,
+    2.4748079410001083,
+    2.787007827000707,
+    2.49126570000044,
+    2.501188047999676,
+    2.4775668120000773,
+    2.5631469679992733,
+    2.620991060999586,
+    2.675401566999426,
+    2.4811725439994916
+   ],
+   "output": "91\n82\n73\n64\n55\n46\n37\n28\n19\n#t",
+   "rc": 0
+  },
+  "3imp_vable-nojit/empty": {
+   "times": [
+    0.0036217870001564734,
+    0.003425221000725287,
+    0.0033073240010708105,
+    0.003397207001398783,
+    0.003628764001405216,
+    0.0035867320002580527,
+    0.0032786350002425024,
+    0.003632119000030798,
+    0.003325013998619397,
+    0.0039327489994320786
+   ],
+   "output": "0",
+   "rc": 0
+  },
+  "3imp_vable-jit/clos-naive": {
+   "times": [
+    0.08765604500149493,
+    0.09436582200032717,
+    0.10708839099970646,
+    0.08853317899956892,
+    0.09294296799998847,
+    0.08990764300142473,
+    0.08366904100148531,
+    0.08944223599974066,
+    0.098498004999783,
+    0.09808313500070653
+   ],
+   "output": "91\n82\n73\n64\n55\n46\n37\n28\n19\n#t",
+   "rc": 0
+  },
+  "3imp_vable-jit/clos-letrec": {
+   "times": [
+    0.08979912399991008,
+    0.08733356700031436,
+    0.08619049899971287,
+    0.08968020000065735,
+    0.09391282300020976,
+    0.0935280049998255,
+    0.09029709700007515,
+    0.09065445999840449,
+    0.09137047700096446,
+    0.09102292499846953
+   ],
+   "output": "91\n82\n73\n64\n55\n46\n37\n28\n19\n#t",
+   "rc": 0
+  },
+  "3imp_vable-jit/clos-global": {
+   "times": [
+    0.34257747099945846,
+    0.35275049400115677,
+    0.359818503000497,
+    0.32831443499890156,
+    0.33001805700041587,
+    0.32993429500129423,
+    0.34837526800038177,
+    0.3213850009997259,
+    0.33327599899894267,
+    0.3417268390003301
+   ],
+   "output": "91\n82\n73\n64\n55\n46\n37\n28\n19\n#t",
+   "rc": 0
+  },
+  "3imp_vable-jit/empty": {
+   "times": [
+    0.005328840999936801,
+    0.00531113900069613,
+    0.005083347001345828,
+    0.004811709000932751,
+    0.00494249899929855,
+    0.004703478000010364,
+    0.00442837300033716,
+    0.0046189240001695,
+    0.004848058000789024,
+    0.004242455999701633
+   ],
+   "output": "0",
+   "rc": 0
+  }
+ },
+ "logs": {
+  "CEK/clos-naive": {
+   "full": "/mnt/c/B4/research/eval_applicability_metaJIT/bench/results/runs/20261106-1059-clos/logs/CEK-clos-naive.full.log",
+   "min": [
+    {
+     "path": "/mnt/c/B4/research/eval_applicability_metaJIT/bench/results/runs/20261106-1059-clos/logs/CEK-clos-naive.min0.log",
+     "wall": 0.042605685999660636
+    },
+    {
+     "path": "/mnt/c/B4/research/eval_applicability_metaJIT/bench/results/runs/20261106-1059-clos/logs/CEK-clos-naive.min1.log",
+     "wall": 0.04345913899851439
+    },
+    {
+     "path": "/mnt/c/B4/research/eval_applicability_metaJIT/bench/results/runs/20261106-1059-clos/logs/CEK-clos-naive.min2.log",
+     "wall": 0.045971065999765415
+    },
+    {
+     "path": "/mnt/c/B4/research/eval_applicability_metaJIT/bench/results/runs/20261106-1059-clos/logs/CEK-clos-naive.min3.log",
+     "wall": 0.04328146700026991
+    },
+    {
+     "path": "/mnt/c/B4/research/eval_applicability_metaJIT/bench/results/runs/20261106-1059-clos/logs/CEK-clos-naive.min4.log",
+     "wall": 0.04085227900031896
+    }
+   ]
+  },
+  "CEK/clos-letrec": {
+   "full": "/mnt/c/B4/research/eval_applicability_metaJIT/bench/results/runs/20261106-1059-clos/logs/CEK-clos-letrec.full.log",
+   "min": [
+    {
+     "path": "/mnt/c/B4/research/eval_applicability_metaJIT/bench/results/runs/20261106-1059-clos/logs/CEK-clos-letrec.min0.log",
+     "wall": 0.04158237299998291
+    },
+    {
+     "path": "/mnt/c/B4/research/eval_applicability_metaJIT/bench/results/runs/20261106-1059-clos/logs/CEK-clos-letrec.min1.log",
+     "wall": 0.04255471600117744
+    },
+    {
+     "path": "/mnt/c/B4/research/eval_applicability_metaJIT/bench/results/runs/20261106-1059-clos/logs/CEK-clos-letrec.min2.log",
+     "wall": 0.048159727000893326
+    },
+    {
+     "path": "/mnt/c/B4/research/eval_applicability_metaJIT/bench/results/runs/20261106-1059-clos/logs/CEK-clos-letrec.min3.log",
+     "wall": 0.042342762999396655
+    },
+    {
+     "path": "/mnt/c/B4/research/eval_applicability_metaJIT/bench/results/runs/20261106-1059-clos/logs/CEK-clos-letrec.min4.log",
+     "wall": 0.041298101999927894
+    }
+   ]
+  },
+  "CEK/clos-global": {
+   "full": "/mnt/c/B4/research/eval_applicability_metaJIT/bench/results/runs/20261106-1059-clos/logs/CEK-clos-global.full.log",
+   "min": [
+    {
+     "path": "/mnt/c/B4/research/eval_applicability_metaJIT/bench/results/runs/20261106-1059-clos/logs/CEK-clos-global.min0.log",
+     "wall": 0.044280047999563976
+    },
+    {
+     "path": "/mnt/c/B4/research/eval_applicability_metaJIT/bench/results/runs/20261106-1059-clos/logs/CEK-clos-global.min1.log",
+     "wall": 0.042589868999129976
+    },
+    {
+     "path": "/mnt/c/B4/research/eval_applicability_metaJIT/bench/results/runs/20261106-1059-clos/logs/CEK-clos-global.min2.log",
+     "wall": 0.043055289001131314
+    },
+    {
+     "path": "/mnt/c/B4/research/eval_applicability_metaJIT/bench/results/runs/20261106-1059-clos/logs/CEK-clos-global.min3.log",
+     "wall": 0.042393372999868006
+    },
+    {
+     "path": "/mnt/c/B4/research/eval_applicability_metaJIT/bench/results/runs/20261106-1059-clos/logs/CEK-clos-global.min4.log",
+     "wall": 0.04516187199988053
+    }
+   ]
+  },
+  "CPS/clos-naive": {
+   "full": "/mnt/c/B4/research/eval_applicability_metaJIT/bench/results/runs/20261106-1059-clos/logs/CPS-clos-naive.full.log",
+   "min": [
+    {
+     "path": "/mnt/c/B4/research/eval_applicability_metaJIT/bench/results/runs/20261106-1059-clos/logs/CPS-clos-naive.min0.log",
+     "wall": 0.05143544799830124
+    },
+    {
+     "path": "/mnt/c/B4/research/eval_applicability_metaJIT/bench/results/runs/20261106-1059-clos/logs/CPS-clos-naive.min1.log",
+     "wall": 0.04221664999931818
+    },
+    {
+     "path": "/mnt/c/B4/research/eval_applicability_metaJIT/bench/results/runs/20261106-1059-clos/logs/CPS-clos-naive.min2.log",
+     "wall": 0.03806960699876072
+    },
+    {
+     "path": "/mnt/c/B4/research/eval_applicability_metaJIT/bench/results/runs/20261106-1059-clos/logs/CPS-clos-naive.min3.log",
+     "wall": 0.04016162100015208
+    },
+    {
+     "path": "/mnt/c/B4/research/eval_applicability_metaJIT/bench/results/runs/20261106-1059-clos/logs/CPS-clos-naive.min4.log",
+     "wall": 0.038894715000424185
+    }
+   ]
+  },
+  "CPS/clos-letrec": {
+   "full": "/mnt/c/B4/research/eval_applicability_metaJIT/bench/results/runs/20261106-1059-clos/logs/CPS-clos-letrec.full.log",
+   "min": [
+    {
+     "path": "/mnt/c/B4/research/eval_applicability_metaJIT/bench/results/runs/20261106-1059-clos/logs/CPS-clos-letrec.min0.log",
+     "wall": 0.04050753799856466
+    },
+    {
+     "path": "/mnt/c/B4/research/eval_applicability_metaJIT/bench/results/runs/20261106-1059-clos/logs/CPS-clos-letrec.min1.log",
+     "wall": 0.03870885700052895
+    },
+    {
+     "path": "/mnt/c/B4/research/eval_applicability_metaJIT/bench/results/runs/20261106-1059-clos/logs/CPS-clos-letrec.min2.log",
+     "wall": 0.03817629900004249
+    },
+    {
+     "path": "/mnt/c/B4/research/eval_applicability_metaJIT/bench/results/runs/20261106-1059-clos/logs/CPS-clos-letrec.min3.log",
+     "wall": 0.036862244000076316
+    },
+    {
+     "path": "/mnt/c/B4/research/eval_applicability_metaJIT/bench/results/runs/20261106-1059-clos/logs/CPS-clos-letrec.min4.log",
+     "wall": 0.03784366899890301
+    }
+   ]
+  },
+  "CPS/clos-global": {
+   "full": "/mnt/c/B4/research/eval_applicability_metaJIT/bench/results/runs/20261106-1059-clos/logs/CPS-clos-global.full.log",
+   "min": [
+    {
+     "path": "/mnt/c/B4/research/eval_applicability_metaJIT/bench/results/runs/20261106-1059-clos/logs/CPS-clos-global.min0.log",
+     "wall": 0.04035575899979449
+    },
+    {
+     "path": "/mnt/c/B4/research/eval_applicability_metaJIT/bench/results/runs/20261106-1059-clos/logs/CPS-clos-global.min1.log",
+     "wall": 0.03822225600015372
+    },
+    {
+     "path": "/mnt/c/B4/research/eval_applicability_metaJIT/bench/results/runs/20261106-1059-clos/logs/CPS-clos-global.min2.log",
+     "wall": 0.03959478499928082
+    },
+    {
+     "path": "/mnt/c/B4/research/eval_applicability_metaJIT/bench/results/runs/20261106-1059-clos/logs/CPS-clos-global.min3.log",
+     "wall": 0.04393944199910038
+    },
+    {
+     "path": "/mnt/c/B4/research/eval_applicability_metaJIT/bench/results/runs/20261106-1059-clos/logs/CPS-clos-global.min4.log",
+     "wall": 0.04034759500063956
+    }
+   ]
+  },
+  "3imp/clos-naive": {
+   "full": "/mnt/c/B4/research/eval_applicability_metaJIT/bench/results/runs/20261106-1059-clos/logs/3imp-clos-naive.full.log",
+   "min": [
+    {
+     "path": "/mnt/c/B4/research/eval_applicability_metaJIT/bench/results/runs/20261106-1059-clos/logs/3imp-clos-naive.min0.log",
+     "wall": 0.7699783240004763
+    },
+    {
+     "path": "/mnt/c/B4/research/eval_applicability_metaJIT/bench/results/runs/20261106-1059-clos/logs/3imp-clos-naive.min1.log",
+     "wall": 0.8349552089985082
+    },
+    {
+     "path": "/mnt/c/B4/research/eval_applicability_metaJIT/bench/results/runs/20261106-1059-clos/logs/3imp-clos-naive.min2.log",
+     "wall": 0.7955400840000948
+    },
+    {
+     "path": "/mnt/c/B4/research/eval_applicability_metaJIT/bench/results/runs/20261106-1059-clos/logs/3imp-clos-naive.min3.log",
+     "wall": 0.8112793910004257
+    },
+    {
+     "path": "/mnt/c/B4/research/eval_applicability_metaJIT/bench/results/runs/20261106-1059-clos/logs/3imp-clos-naive.min4.log",
+     "wall": 0.8218733510002494
+    }
+   ]
+  },
+  "3imp/clos-letrec": {
+   "full": "/mnt/c/B4/research/eval_applicability_metaJIT/bench/results/runs/20261106-1059-clos/logs/3imp-clos-letrec.full.log",
+   "min": [
+    {
+     "path": "/mnt/c/B4/research/eval_applicability_metaJIT/bench/results/runs/20261106-1059-clos/logs/3imp-clos-letrec.min0.log",
+     "wall": 0.8654227150000224
+    },
+    {
+     "path": "/mnt/c/B4/research/eval_applicability_metaJIT/bench/results/runs/20261106-1059-clos/logs/3imp-clos-letrec.min1.log",
+     "wall": 0.8441472860013164
+    },
+    {
+     "path": "/mnt/c/B4/research/eval_applicability_metaJIT/bench/results/runs/20261106-1059-clos/logs/3imp-clos-letrec.min2.log",
+     "wall": 0.844998945000043
+    },
+    {
+     "path": "/mnt/c/B4/research/eval_applicability_metaJIT/bench/results/runs/20261106-1059-clos/logs/3imp-clos-letrec.min3.log",
+     "wall": 0.8620861370000057
+    },
+    {
+     "path": "/mnt/c/B4/research/eval_applicability_metaJIT/bench/results/runs/20261106-1059-clos/logs/3imp-clos-letrec.min4.log",
+     "wall": 0.8169211959993845
+    }
+   ]
+  },
+  "3imp/clos-global": {
+   "full": "/mnt/c/B4/research/eval_applicability_metaJIT/bench/results/runs/20261106-1059-clos/logs/3imp-clos-global.full.log",
+   "min": [
+    {
+     "path": "/mnt/c/B4/research/eval_applicability_metaJIT/bench/results/runs/20261106-1059-clos/logs/3imp-clos-global.min0.log",
+     "wall": 0.7654956149999634
+    },
+    {
+     "path": "/mnt/c/B4/research/eval_applicability_metaJIT/bench/results/runs/20261106-1059-clos/logs/3imp-clos-global.min1.log",
+     "wall": 0.7650105929988058
+    },
+    {
+     "path": "/mnt/c/B4/research/eval_applicability_metaJIT/bench/results/runs/20261106-1059-clos/logs/3imp-clos-global.min2.log",
+     "wall": 0.8037967950003804
+    },
+    {
+     "path": "/mnt/c/B4/research/eval_applicability_metaJIT/bench/results/runs/20261106-1059-clos/logs/3imp-clos-global.min3.log",
+     "wall": 0.7410796129988739
+    },
+    {
+     "path": "/mnt/c/B4/research/eval_applicability_metaJIT/bench/results/runs/20261106-1059-clos/logs/3imp-clos-global.min4.log",
+     "wall": 0.7543386699999246
+    }
+   ]
+  },
+  "3imp_vable/clos-naive": {
+   "full": "/mnt/c/B4/research/eval_applicability_metaJIT/bench/results/runs/20261106-1059-clos/logs/3imp_vable-clos-naive.full.log",
+   "min": [
+    {
+     "path": "/mnt/c/B4/research/eval_applicability_metaJIT/bench/results/runs/20261106-1059-clos/logs/3imp_vable-clos-naive.min0.log",
+     "wall": 0.08914704400012852
+    },
+    {
+     "path": "/mnt/c/B4/research/eval_applicability_metaJIT/bench/results/runs/20261106-1059-clos/logs/3imp_vable-clos-naive.min1.log",
+     "wall": 0.088566518999869
+    },
+    {
+     "path": "/mnt/c/B4/research/eval_applicability_metaJIT/bench/results/runs/20261106-1059-clos/logs/3imp_vable-clos-naive.min2.log",
+     "wall": 0.10333685899968259
+    },
+    {
+     "path": "/mnt/c/B4/research/eval_applicability_metaJIT/bench/results/runs/20261106-1059-clos/logs/3imp_vable-clos-naive.min3.log",
+     "wall": 0.09067341199988732
+    },
+    {
+     "path": "/mnt/c/B4/research/eval_applicability_metaJIT/bench/results/runs/20261106-1059-clos/logs/3imp_vable-clos-naive.min4.log",
+     "wall": 0.08538623099957476
+    }
+   ]
+  },
+  "3imp_vable/clos-letrec": {
+   "full": "/mnt/c/B4/research/eval_applicability_metaJIT/bench/results/runs/20261106-1059-clos/logs/3imp_vable-clos-letrec.full.log",
+   "min": [
+    {
+     "path": "/mnt/c/B4/research/eval_applicability_metaJIT/bench/results/runs/20261106-1059-clos/logs/3imp_vable-clos-letrec.min0.log",
+     "wall": 0.08391027099969506
+    },
+    {
+     "path": "/mnt/c/B4/research/eval_applicability_metaJIT/bench/results/runs/20261106-1059-clos/logs/3imp_vable-clos-letrec.min1.log",
+     "wall": 0.0857093389986403
+    },
+    {
+     "path": "/mnt/c/B4/research/eval_applicability_metaJIT/bench/results/runs/20261106-1059-clos/logs/3imp_vable-clos-letrec.min2.log",
+     "wall": 0.08395948299948941
+    },
+    {
+     "path": "/mnt/c/B4/research/eval_applicability_metaJIT/bench/results/runs/20261106-1059-clos/logs/3imp_vable-clos-letrec.min3.log",
+     "wall": 0.08384211299926392
+    },
+    {
+     "path": "/mnt/c/B4/research/eval_applicability_metaJIT/bench/results/runs/20261106-1059-clos/logs/3imp_vable-clos-letrec.min4.log",
+     "wall": 0.09338069600016752
+    }
+   ]
+  },
+  "3imp_vable/clos-global": {
+   "full": "/mnt/c/B4/research/eval_applicability_metaJIT/bench/results/runs/20261106-1059-clos/logs/3imp_vable-clos-global.full.log",
+   "min": [
+    {
+     "path": "/mnt/c/B4/research/eval_applicability_metaJIT/bench/results/runs/20261106-1059-clos/logs/3imp_vable-clos-global.min0.log",
+     "wall": 0.32043895899914787
+    },
+    {
+     "path": "/mnt/c/B4/research/eval_applicability_metaJIT/bench/results/runs/20261106-1059-clos/logs/3imp_vable-clos-global.min1.log",
+     "wall": 0.31913755500136176
+    },
+    {
+     "path": "/mnt/c/B4/research/eval_applicability_metaJIT/bench/results/runs/20261106-1059-clos/logs/3imp_vable-clos-global.min2.log",
+     "wall": 0.3352635569990525
+    },
+    {
+     "path": "/mnt/c/B4/research/eval_applicability_metaJIT/bench/results/runs/20261106-1059-clos/logs/3imp_vable-clos-global.min3.log",
+     "wall": 0.35095706899846846
+    },
+    {
+     "path": "/mnt/c/B4/research/eval_applicability_metaJIT/bench/results/runs/20261106-1059-clos/logs/3imp_vable-clos-global.min4.log",
+     "wall": 0.3208043180002278
+    }
+   ]
+  }
+ }
+}
