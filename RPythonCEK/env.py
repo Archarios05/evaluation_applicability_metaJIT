@@ -13,14 +13,15 @@ class Frame(object):
 
     def __init__(self, vals, parent):
         self.vals = vals
-        self.parent = parent #連結リスト
+        self.parent = parent #連結リスト、動かし始めるときは# RPythonCEK/machine.py#L55 でnoneに設定
+            
 
 
 @unroll_safe
 def frame_at(env, depth):
     for i in range(depth):
         env = env.parent 
-    return env
+    return env  
 
 
 def lookup(env, depth, index):

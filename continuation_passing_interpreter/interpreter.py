@@ -39,4 +39,3 @@ def trampoline(exp, env, cont):
 def value_of_program(exp):
     # EOPL p159 value-of-program : Program -> FinalAnswer
     return trampoline(exp, None, EndCont())
-#コレ要らないかも、、、いつまでEOPLとの整合性を取ればいいかわからない
