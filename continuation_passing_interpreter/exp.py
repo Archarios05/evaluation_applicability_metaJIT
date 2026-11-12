@@ -9,7 +9,7 @@ from rpy import unroll_safe
 from value import SchemeError, UNDEFINED
 from env import Frame, lookup
 from proc import ClosureVal, PrimVal
-from cont import IfCont, AppCont, SetLocalCont, SetGlobalCont, DefineCont
+from cont import apply_cont, if_cont, app_cont, set_local_cont, set_global_cont, define_cont
 
 
 class Exp(object):
@@ -28,7 +28,7 @@ class ConstExp(Exp):
         self.val = val
 
     def eval_cps(self, env, cont):
-        return cont.apply_cont(self.val)
+        return apply_cont(cont, self.val)
 
     def to_string(self):
         val = self.val
@@ -47,7 +47,7 @@ class LocalVarExp(Exp):
         self.index = index
 
     def eval_cps(self, env, cont):
-        return cont.apply_cont(lookup(env, self.depth, self.index))
+        return apply_cont(cont, lookup(env, self.depth, self.index))
 
     def to_string(self):
         return "var(%s)" % (self.name,)
@@ -64,7 +64,7 @@ class GlobalVarExp(Exp):
         val = self.cell.value
         if val is UNDEFINED:
             raise SchemeError()
-        return cont.apply_cont(val)
+        return apply_cont(cont, val)
 
     def to_string(self):
         return "global(%s)" % (self.cell.name,)
@@ -78,7 +78,7 @@ class LambdaExp(Exp):
         self.body = body
 
     def eval_cps(self, env, cont):
-        return cont.apply_cont(ClosureVal(self, env))
+        return apply_cont(cont, ClosureVal(self, env))
 
     def to_string(self):
         return "lambda/%d" % (self.nparams,)
@@ -94,7 +94,7 @@ class IfExp(Exp):
         self.alt = alt
 
     def eval_cps(self, env, cont):
-        return self.test.eval_cps(env, IfCont(self.conseq, self.alt, env, cont))
+        return self.test.eval_cps(env, if_cont(self.conseq, self.alt, env, cont))
 
     def to_string(self):
         return "if"
@@ -109,7 +109,7 @@ class AppExp(Exp):
         self.rands = rands
 
     def eval_cps(self, env, cont):
-        return self.rator.eval_cps(env, AppCont(self, [], env, cont))
+        return self.rator.eval_cps(env, app_cont(self, [], env, cont))
 
     def to_string(self):
         return "app/%d" % (len(self.rands),)
@@ -125,7 +125,7 @@ class SetLocalExp(Exp):
         self.exp = exp
 
     def eval_cps(self, env, cont):
-        return self.exp.eval_cps(env, SetLocalCont(self.depth, self.index, env, cont))
+        return self.exp.eval_cps(env, set_local_cont(self.depth, self.index, env, cont))
 
     def to_string(self):
         return "set!(%s)" % (self.name,)
@@ -139,7 +139,7 @@ class SetGlobalExp(Exp):
         self.exp = exp
 
     def eval_cps(self, env, cont):
-        return self.exp.eval_cps(env, SetGlobalCont(self.cell, cont))
+        return self.exp.eval_cps(env, set_global_cont(self.cell, cont))
 
     def to_string(self):
         return "set!(%s)" % (self.cell.name,)
@@ -176,7 +176,7 @@ class DefineExp(Exp):
         self.rest = rest
 
     def eval_cps(self, env, cont):
-        return self.exp.eval_cps(env, DefineCont(self.cell, self.rest, cont))
+        return self.exp.eval_cps(env, define_cont(self.cell, self.rest, cont))
 
     def to_string(self):
         return "define(%s)" % (self.cell.name,)

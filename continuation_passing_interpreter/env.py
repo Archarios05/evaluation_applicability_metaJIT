@@ -14,7 +14,7 @@ class Frame(object):
     def __init__(self, vals, parent):
         self.vals = vals
         self.parent = parent
-    #動かすときはtrampoline(exp, None, EndCont())で一番上の親はnone
+    #動かすときはtrampoline(exp, None, end_cont())で一番上の親はnone
 
 
 @unroll_safe

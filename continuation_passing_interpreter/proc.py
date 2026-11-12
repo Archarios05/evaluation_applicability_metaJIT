@@ -9,6 +9,7 @@ from value import Value, SchemeError
 from bounce import ApplyProcBounce, ApplyContBounce
 from env import Frame
 from primitives import P_CWCC, call_primitive
+from cont import apply_cont
 
 
 class ProcVal(Value):
@@ -44,7 +45,7 @@ class PrimVal(ProcVal):
         if self.pid == P_CWCC:
             # proc を継続 cont のまま呼ぶ = 末尾呼出し 
             return args[0].apply_procedure_k([ContVal(cont)], cont)
-        return cont.apply_cont(call_primitive(self.pid, args))
+        return apply_cont(cont, call_primitive(self.pid, args))
 
 
 class ContVal(ProcVal):

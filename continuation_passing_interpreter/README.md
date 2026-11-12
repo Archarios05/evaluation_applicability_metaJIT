@@ -1,10 +1,26 @@
 # continuation_passing_interpreter
 
 `../sotsuron_scheme/specification.md` (第 3 版) の言語の **CPSインタプリタ** (EOPL 5章)。
-継続をデータ構造で表し (5.1節)、手続き適用をトランポリン化してある (5.2節)。
+継続を手続きで表し (5.1節の手続き表現)、手続き適用をトランポリン化してある (5.2節)。
 パーサは `../s-reader` を使う。CEK版 `../RPythonCEK/` と値・環境・継続フレームの種類・
 例題をそろえてあるので、そのまま挙動・性能を比較できる。
 EOPL 5章の LETREC 言語で書いていた旧版はタグ `eopl-letrec` にある。
+継続をデータ構造で表していた版 (図5.3、各フレームクラスが `apply_cont` メソッドを持つ) は `main` ブランチにある。
+
+### 継続の手続き表現と RPython
+
+EOPL の手続き表現では継続は `(lambda (val) ...)` というクロージャだが、RPython は自由変数を
+捕まえる関数を作れない (`pypy/rpython/flowspace/objspace.py` の "RPython functions cannot create closures")。
+捕まえない関数なら第一級の値として変数やフィールドに入れられるので、クロージャ変換を手で行う。
+
+- 継続 = 何も捕まえないトップレベル関数 `fn` + 自由変数の値。両方を 1 つのオブジェクトに並べる (flat closure)
+- `(apply-cont k val)` = `k.fn(k, val)`。`fn` はすべて署名 `(Cont, Value) -> Bounce` にそろえる
+- `if_cont(...)` などが EOPL の継続コンストラクタに当たる
+
+JIT は `k.fn(...)` のような関数ポインタ経由の呼出しを、ポインタへの `guard_value` を置いてから
+呼び先をトレースにインライン化する (`pypy/rpython/jit/codewriter/jtransform.py` の
+`handle_regular_indirect_call`)。データ構造版の仮想メソッド呼出しとの違いは、次に何をするかを
+クラス (vtable) で選ぶか関数ポインタで選ぶか、になる。
 ## ファイル
 
 | ファイル | 中身 |
@@ -14,7 +30,7 @@ EOPL 5章の LETREC 言語で書いていた旧版はタグ `eopl-letrec` にあ
 | `env.py` | 環境のフレーム `Frame` (字句アドレスで引く) と define の変数の場所 `GlobalCell` |
 | `primitives.py` | 標準手続き 22 個 。`write_out` は出力先 |
 | `proc.py` | 手続き値 `ClosureVal` / `PrimVal` / `ContVal` と `apply_procedure_k` |
-| `cont.py` | 継続フレーム 6 種 (`EndCont` `IfCont` `AppCont` `SetLocalCont` `SetGlobalCont` `DefineCont`) |
+| `cont.py` | 継続 6 種の関数 (`end_k` `if_k` `app_k` `set_local_k` `set_global_k` `define_k`)、その自由変数を持つレコード、コンストラクタ (`end_cont` `if_cont` ...) と `apply_cont` |
 | `exp.py` | 構文木 10 種と `eval_cps` |
 | `convert.py` | s-reader の構文木 → `exp.py` の構文木。変数を字句アドレスに解決する |
 | `interpreter.py` | `trampoline` と `JitDriver` |
