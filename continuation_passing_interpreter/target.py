@@ -9,7 +9,7 @@ from syntax import parse_program
 from value import SchemeError
 from interpreter import value_of_program
 from rpy import StackOverflow
-
+import os
 
 def read_file(path):
     fd = os.open(path, os.O_RDONLY, 0o777)

@@ -1,17 +1,12 @@
 # -*- coding: utf-8 -*-
 # EOPL 5.1節 継続の手続き表現 (procedural representation) を RPython で書いたもの。
 # cont.py (データ構造表現, 図5.3) と同じ 6 種の継続を同じ意味で持つ。
-#
-# EOPL では継続は (lambda (val) ...) というクロージャで、apply-cont は (cont val) である。
 # RPython は自由変数を捕まえる関数 (内側の def / lambda) を作れない
 # (pypy/rpython/flowspace/objspace.py の "RPython functions cannot create closures")。
 # 捕まえない関数なら第一級の値として変数やフィールドに入れてよい
-# そこで、クロージャ変換を手で行う:
 #   継続 = 関数 fn (何も捕まえないトップレベル関数) + 自由変数の値を入れたレコード
 #   (apply-cont k val) = k.fn(k, val)
 # レコードは Cont のサブクラスで、fn と自由変数を 1 つのオブジェクトに並べて持つ
-# (flat closure)。生成は継続 1 個につき 1 回で、cont.py と同じになる。
-
 # 使う側は cont.apply_cont(val) の代わりに apply_cont(cont, val)、
 # IfCont(...) などの代わりに if_cont(...) などを呼ぶ。
 # Exp 側のモジュールは import しない
@@ -43,7 +38,7 @@ def end_k(k, val):
 
 
 def end_cont():
-    return Cont(end_k)
+    return Cont(end_k)#fnにend_k包んで渡すだけ
 
 
 # ---- if-cont --------------------------------------------------------------
