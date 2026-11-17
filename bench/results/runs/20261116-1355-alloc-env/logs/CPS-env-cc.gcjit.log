@@ -1,0 +1,76 @@
+[c3602a4264d] {gc-set-nursery-size
+nursery size: 270336
+[c3602a4d6f1] gc-set-nursery-size}
+[c3602a5dde9] {gc-hardware
+L2cache = 524288
+[c3602afeeb5] gc-hardware}
+[c3602b01309] {gc-hardware
+memtotal = 7981961216.000000
+[c3602b133b5] gc-hardware}
+[c3602b173c5] {gc-minor
+[c3602b176a9] {gc-minor-walkroots
+[c3602b179a1] gc-minor-walkroots}
+minor collect, total memory used: 0
+number of pinned objects: 0
+total size of surviving objects: 0
+time taken: 0.000007
+[c3602b1ace1] gc-minor}
+[c3602b24bdd] {gc-set-nursery-size
+nursery size: 4194304
+[c3602b284bd] gc-set-nursery-size}
+[c360334a08d] {gc-minor
+[c360334b221] {gc-minor-walkroots
+[c360334ee0d] gc-minor-walkroots}
+minor collect, total memory used: 9496
+number of pinned objects: 0
+total size of surviving objects: 9496
+time taken: 0.000062
+[c3603368209] gc-minor}
+[c360355d25d] {gc-minor
+[c360355d9c9] {gc-minor-walkroots
+[c360355dea1] gc-minor-walkroots}
+minor collect, total memory used: 10152
+number of pinned objects: 0
+total size of surviving objects: 656
+time taken: 0.000009
+[c3603561ce5] gc-minor}
+[c360376b919] {gc-minor
+[c360376c0ad] {gc-minor-walkroots
+[c360376c599] gc-minor-walkroots}
+minor collect, total memory used: 10328
+number of pinned objects: 0
+total size of surviving objects: 176
+time taken: 0.000014
+[c3603772bdd] gc-minor}
+[c3603955ae5] {gc-minor
+[c3603955ddd] {gc-minor-walkroots
+[c360395efb9] gc-minor-walkroots}
+minor collect, total memory used: 11056
+number of pinned objects: 0
+total size of surviving objects: 728
+time taken: 0.000026
+[c3603962b69] gc-minor}
+[c3603b42ab5] {gc-minor
+[c3603b42cf9] {gc-minor-walkroots
+[c3603b43041] gc-minor-walkroots}
+minor collect, total memory used: 11392
+number of pinned objects: 0
+total size of surviving objects: 336
+time taken: 0.000005
+[c3603b44e69] gc-minor}
+[c36042209bd] {gc-minor
+[c36042221a5] {gc-minor-walkroots
+[c36042291fd] gc-minor-walkroots}
+minor collect, total memory used: 260928
+number of pinned objects: 0
+total size of surviving objects: 194360
+time taken: 0.000284
+[c36042a8935] gc-minor}
+[c361816ef51] {gc-minor
+[c36181710d5] {gc-minor-walkroots
+[c3618173f8d] gc-minor-walkroots}
+minor collect, total memory used: 379408
+number of pinned objects: 0
+total size of surviving objects: 84536
+time taken: 0.000207
+[c36181d34b5] gc-minor}

@@ -1,0 +1,42 @@
+{
+ "id": "20261116-1014-alloc-global",
+ "date": "2026-11-16 10:30",
+ "note": "clos-global (aux をトップ・レベルに出した版, 生成 1 回) を 10^8 回で。20261115-2036-alloc と同じバイナリ",
+ "n": 100000000,
+ "runs": 3,
+ "impls": [
+  "CEK",
+  "CPS",
+  "3imp",
+  "3imp_vable"
+ ],
+ "examples": [
+  "clos-global"
+ ],
+ "log_kinds": [
+  "gcnojit",
+  "gcjit",
+  "noopt"
+ ],
+ "pypylog": {
+  "gc": "gc-hardware,gc-set-nursery-size,gc-minor,gc-collect-step,gc-collect-done",
+  "noopt": "jit-tracing,jit-log-noopt,jit-log-opt,jit-summary,jit-backend-counts"
+ },
+ "cpu": "AMD Ryzen 7 7730U with Radeon Graphics (taskset -c 2)",
+ "host": "Linux KAGAJOTAISHIHP 6.6.87.2-microsoft-standard-WSL2 #1 SMP PREEMPT_DYNAMIC Thu Jun  5 18:30:46 UTC 2025 x86_64 x86_64",
+ "bin_dir": "/home/hiyay/metajit_build_20261115",
+ "source_commit": "f0091a5aaa31fcb471c9f0679c6ee76ba1d32400",
+ "binaries": {
+  "3imp-jit": "74ec6e186e0a9be09375da2d16eb624ef9883af4913b3f1488c68e612ba3d116",
+  "3imp-nojit": "bb97dedbc109a8fdd0cf371f5b76f727f64309abf6689cf1a5f11f63fc199a63",
+  "3imp_vable-jit": "cadf6fe6cb2ec49351340d0e4c75dbc1f9e6f5c917687f5a850822a983efc91a",
+  "3imp_vable-nojit": "7eba030634f498acc84f1404919b8889e731d82499b075d8089e4c64a988758e",
+  "CEK-jit": "a089a6673dc1da4790e151c325d43dcdfac9c6d8c835341164a1578fc079b770",
+  "CEK-nojit": "b4a89022e7377a3ee2d2a1ae37a0e44a2a4431578990c7504e41ad7703c90af5",
+  "CPS-jit": "36cc8c8016dda014259841e66e3526ea41551d78ca12260bcf44d782c451d30f",
+  "CPS-nojit": "9415e7ceccfaae0f4204afc65d36e95c974f4326c7641fc71952f5199c264536"
+ },
+ "examples_sha256": {
+  "clos-global.scm": "3d4e4b8db86cea32732ac2ec9e51a00682338196cce8b53dc2673808ecd4c774"
+ }
+}

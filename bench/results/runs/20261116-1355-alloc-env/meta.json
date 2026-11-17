@@ -1,0 +1,46 @@
+{
+ "id": "20261116-1355-alloc-env",
+ "date": "2026-11-16 16:14",
+ "note": "環境の影響: 入れ子/クロージャ変換/lambda lifting/ループ外に出す (計測案20261116)",
+ "n": 100000000,
+ "runs": 3,
+ "impls": [
+  "CEK",
+  "CPS",
+  "3imp"
+ ],
+ "examples": [
+  "env-nested",
+  "env-cc",
+  "env-ll",
+  "env-hoist"
+ ],
+ "ex_dir": "計測案20261116",
+ "log_kinds": [
+  "gcnojit",
+  "gcjit",
+  "noopt"
+ ],
+ "pypylog": {
+  "gc": "gc-hardware,gc-set-nursery-size,gc-minor,gc-collect-step,gc-collect-done",
+  "noopt": "jit-tracing,jit-log-noopt,jit-log-opt,jit-summary,jit-backend-counts"
+ },
+ "cpu": "AMD Ryzen 7 7730U with Radeon Graphics (taskset -c 2)",
+ "host": "Linux KAGAJOTAISHIHP 6.6.87.2-microsoft-standard-WSL2 #1 SMP PREEMPT_DYNAMIC Thu Jun  5 18:30:46 UTC 2025 x86_64 x86_64",
+ "bin_dir": "/home/hiyay/metajit_build_20261115",
+ "source_commit": "f0091a5aaa31fcb471c9f0679c6ee76ba1d32400",
+ "binaries": {
+  "3imp-jit": "74ec6e186e0a9be09375da2d16eb624ef9883af4913b3f1488c68e612ba3d116",
+  "3imp-nojit": "bb97dedbc109a8fdd0cf371f5b76f727f64309abf6689cf1a5f11f63fc199a63",
+  "CEK-jit": "a089a6673dc1da4790e151c325d43dcdfac9c6d8c835341164a1578fc079b770",
+  "CEK-nojit": "b4a89022e7377a3ee2d2a1ae37a0e44a2a4431578990c7504e41ad7703c90af5",
+  "CPS-jit": "36cc8c8016dda014259841e66e3526ea41551d78ca12260bcf44d782c451d30f",
+  "CPS-nojit": "9415e7ceccfaae0f4204afc65d36e95c974f4326c7641fc71952f5199c264536"
+ },
+ "examples_sha256": {
+  "env-cc.scm": "38b2ead5cfc4c65aa81962ffd5c5264e07a9174e5079b71a761c27b936ac785a",
+  "env-hoist.scm": "b68b31a44b89a3213ebff100884380fb1d7f08117eb02589fe414023a65f4534",
+  "env-ll.scm": "82759230d8507eaab819141e2af511f9d442a22db0c6a1560f92608d9ece1897",
+  "env-nested.scm": "b93a1fe2a035200d73a83c45994828028b72d8b69edafc91c3e33d0360f6e878"
+ }
+}

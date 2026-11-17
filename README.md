@@ -34,5 +34,5 @@ WSL 上の `python3` でリポジトリのルートから実行する。
 
 - 各インタプリタは RPython で翻訳してバイナリ (`target-c`, `target-c-nojit`, `3imp-c` など) を作る。
   バイナリは原則 git 管理外 (`.gitignore`) なので、翻訳手順は各フォルダの README を参照。
-- `smoke_test.py` は CPython3 でそのまま動く。
-- 3つのインタプリタは元は別リポジトリで、履歴ごとこのリポジトリに統合した。
+- `smoke_test.py` は CPython3 で動く。
+- 3つのインタプリタは元は別リポジトリで、このリポジトリに統合した。

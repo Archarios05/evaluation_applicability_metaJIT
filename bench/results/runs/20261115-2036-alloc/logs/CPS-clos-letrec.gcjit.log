@@ -1,0 +1,28 @@
+[51dfd552207] {gc-set-nursery-size
+nursery size: 270336
+[51dfd55b46f] gc-set-nursery-size}
+[51dfd5692db] {gc-hardware
+L2cache = 524288
+[51dfd5f9e2b] gc-hardware}
+[51dfd5fbfd7] {gc-hardware
+memtotal = 7981953024.000000
+[51dfd60cff3] gc-hardware}
+[51dfd610a63] {gc-minor
+[51dfd610ce3] {gc-minor-walkroots
+[51dfd610fb3] gc-minor-walkroots}
+minor collect, total memory used: 0
+number of pinned objects: 0
+total size of surviving objects: 0
+time taken: 0.000011
+[51dfd615de7] gc-minor}
+[51dfd61f35b] {gc-set-nursery-size
+nursery size: 4194304
+[51dfd62292f] gc-set-nursery-size}
+[51dfdd06e67] {gc-minor
+[51dfdd07637] {gc-minor-walkroots
+[51dfdd0baf7] gc-minor-walkroots}
+minor collect, total memory used: 3016
+number of pinned objects: 0
+total size of surviving objects: 3016
+time taken: 0.000025
+[51dfdd1349b] gc-minor}
