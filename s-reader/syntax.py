@@ -8,7 +8,9 @@ KEYWORDS = {}
 for _k in ["quote", "lambda", "if", "set!", "begin", "cond", "and", "or",
            "case", "let", "let*", "letrec", "do", "delay", "quasiquote",
            "else", "=>", "define", "unquote", "unquote-splicing",
-           "define-syntax", "let-syntax", "letrec-syntax", "syntax-rules"]:
+           "define-syntax", "let-syntax", "letrec-syntax", "syntax-rules",
+           # クロージャ変換用の演算子 (仕様書 4.8 節)
+           "make-closure", "apply-closure", "make-env", "env-ref"]:
     KEYWORDS[_k] = True
 
 #初期環境の標準手続き 26 個
@@ -108,6 +110,55 @@ class AppExp(Exp):
 
     def to_string(self):
         parts = [self.rator.to_string()]
+        for rand in self.rands:
+            parts.append(rand.to_string())
+        return "(" + " ".join(parts) + ")"
+
+
+# ---- クロージャ変換用の演算子 (仕様書 4.8 節) ----
+# 標準手続きではなく構文なので、呼出しの手間 (演算子の評価・引数の個数検査) がかからず、
+# make-env / apply-closure は部分式の個数が自由になる (方針 5 は標準手続きについての制限)
+
+class MakeClosureExp(Exp):
+    # (make-closure <コード> <環境>) = (cons <コード> <環境>)
+    def __init__(self, code, env):
+        self.code = code
+        self.env = env
+
+    def to_string(self):
+        return "(make-closure %s %s)" % (self.code.to_string(), self.env.to_string())
+
+
+class MakeEnvExp(Exp):
+    # (make-env <式>*) : 一時リストを経由しない list->vector
+    def __init__(self, exps):
+        self.exps = exps
+
+    def to_string(self):
+        parts = ["make-env"]
+        for e in self.exps:
+            parts.append(e.to_string())
+        return "(" + " ".join(parts) + ")"
+
+
+class EnvRefExp(Exp):
+    # (env-ref <式> <添字>)。添字は 0 以上の整数リテラル (字句アドレス)
+    def __init__(self, exp, index):
+        self.exp = exp
+        self.index = index
+
+    def to_string(self):
+        return "(env-ref %s %d)" % (self.exp.to_string(), self.index)
+
+
+class ApplyClosureExp(Exp):
+    # (apply-closure <クロージャ> <式>*) = ((car c) (cdr c) <式>*)
+    def __init__(self, clos, rands):
+        self.clos = clos
+        self.rands = rands
+
+    def to_string(self):
+        parts = ["apply-closure", self.clos.to_string()]
         for rand in self.rands:
             parts.append(rand.to_string())
         return "(" + " ".join(parts) + ")"
@@ -219,6 +270,14 @@ def parse_exp(datum, scope):
             return parse_set(datum, scope)
         if kw == "letrec":
             return parse_letrec(datum, scope)
+        if kw == "make-closure":
+            return parse_make_closure(datum, scope)
+        if kw == "make-env":
+            return MakeEnvExp(parse_exps(datum.items, 1, scope))
+        if kw == "env-ref":
+            return parse_env_ref(datum, scope)
+        if kw == "apply-closure":
+            return parse_apply_closure(datum, scope)
         if kw in KEYWORDS:
             raise ParseError("unsupported syntax: %s" % (datum.to_string(),))
         return parse_app(datum, scope)
@@ -283,14 +342,48 @@ def parse_letrec(datum, scope):
     return LetrecExp(names, lambdas, parse_exp(items[2], inner))
 
 
+def parse_exps(items, start, scope):
+    # items[start:] をそれぞれ式として解析する
+    exps = []
+    for i in range(start, len(items)):
+        exps.append(parse_exp(items[i], scope))
+    return exps
+
+
 def parse_app(datum, scope):
     # (<式> <式>*)
     items = datum.items
     rator = parse_exp(items[0], scope)
-    rands = []
-    for i in range(1, len(items)):
-        rands.append(parse_exp(items[i], scope))
-    return AppExp(rator, rands)
+    return AppExp(rator, parse_exps(items, 1, scope))
+
+
+def parse_make_closure(datum, scope):
+    # (make-closure <式> <式>)
+    items = datum.items
+    if len(items) != 3:
+        raise ParseError("bad make-closure: %s" % (datum.to_string(),))
+    return MakeClosureExp(parse_exp(items[1], scope), parse_exp(items[2], scope))
+
+
+def parse_env_ref(datum, scope):
+    # (env-ref <式> <添字>)  添字は 0 以上の整数リテラル
+    items = datum.items
+    if len(items) != 3:
+        raise ParseError("bad env-ref: %s" % (datum.to_string(),))
+    index = items[2]
+    if not isinstance(index, SInt) or index.value < 0:
+        raise ParseError("env-ref index must be a non-negative integer literal: %s"
+                         % (datum.to_string(),))
+    assert isinstance(index, SInt)
+    return EnvRefExp(parse_exp(items[1], scope), index.value)
+
+
+def parse_apply_closure(datum, scope):
+    # (apply-closure <式> <式>*)
+    items = datum.items
+    if len(items) < 2:
+        raise ParseError("bad apply-closure: %s" % (datum.to_string(),))
+    return ApplyClosureExp(parse_exp(items[1], scope), parse_exps(items, 2, scope))
 
 
 # ---- プログラム ----

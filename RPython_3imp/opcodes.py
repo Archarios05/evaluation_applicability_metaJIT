@@ -21,12 +21,18 @@ APPLY = 16          # n          スタック上の手続きを n 引数で呼�
 RETURN = 17         # k          k 個捨ててフレームから x, f, c を戻す
 ASSIGN_FREE = 18    # i          c の自由変数 i の box に a を入れ、a = 未規定値
 DEFINE_GLOBAL = 19  # i          大域変数 i に a を入れる (define)
+# クロージャ変換用の演算子 (仕様書 4.8 節)
+MAKE_CLOSURE = 20   #            a = (スタックから 1 個おろした値 . a)
+MAKE_ENV = 21       # n          a = スタック上の n 個を要素とする新しいベクタ。n 個おろす
+ENV_REF = 22        # i          a = ベクタ a の i 番目
+OPEN_CLOSURE = 23   #            a がペアなら car と cdr を積む (apply-closure の前半)
 
 NAMES = ["halt", "constant", "refer", "refer-free", "refer-global", "indirect",
          "functional", "close", "box", "test", "jump", "assign", "assign-global",
-         "frame", "argument", "shift", "apply", "return", "assign-free", "define-global"]
+         "frame", "argument", "shift", "apply", "return", "assign-free", "define-global",
+         "make-closure", "make-env", "env-ref", "open-closure"]
 
-ARGC = [0, 1, 2, 1, 1, 0, 2, 3, 1, 1, 1, 2, 1, 1, 0, 2, 1, 1, 1, 1]
+ARGC = [0, 1, 2, 1, 1, 0, 2, 3, 1, 1, 1, 2, 1, 1, 0, 2, 1, 1, 1, 1, 0, 1, 1, 0]
 
 
 def describe(code, pc):

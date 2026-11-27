@@ -13,7 +13,8 @@ from env import GlobalCell
 from proc import PrimVal
 from primitives import ARITY
 from exp import (ConstExp, LocalVarExp, GlobalVarExp, LambdaExp, IfExp, AppExp,
-                 SetLocalExp, SetGlobalExp, LetrecExp, DefineExp)
+                 SetLocalExp, SetGlobalExp, LetrecExp, DefineExp,
+                 MakeClosureExp, MakeEnvExp, EnvRefExp, ApplyClosureExp)
 
 PRIM_VALS = [PrimVal(i, syntax.PRIMITIVES[i], ARITY[i]) for i in range(len(syntax.PRIMITIVES))]
 
@@ -89,6 +90,15 @@ def convert(e, scope, glob):
     if isinstance(e, syntax.AppExp):
         rands = [convert(rand, scope, glob) for rand in e.rands]
         return AppExp(convert(e.rator, scope, glob), rands)
+    if isinstance(e, syntax.MakeClosureExp):
+        return MakeClosureExp(convert(e.code, scope, glob), convert(e.env, scope, glob))
+    if isinstance(e, syntax.MakeEnvExp):
+        return MakeEnvExp([convert(x, scope, glob) for x in e.exps])
+    if isinstance(e, syntax.EnvRefExp):
+        return EnvRefExp(convert(e.exp, scope, glob), e.index)
+    if isinstance(e, syntax.ApplyClosureExp):
+        rands = [convert(rand, scope, glob) for rand in e.rands]
+        return ApplyClosureExp(convert(e.clos, scope, glob), rands)
     raise ValueError("unknown expression")
 
 

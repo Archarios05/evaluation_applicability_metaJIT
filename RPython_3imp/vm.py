@@ -3,12 +3,13 @@
 # レジスタ: a (アキュムレータ) pc (3imp の x) f (フレーム) c (クロージャ) s (スタックトップ)
 from RPython_3imp.rpy import JitDriver, dont_look_inside, unroll_safe
 from RPython_3imp.value import (SchemeError, W_Object, W_Box, W_Frame, W_Closure, W_Functional,
-                   W_Primitive, W_Continuation, W_Procedure, W_FALSE, W_UNDEFINED,
-                   W_UNSPECIFIED)
+                   W_Primitive, W_Continuation, W_Procedure, W_Pair, W_Vector, W_FALSE,
+                   W_UNDEFINED, W_UNSPECIFIED)
 from RPython_3imp.primitives import P_CWCC, call_primitive
 from RPython_3imp.opcodes import (HALT, CONSTANT, REFER, REFER_FREE, REFER_GLOBAL, INDIRECT,
                      FUNCTIONAL, CLOSE, BOX, TEST, JUMP, ASSIGN, ASSIGN_GLOBAL,
-                     FRAME, ARGUMENT, SHIFT, APPLY, RETURN, ASSIGN_FREE, DEFINE_GLOBAL)
+                     FRAME, ARGUMENT, SHIFT, APPLY, RETURN, ASSIGN_FREE, DEFINE_GLOBAL,
+                     MAKE_CLOSURE, MAKE_ENV, ENV_REF, OPEN_CLOSURE)
 
 INITIAL_STACK = 1024
 
@@ -210,6 +211,33 @@ class VM(object):
                 pc = newpc
                 if back:
                     jitdriver.can_enter_jit(pc=pc, code=code, a=a, f=f, c=c, s=s, vm=self)
+            elif op == MAKE_CLOSURE:
+                # クロージャはペアで表す (仕様書 4.8 節)
+                s -= 1
+                a = W_Pair(self.stack[s], a)
+                pc += 1
+            elif op == MAKE_ENV:
+                n = ops[pc + 1]
+                items = [None] * n
+                for i in range(n):
+                    items[i] = self.stack[s - n + i]
+                a = W_Vector(items)
+                s -= n
+                pc += 2
+            elif op == ENV_REF:
+                if not isinstance(a, W_Vector):
+                    raise SchemeError()
+                i = ops[pc + 1]
+                if i >= len(a.items):
+                    raise SchemeError()
+                a = a.items[i]
+                pc += 2
+            elif op == OPEN_CLOSURE:
+                if not isinstance(a, W_Pair):
+                    raise SchemeError()
+                s = self.push(s, a.car)
+                s = self.push(s, a.cdr)
+                pc += 1
             elif op == HALT:
                 return a
             else:

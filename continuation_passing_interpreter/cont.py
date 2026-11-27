@@ -10,7 +10,7 @@
 # 使う側は cont.apply_cont(val) の代わりに apply_cont(cont, val)、
 # IfCont(...) などの代わりに if_cont(...) などを呼ぶ。
 # Exp 側のモジュールは import しない
-from value import SchemeError, FALSE, UNSPECIFIED, UNDEFINED
+from value import SchemeError, FALSE, UNSPECIFIED, UNDEFINED, PairVal, VectorVal
 from env import assign
 
 
@@ -167,3 +167,140 @@ def define_k(k, val):
 
 def define_cont(cell, rest, cont):
     return DefineCont(define_k, cell, rest, cont)
+
+
+# ---- クロージャ変換用の演算子 (仕様書 4.8 節) ---------------------------------
+# 演算子なので、手続き呼出し (app-cont) を経由せずに直接値を作る / 取り出す。
+
+# (make-closure code env): code の値を受け取って env を評価する
+#   (lambda (val) (value-of/k env_exp env (make-closure2-cont val cont)))
+
+class MakeClosureCont(Cont):
+    _immutable_fields_ = ["env_exp", "env", "cont"]
+
+    def __init__(self, fn, env_exp, env, cont):
+        Cont.__init__(self, fn)
+        self.env_exp = env_exp
+        self.env = env
+        self.cont = cont
+
+
+def make_closure_k(k, val):
+    assert isinstance(k, MakeClosureCont)
+    return k.env_exp.eval_cps(k.env, make_closure2_cont(val, k.cont))
+
+
+def make_closure_cont(env_exp, env, cont):
+    return MakeClosureCont(make_closure_k, env_exp, env, cont)
+
+
+# (lambda (val) (apply-cont cont (cons code val)))。クロージャはペアで表す
+
+class MakeClosure2Cont(Cont):
+    _immutable_fields_ = ["code", "cont"]
+
+    def __init__(self, fn, code, cont):
+        Cont.__init__(self, fn)
+        self.code = code
+        self.cont = cont
+
+
+def make_closure2_k(k, val):
+    assert isinstance(k, MakeClosure2Cont)
+    return apply_cont(k.cont, PairVal(k.code, val))
+
+
+def make_closure2_cont(code, cont):
+    return MakeClosure2Cont(make_closure2_k, code, cont)
+
+
+# (make-env e*): 部分式を左から右へ評価し、値を直接ベクタにする (一時リストを作らない)
+# vals はここまでに求めた値。app-cont と同じく継続は何度でも呼ばれうるので作り直す
+
+class MakeEnvCont(Cont):
+    _immutable_fields_ = ["mexp", "vals[*]", "env", "cont"]
+
+    def __init__(self, fn, mexp, vals, env, cont):
+        Cont.__init__(self, fn)
+        self.mexp = mexp
+        self.vals = vals
+        self.env = env
+        self.cont = cont
+
+
+def make_env_k(k, val):
+    assert isinstance(k, MakeEnvCont)
+    vals = k.vals + [val]
+    exps = k.mexp.exps
+    i = len(vals)
+    if i < len(exps):
+        return exps[i].eval_cps(k.env, make_env_cont(k.mexp, vals, k.env, k.cont))
+    return apply_cont(k.cont, VectorVal(vals))
+
+
+def make_env_cont(mexp, vals, env, cont):
+    return MakeEnvCont(make_env_k, mexp, vals, env, cont)
+
+
+# (env-ref e n): (lambda (val) (apply-cont cont (vector-ref val n)))
+
+class EnvRefCont(Cont):
+    _immutable_fields_ = ["index", "cont"]
+
+    def __init__(self, fn, index, cont):
+        Cont.__init__(self, fn)
+        self.index = index
+        self.cont = cont
+
+
+def env_ref_k(k, val):
+    assert isinstance(k, EnvRefCont)
+    if not isinstance(val, VectorVal):
+        raise SchemeError()
+    if k.index >= len(val.items):
+        raise SchemeError()
+    return apply_cont(k.cont, val.items[k.index])
+
+
+def env_ref_cont(index, cont):
+    return EnvRefCont(env_ref_k, index, cont)
+
+
+# (apply-closure c e*): c の値をすぐにコード部分と環境に分け、残りの引数を左から右へ評価する
+# vals = ⟨コード, 環境, 引数...⟩。残りがなければ (apply-procedure/k vals[0] vals[1:] cont)
+
+class ApplyClosureCont(Cont):
+    _immutable_fields_ = ["aexp", "vals[*]", "env", "cont"]
+
+    def __init__(self, fn, aexp, vals, env, cont):
+        Cont.__init__(self, fn)
+        self.aexp = aexp
+        self.vals = vals
+        self.env = env
+        self.cont = cont
+
+
+def apply_args(aexp, vals, env, cont):
+    i = len(vals) - 2
+    rands = aexp.rands
+    if i < len(rands):
+        return rands[i].eval_cps(env, ApplyClosureCont(apply_closure_args_k, aexp, vals, env, cont))
+    return vals[0].apply_procedure_k(vals[1:], cont)
+
+
+def apply_closure_k(k, val):
+    # クロージャの値を受け取ったところ
+    assert isinstance(k, ApplyClosureCont)
+    if not isinstance(val, PairVal):
+        raise SchemeError()
+    return apply_args(k.aexp, [val.car, val.cdr], k.env, k.cont)
+
+
+def apply_closure_args_k(k, val):
+    # 引数の値を 1 つ受け取ったところ
+    assert isinstance(k, ApplyClosureCont)
+    return apply_args(k.aexp, k.vals + [val], k.env, k.cont)
+
+
+def apply_closure_cont(aexp, env, cont):
+    return ApplyClosureCont(apply_closure_k, aexp, [], env, cont)

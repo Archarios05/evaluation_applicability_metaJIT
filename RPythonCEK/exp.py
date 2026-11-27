@@ -11,11 +11,12 @@
 #   CPS版 : return cont.apply_cont(self.val)      # 呼び出して結果を返す
 #   CEK版 : return ContState(self.val, kont)      # 次の状態を返すだけ
 from rpy import unroll_safe
-from value import SchemeError, UNDEFINED
+from value import SchemeError, UNDEFINED, VectorVal
 from env import Frame, lookup
 from proc import ClosureVal, PrimVal
 from state import EvalState, ContState
-from cont import IfKont, AppKont, SetLocalKont, SetGlobalKont, DefineKont
+from cont import (IfKont, AppKont, SetLocalKont, SetGlobalKont, DefineKont,
+                  MakeClosureKont, MakeEnvKont, EnvRefKont, ApplyClosureKont)
 
 
 class Exp(object):
@@ -189,3 +190,72 @@ class DefineExp(Exp):
 
     def to_string(self):
         return "define(%s)" % (self.cell.name,)
+
+
+# ---- クロージャ変換用の演算子 (仕様書 4.8 節) ----
+# 手続き呼出しではないので、演算子の評価と引数の個数検査がない
+
+class MakeClosureExp(Exp):
+    # (make-closure code env) = (cons code env)
+    #   <(make-closure e1 e2), ρ, κ> -> <e1, ρ, (make-closure1 e2 ρ κ)>
+    _immutable_fields_ = ["code", "env_exp"]
+
+    def __init__(self, code, env_exp):
+        self.code = code
+        self.env_exp = env_exp
+
+    def eval_step(self, env, kont):
+        return EvalState(self.code, env, MakeClosureKont(self.env_exp, env, kont))
+
+    def to_string(self):
+        return "make-closure"
+
+
+class MakeEnvExp(Exp):
+    # (make-env e*) : 値を直接ベクタにする
+    #   <(make-env), ρ, κ> -> <#(), κ>
+    #   <(make-env e0 e*), ρ, κ> -> <e0, ρ, (make-env e* ⟨⟩ ρ κ)>
+    _immutable_fields_ = ["exps[*]"]
+
+    def __init__(self, exps):
+        self.exps = exps
+
+    def eval_step(self, env, kont):
+        if len(self.exps) == 0:
+            return ContState(VectorVal([]), kont)
+        return EvalState(self.exps[0], env, MakeEnvKont(self, [], env, kont))
+
+    def to_string(self):
+        return "make-env/%d" % (len(self.exps),)
+
+
+class EnvRefExp(Exp):
+    # (env-ref e n)。n は構文木に埋め込まれた定数
+    #   <(env-ref e n), ρ, κ> -> <e, ρ, (env-ref n κ)>
+    _immutable_fields_ = ["exp", "index"]
+
+    def __init__(self, exp, index):
+        self.exp = exp
+        self.index = index
+
+    def eval_step(self, env, kont):
+        return EvalState(self.exp, env, EnvRefKont(self.index, kont))
+
+    def to_string(self):
+        return "env-ref/%d" % (self.index,)
+
+
+class ApplyClosureExp(Exp):
+    # (apply-closure c e*) = ((car c) (cdr c) e*)
+    #   <(apply-closure c e*), ρ, κ> -> <c, ρ, (apply-closure e* ρ κ)>
+    _immutable_fields_ = ["clos", "rands[*]"]
+
+    def __init__(self, clos, rands):
+        self.clos = clos
+        self.rands = rands
+
+    def eval_step(self, env, kont):
+        return EvalState(self.clos, env, ApplyClosureKont(self, env, kont))
+
+    def to_string(self):
+        return "apply-closure/%d" % (len(self.rands),)

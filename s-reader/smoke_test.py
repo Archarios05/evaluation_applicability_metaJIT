@@ -13,6 +13,10 @@ from syntax import (
     LetrecExp,
     SetExp,
     AppExp,
+    MakeClosureExp,
+    MakeEnvExp,
+    EnvRefExp,
+    ApplyClosureExp,
 )
 
 
@@ -269,6 +273,34 @@ def test_vector():
     assert_error("(vector-set! v 0 1)")
 
 
+def test_closure_operators():
+    # 4.8 節: クロージャ変換用の演算子は構文 (標準手続きではない)
+    e = parse_exp_text("(make-closure (lambda (env x) x) (make-env 1 2))")
+    assert isinstance(e, MakeClosureExp)
+    assert isinstance(e.code, LambdaExp)
+    assert isinstance(e.env, MakeEnvExp) and len(e.env.exps) == 2
+    assert len(parse_exp_text("(make-env)").exps) == 0
+    e = parse_exp_text("(env-ref (make-env 1) 0)")
+    assert isinstance(e, EnvRefExp) and e.index == 0
+    e = parse_exp_text("(apply-closure (make-closure car '()) 1 2)")
+    assert isinstance(e, ApplyClosureExp) and len(e.rands) == 2
+    assert len(parse_exp_text("(apply-closure car)").rands) == 0
+    assert e.to_string() == "(apply-closure (make-closure car '()) 1 2)"
+    # 構文の誤り
+    assert_error("(make-closure 1)")
+    assert_error("(make-closure 1 2 3)")
+    assert_error("(env-ref (make-env 1))")
+    assert_error("(env-ref (make-env 1) -1)")
+    assert_error("(env-ref (make-env 1) (+ 0 0))")
+    assert_error("(env-ref (make-env 1) #t)")
+    assert_error("(apply-closure)")
+    # キーワードなので変数として使えない
+    assert_error("make-env")
+    assert_error("(define env-ref 1) 1")
+    assert_error("(lambda (make-closure) 1)")
+    assert_error("(set! apply-closure 1)")
+
+
 def test_reader():
     data = read_all("(a (b 1) '() #t)")
     assert len(data) == 1
@@ -293,5 +325,6 @@ if __name__ == "__main__":
     test_lexical_errors()
     test_call_cc()
     test_vector()
+    test_closure_operators()
     test_reader()
     print("all tests passed")

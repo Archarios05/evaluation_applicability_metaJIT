@@ -374,11 +374,80 @@ def test_vector():
     check("(car (list->vector (cons 1 '())))", "error")
     check("'#(1 2)", "error")
 
+# クロージャ変換用の演算子 (仕様書 4.8 節)
+CLO_ADD5 = "(make-closure (lambda (env x) (+ (env-ref env 0) x)) (make-env 5))"
+
+
+def test_closure_operators():
+    # make-closure = cons
+    check("(display (make-closure 1 2))", "(1 . 2)")
+    check("(display (pair? (make-closure 1 2)))", "#t")
+    check("(display (eq? (make-closure 1 2) (make-closure 1 2)))", "#f")
+    # make-env = 一時リストを経由しない list->vector
+    check("(display (make-env))", "#()")
+    check("(display (make-env 1 (+ 1 1) '() (make-env 3)))", "#(1 2 () #(3))")
+    check("(display (vector? (make-env 1)))", "#t")
+    check("(display (vector-length (make-env 1 2 3)))", "3")
+    check("(display (eq? (make-env) (make-env)))", "#f")
+    check("(display ((lambda (v) (eq? v v)) (make-env)))", "#t")
+    # env-ref = vector-ref (添字は定数)
+    check("(display (env-ref (make-env 10 20) 1))", "20")
+    check("(display (env-ref (list->vector (cons 7 '())) 0))", "7")
+    check("(display (vector-ref (make-env 10 20) 0))", "10")
+    # apply-closure = ((car c) (cdr c) e*)
+    check("(display (apply-closure %s 10))" % CLO_ADD5, "15")
+    check("(display (apply-closure (make-closure (lambda (env) (env-ref env 0)) (make-env 7))))", "7")
+    check("(display (apply-closure (cons (lambda (env x y) (- x y)) '()) 5 3))", "2")
+    check("(display (apply-closure (make-closure cons 1) 2))", "(1 . 2)")
+    # 左から右への評価
+    check(SEQ + "(seq (make-env (display 1) (display 2) (display 3)) (display 4))", "1234")
+    check(SEQ + "(seq (make-closure (display 1) (display 2)) (display 3))", "123")
+    check(SEQ + "(display (apply-closure (seq (display 1) %s) (seq (display 2) 3)))" % CLO_ADD5, "128")
+    # 継続を再び呼んでも、作ったベクタは変わらない
+    check(SEQ + """(define k 0)
+             (define n 0)
+             (define v (make-env 1 (call-with-current-continuation (lambda (c) (seq (set! k c) 2)))))
+             (seq (display v) (if (< n 2) (seq (set! n (+ n 1)) (k (+ n 10))) 0))""",
+          "#(1 2)#(1 11)#(1 12)")
+    check(SEQ + """(define k 0)
+             (define vs '())
+             (define v (make-env (call-with-current-continuation (lambda (c) (seq (set! k c) 0)))))
+             (seq (set! vs (cons v vs))
+                  (if (< (env-ref v 0) 2) (k (+ (env-ref v 0) 1)) (display vs)))""",
+          "(#(2) #(1) #(0))")
+    # 10/28 のメールの例
+    check(SEQ + """(define c1 (lambda (env y) (make-closure c2 (make-env (env-ref env 0) y))))
+             (define c2 (lambda (env z) (+ (+ (env-ref env 0) (env-ref env 1)) z)))
+             (define f (lambda (x) (apply-closure (make-closure c1 (make-env x)) (+ x 1))))
+             (define c (f 10))
+             (define mymap (lambda (f l) (if (null? l) '()
+                                              (cons (apply-closure f (car l)) (mymap f (cdr l))))))
+             (seq (display (apply-closure c 5))
+                  (display (mymap c (cons 1 (cons 2 (cons 3 '()))))))""", "26(22 23 24)")
+    # 末尾位置の apply-closure は末尾呼出し
+    tail_calls_stay_flat("""(define code-loop (lambda (env n) (if (zero? n) (env-ref env 0)
+                                               (apply-closure loop (- n 1)))))
+            (define loop (make-closure code-loop (make-env 42)))
+            (display (apply-closure loop 10000))""", "42")
+    # エラー
+    check("(env-ref (make-env 1) 1)", "error")
+    check("(env-ref (cons 1 '()) 0)", "error")
+    check("(env-ref 1 0)", "error")
+    check("(apply-closure 1)", "error")
+    check("(apply-closure '() 1)", "error")
+    check("(apply-closure (make-closure 1 2))", "error")
+    check("(apply-closure (make-closure (lambda (env) 1) (make-env)) 1)", "error")
+    check("(apply-closure (make-closure (lambda (env x) x) (make-env)))", "error")
+    # クロージャがペアでなければ、引数を評価する前にエラー
+    check(SEQ + "(apply-closure (seq (display 1) 2) (display 3))", "1error")
+    check("(env-ref (make-env 1) -1)", "error")
+    check("(define make-env 1) 1", "error")
+
 
 TESTS = [test_constants, test_arith, test_overflow, test_predicates, test_display_lists,
          test_spec_examples, test_errors, test_define_order, test_evaluation_order,
          test_lexical_scope, test_letrec, test_tail_calls, test_deep_recursion,
-         test_callcc, test_set, test_vector]
+         test_callcc, test_set, test_vector, test_closure_operators]
 
 if __name__ == "__main__":
     for t in TESTS:

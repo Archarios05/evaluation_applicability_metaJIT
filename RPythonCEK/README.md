@@ -1,6 +1,6 @@
 # CEK machine (仕様書の Scheme サブセット)
 
-`../sotsuron_scheme/specification.md` (第 3 版) の言語を CEK抽象機械として実装したもの。
+`../sotsuron_scheme/specification.md` (第 5 版) の言語を CEK抽象機械として実装したもの。
 パーサは `../s-reader` を使う。
 
 
@@ -14,6 +14,14 @@
 CPSインタプリタとの関係は Danvy らの *functional correspondence* そのもの:
 
 
+## クロージャ変換用の演算子 (仕様書 第 5 版 4.8 節)
+
+`make-closure` `make-env` `env-ref` `apply-closure` は構文なので、手続き呼出し (`AppKont`) を経由しない。
+CPS版と同じ継続フレームを Kont として持つ
+(`MakeClosureKont` `MakeClosure2Kont` `MakeEnvKont` `EnvRefKont` `ApplyClosureKont` `ApplyClosureArgsKont`)。
+クロージャは `PairVal`、環境は `VectorVal` で、`make-env` は一時リストを作らない。
+`env-ref` の添字は構文木の定数。
+
 ## ファイル構成
 
 依存(`value`/`env`/`state` → `primitives` → `proc` → `cont` → `exp` → `convert` → `machine` → `target`)。
@@ -25,8 +33,8 @@ CPSインタプリタとの関係は Danvy らの *functional correspondence* �
 | `state.py` | 状態 `EvalState` / `ContState` / `HaltState`。CEKの `<C,E,K>` そのもの |
 | `primitives.py` | 標準手続き 26 個 (仕様書 6章)。`write_out` は出力先 (テストで差し替える) |
 | `proc.py` | 手続き値 `ClosureVal` / `PrimVal` / `ContVal`。`apply_procedure` が適用の遷移規則 |
-| `cont.py` | 継続フレーム 6 種。各 `apply_kont` が Cont遷移1本 |
-| `exp.py` | 構文木 10 種。各 `eval_step` が Eval遷移1本 |
+| `cont.py` | 継続フレーム 12 種 (うちクロージャ変換用の演算子 6 種)。各 `apply_kont` が Cont遷移1本 |
+| `exp.py` | 構文木 14 種 (うちクロージャ変換用の演算子 4 種)。各 `eval_step` が Eval遷移1本 |
 | `convert.py` | s-reader の構文木 → `exp.py` の構文木。変数を字句アドレスに解決する |
 | `machine.py` | 機械の駆動ループ `run_machine` (JIT用) / `run_states` (教科書どおり) と `JitDriver` |
 | `target.py` | RPython翻訳用のエントリポイント |

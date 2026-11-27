@@ -10,7 +10,7 @@
 # これによりホストの呼び出しスタックが伸びず、machine.py のループだけが回る。
 #
 # 継続は構築時に確定している情報だけを持ち、apply_kont は値 val だけを受け取る。
-from value import SchemeError, FALSE, UNSPECIFIED, UNDEFINED
+from value import SchemeError, FALSE, UNSPECIFIED, UNDEFINED, PairVal, VectorVal
 from env import assign
 from state import EvalState, ContState, HaltState
 
@@ -130,3 +130,127 @@ class DefineKont(Kont):
 
     def to_string(self):
         return "define"
+
+
+# ---- クロージャ変換用の演算子 (仕様書 4.8 節) ----
+# 演算子なので、手続き呼出し (AppKont) を経由せずに直接値を作る / 取り出す
+
+class MakeClosureKont(Kont):
+    # <v, (make-closure1 env_exp ρ κ)>_cont -> <env_exp, ρ, (make-closure2 v κ)>
+    _immutable_fields_ = ["env_exp", "env", "kont"]
+
+    def __init__(self, env_exp, env, kont):
+        self.env_exp = env_exp
+        self.env = env
+        self.kont = kont
+
+    def apply_kont(self, val):
+        return EvalState(self.env_exp, self.env, MakeClosure2Kont(val, self.kont))
+
+    def to_string(self):
+        return "make-closure1"
+
+
+class MakeClosure2Kont(Kont):
+    # <v, (make-closure2 code κ)>_cont -> <(code . v), κ>。クロージャはペアで表す
+    _immutable_fields_ = ["code", "kont"]
+
+    def __init__(self, code, kont):
+        self.code = code
+        self.kont = kont
+
+    def apply_kont(self, val):
+        return ContState(PairVal(self.code, val), self.kont)
+
+    def to_string(self):
+        return "make-closure2"
+
+
+class MakeEnvKont(Kont):
+    # 部分式を左から右へ評価する途中。vals はここまでに求めた値
+    #   <v, (make-env e* vals ρ κ)>_cont -> <e_i, ρ, (make-env e* vals§⟨v⟩ ρ κ)>  (残りがある)
+    #                                     -> <#(vals§⟨v⟩), κ>                    (残りがない)
+    _immutable_fields_ = ["mexp", "vals[*]", "env", "kont"]
+
+    def __init__(self, mexp, vals, env, kont):
+        self.mexp = mexp
+        self.vals = vals
+        self.env = env
+        self.kont = kont
+
+    def apply_kont(self, val):
+        # 継続は何度でも呼ばれうるので vals は書き換えずに作り直す
+        vals = self.vals + [val]
+        exps = self.mexp.exps
+        i = len(vals)
+        if i < len(exps):
+            return EvalState(exps[i], self.env, MakeEnvKont(self.mexp, vals, self.env, self.kont))
+        return ContState(VectorVal(vals), self.kont)
+
+    def to_string(self):
+        return "make-env"
+
+
+class EnvRefKont(Kont):
+    # <v, (env-ref n κ)>_cont -> <v[n], κ>
+    _immutable_fields_ = ["index", "kont"]
+
+    def __init__(self, index, kont):
+        self.index = index
+        self.kont = kont
+
+    def apply_kont(self, val):
+        if not isinstance(val, VectorVal):
+            raise SchemeError()
+        if self.index >= len(val.items):
+            raise SchemeError()
+        return ContState(val.items[self.index], self.kont)
+
+    def to_string(self):
+        return "env-ref"
+
+
+def apply_closure_args(aexp, vals, env, kont):
+    # vals = ⟨コード, 環境, 引数...⟩。残りがなければ vals[0] を vals[1:] に適用する
+    i = len(vals) - 2
+    rands = aexp.rands
+    if i < len(rands):
+        return EvalState(rands[i], env, ApplyClosureArgsKont(aexp, vals, env, kont))
+    return vals[0].apply_procedure(vals[1:], kont)
+
+
+class ApplyClosureKont(Kont):
+    # <c, (apply-closure e* ρ κ)>_cont : c をすぐにコード部分と環境に分ける
+    #   -> <e_0, ρ, (apply-closure-args e* ⟨car c, cdr c⟩ ρ κ)>
+    _immutable_fields_ = ["aexp", "env", "kont"]
+
+    def __init__(self, aexp, env, kont):
+        self.aexp = aexp
+        self.env = env
+        self.kont = kont
+
+    def apply_kont(self, val):
+        if not isinstance(val, PairVal):
+            raise SchemeError()
+        return apply_closure_args(self.aexp, [val.car, val.cdr], self.env, self.kont)
+
+    def to_string(self):
+        return "apply-closure"
+
+
+class ApplyClosureArgsKont(Kont):
+    # 引数を左から右へ評価する途中
+    _immutable_fields_ = ["aexp", "vals[*]", "env", "kont"]
+
+    def __init__(self, aexp, vals, env, kont):
+        self.aexp = aexp
+        self.vals = vals
+        self.env = env
+        self.kont = kont
+
+    def apply_kont(self, val):
+        # 継続は何度でも呼ばれうるので vals は書き換えずに作り直す
+        return apply_closure_args(self.aexp, self.vals + [val], self.env, self.kont)
+
+    def to_string(self):
+        return "apply-closure-args"

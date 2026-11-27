@@ -11,13 +11,13 @@ import sys
 sys.path.append(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "s-reader"))
 
 from syntax import (IntExp, BoolExp, NilExp, VarExp, LambdaExp, IfExp, SetExp, LetrecExp,
-                    AppExp, PRIMITIVES)
+                    AppExp, MakeClosureExp, MakeEnvExp, EnvRefExp, ApplyClosureExp, PRIMITIVES)
 from RPython_3imp.value import (W_Int, W_TRUE, W_FALSE, W_NIL, W_UNDEFINED, W_Primitive)
 from RPython_3imp.primitives import ARITY
 from RPython_3imp.opcodes import (HALT, CONSTANT, REFER, REFER_FREE, REFER_GLOBAL, INDIRECT,
                      FUNCTIONAL, CLOSE, BOX, TEST, JUMP, ASSIGN, ASSIGN_GLOBAL,
                      FRAME, ARGUMENT, SHIFT, APPLY, RETURN, ASSIGN_FREE, DEFINE_GLOBAL,
-                     describe)
+                     MAKE_CLOSURE, MAKE_ENV, ENV_REF, OPEN_CLOSURE, describe)
 
 
 class Code(object):
@@ -77,6 +77,19 @@ def emit_boxes(comp, rib):
             comp.emit1(BOX, m)
 
 
+def operator_subexps(exp):
+    # クロージャ変換用の演算子の部分式 (左から右)。演算子でなければ None
+    if isinstance(exp, MakeClosureExp):
+        return [exp.code, exp.env]
+    if isinstance(exp, MakeEnvExp):
+        return exp.exps
+    if isinstance(exp, EnvRefExp):
+        return [exp.exp]
+    if isinstance(exp, ApplyClosureExp):
+        return [exp.clos] + exp.rands
+    return None
+
+
 def find_free(exp, bound, acc):
     if isinstance(exp, VarExp):
         if exp.name not in bound and exp.name not in acc:
@@ -100,6 +113,11 @@ def find_free(exp, bound, acc):
         find_free(exp.rator, bound, acc)
         for rand in exp.rands:
             find_free(rand, bound, acc)
+    else:
+        subs = operator_subexps(exp)
+        if subs is not None:
+            for sub in subs:
+                find_free(sub, bound, acc)
 
 
 def find_sets(exp, names, acc):
@@ -123,6 +141,11 @@ def find_sets(exp, names, acc):
         find_sets(exp.rator, names, acc)
         for rand in exp.rands:
             find_sets(rand, names, acc)
+    else:
+        subs = operator_subexps(exp)
+        if subs is not None:
+            for sub in subs:
+                find_sets(sub, names, acc)
 
 
 class Compiler(object):
@@ -221,6 +244,24 @@ class Compiler(object):
                 self.compile_functional_call(rator, exp.rands, env, tail, k)
             else:
                 self.compile_call(exp, env, tail, k)
+        elif isinstance(exp, MakeClosureExp):
+            self.compile(exp.code, env, False, 0)
+            self.emit0(ARGUMENT)
+            self.compile(exp.env, env, False, 0)
+            self.emit0(MAKE_CLOSURE)
+            self.emit_return(tail, k)
+        elif isinstance(exp, MakeEnvExp):
+            for e in exp.exps:
+                self.compile(e, env, False, 0)
+                self.emit0(ARGUMENT)
+            self.emit1(MAKE_ENV, len(exp.exps))
+            self.emit_return(tail, k)
+        elif isinstance(exp, EnvRefExp):
+            self.compile(exp.exp, env, False, 0)
+            self.emit1(ENV_REF, exp.index)
+            self.emit_return(tail, k)
+        elif isinstance(exp, ApplyClosureExp):
+            self.compile_apply_closure(exp, env, tail, k)
         else:
             assert False
 
@@ -283,6 +324,24 @@ class Compiler(object):
         if tail:
             self.emit2(SHIFT, n + 1, k)
         self.emit1(APPLY, n)
+        if not tail:
+            self.patch(ret)
+
+    def compile_apply_closure(self, exp, env, tail, k):
+        # (apply-closure c e*) = ((car c) (cdr c) e*)
+        # open-closure で [コード][環境] を積み、環境を第 1 引数として n+1 引数で呼ぶ
+        n = len(exp.rands)
+        ret = 0
+        if not tail:
+            ret = self.emit1(FRAME, 0)
+        self.compile(exp.clos, env, False, 0)
+        self.emit0(OPEN_CLOSURE)
+        for rand in exp.rands:
+            self.compile(rand, env, False, 0)
+            self.emit0(ARGUMENT)
+        if tail:
+            self.emit2(SHIFT, n + 2, k)
+        self.emit1(APPLY, n + 1)
         if not tail:
             self.patch(ret)
 

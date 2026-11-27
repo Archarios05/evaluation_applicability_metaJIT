@@ -6,10 +6,11 @@
 # 。RPython は match 文を使えないので、
 # 場合分けは仮想メソッドディスパッチで表す。
 from rpy import unroll_safe
-from value import SchemeError, UNDEFINED
+from value import SchemeError, UNDEFINED, VectorVal
 from env import Frame, lookup
 from proc import ClosureVal, PrimVal
-from cont import apply_cont, if_cont, app_cont, set_local_cont, set_global_cont, define_cont
+from cont import (apply_cont, if_cont, app_cont, set_local_cont, set_global_cont, define_cont,
+                  make_closure_cont, make_env_cont, env_ref_cont, apply_closure_cont)
 
 
 class Exp(object):
@@ -180,3 +181,69 @@ class DefineExp(Exp):
 
     def to_string(self):
         return "define(%s)" % (self.cell.name,)
+
+
+# ---- クロージャ変換用の演算子 (仕様書 4.8 節) ----
+# 手続き呼出しではないので、演算子の評価と引数の個数検査がない
+
+class MakeClosureExp(Exp):
+    # (make-closure code env) = (cons code env)
+    # (value-of/k code env (make-closure-cont env_exp env cont))
+    _immutable_fields_ = ["code", "env_exp"]
+
+    def __init__(self, code, env_exp):
+        self.code = code
+        self.env_exp = env_exp
+
+    def eval_cps(self, env, cont):
+        return self.code.eval_cps(env, make_closure_cont(self.env_exp, env, cont))
+
+    def to_string(self):
+        return "make-closure"
+
+
+class MakeEnvExp(Exp):
+    # (make-env e*) : 値を直接ベクタにする
+    _immutable_fields_ = ["exps[*]"]
+
+    def __init__(self, exps):
+        self.exps = exps
+
+    def eval_cps(self, env, cont):
+        if len(self.exps) == 0:
+            return apply_cont(cont, VectorVal([]))
+        return self.exps[0].eval_cps(env, make_env_cont(self, [], env, cont))
+
+    def to_string(self):
+        return "make-env/%d" % (len(self.exps),)
+
+
+class EnvRefExp(Exp):
+    # (env-ref e n)。n は構文木に埋め込まれた定数
+    _immutable_fields_ = ["exp", "index"]
+
+    def __init__(self, exp, index):
+        self.exp = exp
+        self.index = index
+
+    def eval_cps(self, env, cont):
+        return self.exp.eval_cps(env, env_ref_cont(self.index, cont))
+
+    def to_string(self):
+        return "env-ref/%d" % (self.index,)
+
+
+class ApplyClosureExp(Exp):
+    # (apply-closure c e*) = ((car c) (cdr c) e*)
+    # (value-of/k c env (apply-closure-cont rands ⟨⟩ env cont))
+    _immutable_fields_ = ["clos", "rands[*]"]
+
+    def __init__(self, clos, rands):
+        self.clos = clos
+        self.rands = rands
+
+    def eval_cps(self, env, cont):
+        return self.clos.eval_cps(env, apply_closure_cont(self, env, cont))
+
+    def to_string(self):
+        return "apply-closure/%d" % (len(self.rands),)

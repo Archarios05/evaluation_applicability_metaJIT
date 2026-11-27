@@ -1,0 +1,7 @@
+(define seq (lambda (a b) b))
+(define c1 (lambda (env y) (make-closure c2 (make-env (env-ref env 0) y))))
+(define c2 (lambda (env z) (+ (env-ref env 0) (+ (env-ref env 1) z))))
+(define f (lambda (x) (apply-closure (make-closure c1 (make-env x)) (+ x 1))))
+(define c (f 10))
+(seq (display (apply-closure c 5))
+     (display (env-ref (cdr c) 1)))

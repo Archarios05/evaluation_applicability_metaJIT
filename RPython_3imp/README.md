@@ -9,8 +9,16 @@ RPython で書き直したもの。受け付ける言語は `../sotsuron_scheme/
 
 `opcodes.py` 参照。3imp の命令 (`refer` `refer-free` `refer-global` `indirect` `constant`
 `functional` `close` `box` `test` `assign` `assign-global` `frame` `argument` `apply`
-`assign-free` `return` `halt`) に `jump` `shift` `define-global` を足した 20 個。
+`assign-free` `return` `halt`) に `jump` `shift` `define-global` を足した 20 個と、
+クロージャ変換用の演算子 (仕様書 第 5 版 4.8 節) の 4 個。
 `assign` `assign-free` `assign-global` は a を未規定値にする (set! 式の値)。
+
+| 演算子 | 命令列 |
+| --- | --- |
+| `(make-closure e1 e2)` | e1, `argument`, e2, `make-closure` (a = (おろした値 . a)) |
+| `(make-env e1 … en)` | e1, `argument`, …, en, `argument`, `make-env n` (n 個おろして直接ベクタにする) |
+| `(env-ref e i)` | e, `env-ref i` (添字は命令のオペランド) |
+| `(apply-closure c e1 … en)` | [`frame`], c, `open-closure` (car と cdr を積む), e1, `argument`, …, [`shift n+2 k`], `apply n+1` |
 
 ```sh
 python target.py --dis examples/let-loop.scm   # 平坦なコードを表示

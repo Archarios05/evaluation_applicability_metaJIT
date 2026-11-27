@@ -1,6 +1,6 @@
 # continuation_passing_interpreter
 
-`../sotsuron_scheme/specification.md` (第 3 版) の言語の **CPSインタプリタ** (EOPL 5章)。
+`../sotsuron_scheme/specification.md` (第 5 版) の言語の **CPSインタプリタ** (EOPL 5章)。
 継続を手続きで表し (5.1節の手続き表現)、手続き適用をトランポリン化してある (5.2節)。
 パーサは `../s-reader` を使う。CEK版 `../RPythonCEK/` と値・環境・継続フレームの種類・
 例題をそろえてあるので、そのまま挙動・性能を比較できる。
@@ -21,6 +21,16 @@ JIT は `k.fn(...)` のような関数ポインタ経由の呼出しを、ポイ
 呼び先をトレースにインライン化する (`pypy/rpython/jit/codewriter/jtransform.py` の
 `handle_regular_indirect_call`)。データ構造版の仮想メソッド呼出しとの違いは、次に何をするかを
 クラス (vtable) で選ぶか関数ポインタで選ぶか、になる。
+## クロージャ変換用の演算子 (仕様書 第 5 版 4.8 節)
+
+`make-closure` `make-env` `env-ref` `apply-closure` は構文なので、手続き呼出し (`app_k`) を経由しない。
+
+- `MakeClosureExp`: `make_closure_k` → `make_closure2_k` で `PairVal(コード, 環境)` を作る
+- `MakeEnvExp`: `make_env_k` で値を集め、直接 `VectorVal` にする (一時リストを作らない)
+- `EnvRefExp`: 添字は構文木の定数 (`index`)。`env_ref_k` が型と範囲を検査して取り出す
+- `ApplyClosureExp`: `apply_closure_k` がペアを分けて ⟨コード, 環境⟩ とし、`apply_closure_args_k` で引数を集めてから
+  `apply_procedure_k` を呼ぶ (末尾位置なら末尾呼出し)
+
 ## ファイル
 
 | ファイル | 中身 |
@@ -30,8 +40,8 @@ JIT は `k.fn(...)` のような関数ポインタ経由の呼出しを、ポイ
 | `env.py` | 環境のフレーム `Frame` (字句アドレスで引く) と define の変数の場所 `GlobalCell` |
 | `primitives.py` | 標準手続き 26 個 。`write_out` は出力先 |
 | `proc.py` | 手続き値 `ClosureVal` / `PrimVal` / `ContVal` と `apply_procedure_k` |
-| `cont.py` | 継続 6 種の関数 (`end_k` `if_k` `app_k` `set_local_k` `set_global_k` `define_k`)、その自由変数を持つレコード、コンストラクタ (`end_cont` `if_cont` ...) と `apply_cont` |
-| `exp.py` | 構文木 10 種と `eval_cps` |
+| `cont.py` | 継続 6 種の関数 (`end_k` `if_k` `app_k` `set_local_k` `set_global_k` `define_k`) とクロージャ変換用の演算子の継続、その自由変数を持つレコード、コンストラクタ (`end_cont` `if_cont` ...) と `apply_cont` |
+| `exp.py` | 構文木 14 種 (うちクロージャ変換用の演算子 4 種) と `eval_cps` |
 | `convert.py` | s-reader の構文木 → `exp.py` の構文木。変数を字句アドレスに解決する |
 | `interpreter.py` | `trampoline` と `JitDriver` |
 | `target.py` | RPython翻訳用のエントリポイント |
