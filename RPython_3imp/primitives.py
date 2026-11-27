@@ -2,9 +2,9 @@
 # 標準手続き 。番号は syntax.PRIMITIVES の並びと同じ
 # call-with-current-continuation はスタックを触るので vm.py の apply で扱う
 import os
-from RPython_3imp.rpy import ovfcheck
-from RPython_3imp.value import (SchemeError, W_Int, W_Pair, W_NIL, W_FALSE, W_UNSPECIFIED,
-                   wrap_bool, show)
+from RPython_3imp.rpy import ovfcheck, unroll_safe
+from RPython_3imp.value import (SchemeError, W_Int, W_Pair, W_Vector, W_NIL, W_FALSE,
+                   W_UNSPECIFIED, wrap_bool, show)
 
 P_ADD = 0
 P_SUB = 1
@@ -28,8 +28,13 @@ P_PAIRP = 18
 P_DISPLAY = 19
 P_NEWLINE = 20
 P_CWCC = 21
+P_VECTORP = 22
+P_VECTOR_LENGTH = 23
+P_LIST_TO_VECTOR = 24
+P_VECTOR_REF = 25
 
-ARITY = [2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 1, 1, 2, 2, 1, 1, 1, 1, 1, 0, 1]
+ARITY = [2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 1, 1, 2, 2, 1, 1, 1, 1, 1, 0, 1,
+         1, 1, 1, 2]
 
 
 def write_out(s):
@@ -46,6 +51,36 @@ def pair_of(w):
     if not isinstance(w, W_Pair):
         raise SchemeError()
     return w
+
+
+def vector_of(w):
+    if not isinstance(w, W_Vector):
+        raise SchemeError()
+    return w
+
+
+@unroll_safe
+def list_to_vector(lst):
+    n = 0
+    rest = lst
+    while isinstance(rest, W_Pair):
+        n += 1
+        rest = rest.cdr
+    if rest is not W_NIL:
+        raise SchemeError()
+    items = [None] * n
+    rest = lst
+    for i in range(n):
+        assert isinstance(rest, W_Pair)
+        items[i] = rest.car
+        rest = rest.cdr
+    return W_Vector(items)
+
+
+def vector_ref(vec, k):
+    if k < 0 or k >= len(vec.items):
+        raise SchemeError()
+    return vec.items[k]
 
 
 def eq(x, y):
@@ -133,11 +168,19 @@ def call_primitive(pid, stack, base):
     if pid == P_DISPLAY:
         write_out(show(x))
         return W_UNSPECIFIED
+    if pid == P_VECTORP:
+        return wrap_bool(isinstance(x, W_Vector))
+    if pid == P_VECTOR_LENGTH:
+        return W_Int(len(vector_of(x).items))
+    if pid == P_LIST_TO_VECTOR:
+        return list_to_vector(x)
     y = stack[base + 1]
     if pid == P_EQP:
         return wrap_bool(eq(x, y))
     if pid == P_CONS:
         return W_Pair(x, y)
+    if pid == P_VECTOR_REF:
+        return vector_ref(vector_of(x), int_of(y))
     if pid <= P_MODULO:
         return W_Int(arith(pid, int_of(x), int_of(y)))
     if pid <= P_GE:

@@ -28,7 +28,7 @@ JIT は `k.fn(...)` のような関数ポインタ経由の呼出しを、ポイ
 | `bounce.py` | トランポリンの Bounce (`ApplyProcBounce` / `ApplyContBounce`) |
 | `value.py` | 手続き以外の値、`SchemeError`、`show` |
 | `env.py` | 環境のフレーム `Frame` (字句アドレスで引く) と define の変数の場所 `GlobalCell` |
-| `primitives.py` | 標準手続き 22 個 。`write_out` は出力先 |
+| `primitives.py` | 標準手続き 26 個 。`write_out` は出力先 |
 | `proc.py` | 手続き値 `ClosureVal` / `PrimVal` / `ContVal` と `apply_procedure_k` |
 | `cont.py` | 継続 6 種の関数 (`end_k` `if_k` `app_k` `set_local_k` `set_global_k` `define_k`)、その自由変数を持つレコード、コンストラクタ (`end_cont` `if_cont` ...) と `apply_cont` |
 | `exp.py` | 構文木 10 種と `eval_cps` |

@@ -77,6 +77,14 @@ class W_Pair(W_Object):
         self.cdr = cdr
 
 
+class W_Vector(W_Object):
+    # ベクタは書換え不可能
+    _immutable_fields_ = ["items[*]"]
+
+    def __init__(self, items):
+        self.items = items
+
+
 class W_Procedure(W_Object):
     def to_string(self):
         return "#<procedure>"
@@ -144,6 +152,14 @@ class W_Frame(W_Object):
 
 @dont_look_inside
 def show(w):
+    if isinstance(w, W_Vector):
+        parts = ["#("]
+        for i in range(len(w.items)):
+            if i > 0:
+                parts.append(" ")
+            parts.append(show(w.items[i]))
+        parts.append(")")
+        return "".join(parts)
     if isinstance(w, W_Pair):
         parts = ["(", show(w.car)]
         rest = w.cdr

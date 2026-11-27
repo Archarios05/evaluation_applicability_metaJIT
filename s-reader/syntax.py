@@ -11,13 +11,14 @@ for _k in ["quote", "lambda", "if", "set!", "begin", "cond", "and", "or",
            "define-syntax", "let-syntax", "letrec-syntax", "syntax-rules"]:
     KEYWORDS[_k] = True
 
-#初期環境の標準手続き 22 個
+#初期環境の標準手続き 26 個
 PRIMITIVES = ["+", "-", "*", "quotient", "remainder", "modulo",
               "=", "<", ">", "<=", ">=",
               "zero?", "not", "eq?",
               "cons", "car", "cdr", "null?", "pair?",
               "display", "newline",
-              "call-with-current-continuation"]
+              "call-with-current-continuation",
+              "vector?", "vector-length", "list->vector", "vector-ref"]
 
 
 # ---- 抽象構文木 ----

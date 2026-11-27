@@ -1,5 +1,5 @@
 # -*- coding: utf-8 -*-
-# 値 (E = Z + Ep + M + F) のうち手続き以外の定義。
+# 値 (E = Z + Ep + Ev + M + F) のうち手続き以外の定義。
 # 手続きは proc.py、トランポリンの Bounce は bounce.py。
 #
 # RPython (Python2 サブセット) 向けに @dataclass や abc.ABC、引数注釈は使わず、
@@ -92,8 +92,27 @@ class PairVal(Value):
         return show(self)
 
 
+class VectorVal(Value):
+    # ベクタは書換え不可能
+    _immutable_fields_ = ["items[*]"]
+
+    def __init__(self, items):
+        self.items = items
+
+    def to_string(self):
+        return show(self)
+
+
 @dont_look_inside
 def show(val):
+    if isinstance(val, VectorVal):
+        parts = ["#("]
+        for i in range(len(val.items)):
+            if i > 0:
+                parts.append(" ")
+            parts.append(show(val.items[i]))
+        parts.append(")")
+        return "".join(parts)
     if isinstance(val, PairVal):
         parts = ["(", show(val.car)]
         rest = val.cdr

@@ -23,7 +23,7 @@ CPSインタプリタとの関係は Danvy らの *functional correspondence* �
 | `value.py` | 手続き以外の値 (`IntVal` `BoolVal` `NIL` `PairVal` `UNSPECIFIED` `UNDEFINED`)、`SchemeError`、`display` の表示 `show` |
 | `env.py` | 環境のフレーム `Frame` (字句アドレスで引く) と define の変数の場所 `GlobalCell` |
 | `state.py` | 状態 `EvalState` / `ContState` / `HaltState`。CEKの `<C,E,K>` そのもの |
-| `primitives.py` | 標準手続き 22 個 (仕様書 6章)。`write_out` は出力先 (テストで差し替える) |
+| `primitives.py` | 標準手続き 26 個 (仕様書 6章)。`write_out` は出力先 (テストで差し替える) |
 | `proc.py` | 手続き値 `ClosureVal` / `PrimVal` / `ContVal`。`apply_procedure` が適用の遷移規則 |
 | `cont.py` | 継続フレーム 6 種。各 `apply_kont` が Cont遷移1本 |
 | `exp.py` | 構文木 10 種。各 `eval_step` が Eval遷移1本 |

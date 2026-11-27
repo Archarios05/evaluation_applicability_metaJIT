@@ -1,0 +1,97 @@
+先日のゼミで扱ったコード
+
+小宮先生
+
+加賀城です。先日のゼミで宿題とされたコードを整理したので、送信します。
+
+----------------------------------------------------
+
+以下のようなコードを考える.
+
+(define loop
+  (lambda (n acc)
+    (if (= n 0)
+        acc
+        (let ((m (+ (+ (quotient n 100) (quotient n 10)) (remainder n 10))))
+          (loop (- n 1) (remainder (+ acc m) 1000003))))))
+
+この時,内側のletはnとaccを自由変数として持つので,ループのたびに毎週クロージャを生成する.
+letをlambdaに直すと以下のようになる.
+
+
+(define loop
+  (lambda (n acc)
+    (if (= n 0)
+        acc
+        ((lambda (m)
+           (loop (- n 1) (remainder (+ acc m) 1000003)))
+         (+ (+ (quotient n 100) (quotient n 10)) (remainder n 10))))))
+(display (loop 10000000 0))
+
+
+
+これを,https://matt.might.net/articles/closure-conversion/
+をもとにクロージャ変換を行う.すべての関数を関数と環境のペアに直す.
+
+(define loop 
+    (make-closure;(make-closure コード 環境) 
+        (lambda* (env0 n acc);  lambda*はすでに変換済みの項
+            (if (= n 0)
+                acc
+                (apply-closure; (apply-closure  クロージャ   引数1 引数2 ...),引数は何個でもよい
+                    (meke-closure
+                        (lambda* (env m)
+                            (apply-closure loop 
+                                (- (env-ref env n) 1)
+                                (remainder (+ (env-ref env acc)m)1000003)))
+                    (make-env (n n) (acc acc)))
+                (+ (+ (quotient n 100)(quotient n 10))(remainder n 10)))))
+    (make-env)));一番最初のmake-closureの引数
+
+この時点で,すべてのlambda*の自由変数はグローバル変数のみ.ここからlambda liftingを行い,自前の処理系で動く形に変更する.
+
+(define apply1 (lambda (f x)   ((car f) (cdr f) x)));引数が一つのapply,fがクロージャ
+(define apply2 (lambda (f x y) ((car f) (cdr f) x y)));引数が二つ
+
+(define code-inner                    ; (lambda* (env m) ...)
+  (lambda (env m)
+    (apply2 loop
+            (- (car env) 1)                                ; (env-ref env n)
+            (remainder (+ (car (cdr env)) m) 1000003))))   ; (env-ref env acc)
+
+(define code-loop                     ; (lambda* (env0 n acc) ...)
+  (lambda (env0 n acc)
+    (if (= n 0)
+        acc
+        (apply1 (cons code-inner (cons n (cons acc '())))  ; make-closure + make-env
+                (+ (+ (quotient n 100) (quotient n 10)) (remainder n 10))))))
+
+(define loop (cons code-loop '()))    ; 環境が空のクロージャ
+
+(display (apply2 loop 10000000 0))
+
+これで,インタプリタ内部の処理による環境の参照をなくすことが出来る.これが,Rpythonによって以下のコードと同等に動くかどうかを確かめたい.
+
+(define c1
+  (lambda (m acc n)
+    (loop (- n 1) (remainder (+ acc m) 1000003))))
+
+(define loop
+  (lambda (n acc)
+    (if (= n 0)
+        acc
+        (c1 (+ (+ (quotient n 100) (quotient n 10)) (remainder n 10))
+            acc
+            n))))
+            
+(display (loop 10000000 0))
+
+上のコードであれば,クロージャは一回しか生成されない.
+クロージャ変換をすることによって環境による影響を無くし,単純にして,どの変数のアロケーションが除去されるか,どこが除去されないか,を見たい.
+
+-----------------------------------
+
+以上のように考えています。自前のコードに変換し、lambda liftingを行った箇所がまだ腑に落ちていない気がしますが、何がわかっていないかいまいち言葉にできません。
+
+
+加賀城

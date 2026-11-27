@@ -341,6 +341,50 @@ def test_set():
     check("(set! z 1)", "error")
 
 
+V3 = "(list->vector (cons 10 (cons 20 (cons 30 '()))))"
+
+
+def test_vector():
+    # 6.8 節
+    check("(display %s)" % V3, "#(10 20 30)")
+    check("(display (list->vector '()))", "#()")
+    check("(display (list->vector (cons 1 (cons '() (cons (list->vector (cons 2 '())) '())))))",
+          "#(1 () #(2))")
+    check("(display (vector-ref %s 1))" % V3, "20")
+    check("(display (vector-length %s))" % V3, "3")
+    check("(display (vector-length (list->vector '())))", "0")
+    check("(display (vector? %s))" % V3, "#t")
+    check("(display (vector? (cons 1 '())))", "#f")
+    check("(display (pair? %s))" % V3, "#f")
+    check("(display (null? (list->vector '())))", "#f")
+    check("(display (eq? (list->vector '()) (list->vector '())))", "#f")
+    check("(display ((lambda (v) (eq? v v)) (list->vector '())))", "#t")
+    check(SEQ + """(define v %s)
+                   (seq (display v) (seq (display (vector-ref v 1)) (display (vector-length v))))""" % V3,
+          "#(10 20 30)203")
+    check("""(define sumv (lambda (v i acc)
+                            (if (= i (vector-length v)) acc
+                                (sumv v (+ i 1) (+ acc (vector-ref v i))))))
+             (display (sumv %s 0 0))""" % V3, "60")
+    # クロージャ変換で環境をベクタにする形
+    check("""(define make-adder
+               (lambda (n) (cons (lambda (env x) (+ (vector-ref env 0) x))
+                                 (list->vector (cons n '())))))
+             (define a (make-adder 5))
+             (display ((car a) (cdr a) 10))""", "15")
+    # エラー
+    check("(list->vector (cons 1 2))", "error")
+    check("(list->vector 1)", "error")
+    check("(list->vector '() '())", "error")
+    check("(vector-ref %s 3)" % V3, "error")
+    check("(vector-ref %s -1)" % V3, "error")
+    check("(vector-ref %s #t)" % V3, "error")
+    check("(vector-ref (cons 1 '()) 0)", "error")
+    check("(vector-length '())", "error")
+    check("(car (list->vector (cons 1 '())))", "error")
+    check("'#(1 2)", "error")
+
+
 def test_run_states_agrees():
     # run_machine (JIT 用) と run_states (教科書どおり) は同じ出力を返す
     def by_states(exp):
@@ -360,7 +404,7 @@ def test_run_states_agrees():
 TESTS = [test_constants, test_arith, test_overflow, test_predicates, test_display_lists,
          test_spec_examples, test_errors, test_define_order, test_evaluation_order,
          test_lexical_scope, test_letrec, test_tail_calls, test_deep_recursion,
-         test_callcc, test_set, test_run_states_agrees]
+         test_callcc, test_set, test_vector, test_run_states_agrees]
 
 if __name__ == "__main__":
     for t in TESTS:

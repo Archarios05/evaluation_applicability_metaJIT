@@ -257,6 +257,18 @@ def test_call_cc():
     assert_error("(call/cc (lambda (k) (k 1)))")
 
 
+def test_vector():
+    # 6.8 節: 標準手続きとして束縛され、定数は書けない
+    e = parse_exp_text("(vector-ref (list->vector (cons 1 '())) 0)")
+    assert e.rator.name == "vector-ref"
+    assert e.rands[0].rator.name == "list->vector"
+    parse_exp_text("(vector? (vector-length car))")
+    assert_error("'#(1 2)")
+    assert_error("(set! vector-ref car)")
+    assert_error("(make-vector 1 0)")
+    assert_error("(vector-set! v 0 1)")
+
+
 def test_reader():
     data = read_all("(a (b 1) '() #t)")
     assert len(data) == 1
@@ -280,5 +292,6 @@ if __name__ == "__main__":
     test_syntax_errors()
     test_lexical_errors()
     test_call_cc()
+    test_vector()
     test_reader()
     print("all tests passed")
