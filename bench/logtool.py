@@ -8,6 +8,7 @@
 #   python3 bench/logtool.py traces LOG                ログ内のトレース一覧
 #   python3 bench/logtool.py trace LOG N [--noopt]     トレース N の本文
 #   python3 bench/logtool.py ops LOG [N]               op の種類別の数
+#   python3 bench/logtool.py allocs LOG [N] [--list]   最適化前後の割り当ての突き合わせ (allocdiff.py)
 #   python3 bench/logtool.py cmp EXAMPLE [--run RUN]   1 つの例題を実装間で比較
 #   python3 bench/logtool.py diff RUN_A RUN_B          2 つの計測回の指標の差
 #   python3 bench/logtool.py html [RUN ...]            HTML ビューアを書き出す
@@ -154,10 +155,11 @@ def dir_size(d):
 # ---------------------------------------------------------------- ログの解析
 
 class Node:
-    __slots__ = ("name", "start", "end", "children", "lines")
+    __slots__ = ("name", "start", "end", "children", "lines", "lineno")
 
-    def __init__(self, name, start):
-        self.name, self.start, self.end = name, start, None
+    def __init__(self, name, start, lineno=None):
+        # lineno = ファイル上で開き行 ("{name") がある行番号 (1 始まり)
+        self.name, self.start, self.end, self.lineno = name, start, None, lineno
         self.children, self.lines = [], []
 
     def walk(self):
@@ -172,13 +174,13 @@ def parse_sections(path):
     stack = [root]
     last = 0
     with open(path, errors="replace") as f:
-        for line in f:
+        for no, line in enumerate(f, 1):
             line = line.rstrip("\n")
             m = analyze.SEC.match(line)
             if m:
                 last = int(m.group(1), 16)
                 if m.group(2):
-                    n = Node(m.group(3), last)
+                    n = Node(m.group(3), last, no)
                     stack[-1].children.append(n)
                     stack.append(n)
                     continue
@@ -285,7 +287,7 @@ def parse_log(path):
         t = {"n": len(log["traces"]) + 1, "kind": None, "name": "", "loopno": None,
              "guard": None, "parent": None, "links": {},
              "start": sec(n.start - t0), "dur": sec(n.end - n.start),
-             "path": [], "noopt": [], "opt": [], "abort": [],
+             "path": [], "noopt": [], "opt": [], "abort": [], "noopt_at": None, "opt_at": None,
              "noopt_ops": None, "hdr_ops": None, "iters": None, "entries": None,
              "ops": None, "guards": None, "steps": None, "hist": {}, "segs": []}
         for l in n.lines:
@@ -294,10 +296,11 @@ def parse_log(path):
             elif not l.startswith("JIT starting"):
                 t["path"].append(l)
         for c in n.walk():
+            # *_at = 本文の 1 行目のファイル上の行番号 (子セクションを持たないので本文は連続している)
             if c.name.startswith("jit-log-noopt"):
-                t["noopt"] = c.lines
+                t["noopt"], t["noopt_at"] = c.lines, c.lineno + 1
             elif c.name in ("jit-log-opt-loop", "jit-log-opt-bridge"):
-                t["opt"] = c.lines
+                t["opt"], t["opt_at"] = c.lines, c.lineno + 1
             elif c.name == "jit-abort":
                 t["kind"] = "abort"
                 t["abort"] = c.lines
@@ -659,6 +662,21 @@ def cmd_ops(a):
            right=(1, 2))
 
 
+def cmd_allocs(a):
+    import allocdiff
+    log = parse_log(resolve_log(a.log))
+    ns = [a.n] if a.n else [t["n"] for t in log["traces"] if t["noopt"] and t["opt"]]
+    for i, n in enumerate(ns):
+        if not 1 <= n <= len(log["traces"]):
+            raise SystemExit("トレースは #1 から #%d まで" % len(log["traces"]))
+        t = log["traces"][n - 1]
+        if not (t["noopt"] and t["opt"]):
+            raise SystemExit("#%d には noopt と opt の両方がありません (noopt ログを指定してください)" % n)
+        if i:
+            print()
+        allocdiff.show(log, t, a)
+
+
 def cmd_cmp(a):
     rid = resolve_run(a.run)
     d = run_dir(rid)
@@ -788,6 +806,12 @@ def main():
     p.add_argument("n", type=int, nargs="?")
     p.add_argument("--noopt", action="store_true")
     p.set_defaults(fn=cmd_ops)
+    p = sp.add_parser("allocs", help="最適化前後の割り当ての突き合わせ")
+    p.add_argument("log")
+    p.add_argument("n", type=int, nargs="?", help="トレース番号 (省略時は全トレース)")
+    p.add_argument("--list", action="store_true", help="noopt の割り当て 1 つずつの行方も表示")
+    p.add_argument("--md", action="store_true", help="Markdown の表で出す")
+    p.set_defaults(fn=cmd_allocs)
     p = sp.add_parser("cmp", help="例題 1 つを実装間で比較")
     p.add_argument("example")
     p.add_argument("--run")
