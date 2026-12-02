@@ -1,0 +1,82 @@
+{
+ "id": "20261130-1436-alloc-lambda-cases-cc",
+ "date": "2026-11-30 15:11",
+ "note": "lambda-cases のクロージャ変換版 (caseNN-cc: 元を変換, caseNN-opt-cc: 最適化版を変換)。gen.py の CC。条件は 20261130-1347-alloc-lambda-cases と同じ",
+ "n": 100000,
+ "runs": 3,
+ "impls": [
+  "CEK",
+  "CPS",
+  "3imp"
+ ],
+ "examples": [
+  "case01-cc",
+  "case01-opt-cc",
+  "case02-cc",
+  "case02-opt-cc",
+  "case03-cc",
+  "case04-cc",
+  "case05-cc",
+  "case05-opt-cc",
+  "case06-cc",
+  "case06-opt-cc",
+  "case07-cc",
+  "case07-opt-cc",
+  "case08-cc",
+  "case08-opt-cc",
+  "case09-cc",
+  "case10-cc",
+  "case11-cc",
+  "case12-cc",
+  "case13-cc",
+  "case13-opt-cc",
+  "case14-cc",
+  "case14-opt-cc"
+ ],
+ "ex_dir": "test_20261127/lambda-cases",
+ "log_kinds": [
+  "gcnojit",
+  "gcjit",
+  "noopt"
+ ],
+ "pypylog": {
+  "gc": "gc-hardware,gc-set-nursery-size,gc-minor,gc-collect-step,gc-collect-done",
+  "noopt": "jit-tracing,jit-log-noopt,jit-log-opt,jit-summary,jit-backend-counts"
+ },
+ "cpu": "AMD Ryzen 7 7730U with Radeon Graphics (taskset -c 2)",
+ "host": "Linux KAGAJOTAISHIHP 6.6.87.2-microsoft-standard-WSL2 #1 SMP PREEMPT_DYNAMIC Thu Jun  5 18:30:46 UTC 2025 x86_64 x86_64",
+ "bin_dir": "/home/hiyay/metajit_build_20261127",
+ "source_commit": "9881a1f4b1105050253707274e9d6952b1710f03\n M CLAUDE.md\n M README.md\n M RPythonCEK/cont.py\n M RPythonCEK/convert.py\n M RPythonCEK/exp.py\n M RPythonCEK/smoke_test.py\n M RPythonCEK/やること.md\n M RPython_3imp/codegen.py\n M RPython_3imp/opcodes.py\n M RPython_3imp/smoke_test.py\n M RPython_3imp/vm.py\n M bench/results/runs/20261022-2140/meta.json\n M cc_goal.scm\n M cont_functional.py\n M continuation_passing_interpreter/cont.py\n M continuation_passing_interpreter/cont_mock_ifcont.py\n M continuation_passing_interpreter/convert.py\n M continuation_passing_interpreter/exp.py\n M continuation_passing_interpreter/smoke_test.py\n M s-reader/smoke_test.py\n M s-reader/syntax.py\n M sotsuron_scheme/specification_draft.md\n M test_20261127/lambda-optimization-cases.scm\n M 計測案20261116/計測案20261116.md\n M 計測案20261117/fv1-mid-represent.scm\n M 計測案20261117/fv1-nested-let.scm\n M 計測案20261117/まとめ.txt\n M 計測案20261117/計測案20261117.md",
+ "binaries": {
+  "3imp-jit": "4b34996bfd6ccd2a00d40878ab441ee373019c914a98cebadcc39c8bb3e984f9",
+  "3imp-nojit": "45ddfab4e15d84a18d21a2cec616b3bc5298fb6ba6271343654287d897868eb6",
+  "CEK-jit": "fd09e19443f77733fd6b75f6a18fda1a9d0a1cb2dd8f87761af64f5a251e5cc1",
+  "CEK-nojit": "afe1046ada841ad9c54709d8f7ccb21b345d8451cb21f541da1451e687207fff",
+  "CPS-jit": "16315735e7d6ccc1dc6b69090b50c58d2319edb952a73d29cfaae50872374de3",
+  "CPS-nojit": "6347f49adf02ad6f79cc5801bf2290ab8135698df276fb481a46ee3a6055a965"
+ },
+ "examples_sha256": {
+  "case01-cc.scm": "fbd9f4406bf1c90269a0f97a213e5f978fd9d395bc6752414cedc2f4a4400072",
+  "case01-opt-cc.scm": "e90f270dd269f33858b741009833a2780530b3ba2d1b1cba6fd3eac372f042db",
+  "case02-cc.scm": "5e0ba0bd13b9383a1ad509ad197361116055d8afc81dc48ee17a679ab9342efd",
+  "case02-opt-cc.scm": "60c0c4a46ec1061713675e9650e079d887d46369f6373b731780e4bbcebf1a05",
+  "case03-cc.scm": "09835ffa0007655104e07cb0adaa1935859b08be88e90e4ab757c4744b11c7f1",
+  "case04-cc.scm": "0a31cb4e5b4635b1de64d57dda5ce9b11dfb1d32b9b258440503570feee50d5c",
+  "case05-cc.scm": "5760a6585d77720273ab7ae54b438963513f786f31d33f973bb865e4a7c48446",
+  "case05-opt-cc.scm": "b91964a8ffe4397cb5c5f09f4c3511d6dbbc2bab227f64dfc9c02048120ecf02",
+  "case06-cc.scm": "07fa5e49388c970cbd67fb821367204d7e93ca516c3d3d44c356dd14342aa8ca",
+  "case06-opt-cc.scm": "b4b27ec930a436f6b9f44ffd592d6ac8f4db2bc7c1837f57e414169ef7da5f3e",
+  "case07-cc.scm": "83e9a00f9e1145204e38a21c39eeb8aa0c31d391da004563972b51366b5b0b60",
+  "case07-opt-cc.scm": "c4c54e25bcd37f4e6e37a7af4c702fcd3440c70dbfde3b8e97ab4e31005e9cf6",
+  "case08-cc.scm": "0adc10bc74f7645c8a6f4161d95905aa9dd1c3b0f7dc2a7c4d1263866fce0f23",
+  "case08-opt-cc.scm": "c077d36f9cb34c03986d5920a2165c80478bc7a62b5ce6cd4e74a408d555bedd",
+  "case09-cc.scm": "19f6f37ce1ea65245628479a882019846f1d4583200f1d0d72889079029552c5",
+  "case10-cc.scm": "fc9641e2abac4afbcc3685dd9e0f6c07e36bd2a0516849e99bc65ded7d0d14a7",
+  "case11-cc.scm": "a2913c34fb557a98247563fce19f9567b0ef841e91e5c8e5fdd09ac1895a1e93",
+  "case12-cc.scm": "69c65e3c15a9c3d80a7dc4a937e6cb30742e719ecc4a26e20b2e52ebd364566f",
+  "case13-cc.scm": "8f349b829c10881daddd5b22ba8de72a5a268794e561df33e184bdeb166a08bb",
+  "case13-opt-cc.scm": "068ef005e71446e0e108c956563ac6ae1638b9bce81c63d36948a76aa8a90e98",
+  "case14-cc.scm": "76f8bc63782747a2dc74e95e8674d87acd05573ba4f9346e9a8c751962e9b2d9",
+  "case14-opt-cc.scm": "8ae19516e5456071008e68587159800350c89f068c105008f51cbcb54c08f7fc"
+ }
+}

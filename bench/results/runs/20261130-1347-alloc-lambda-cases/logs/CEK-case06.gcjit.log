@@ -1,0 +1,5292 @@
+[1f1c3703d9128] {gc-set-nursery-size
+nursery size: 270336
+[1f1c3703e72dc] gc-set-nursery-size}
+[1f1c3703fa350] {gc-hardware
+L2cache = 524288
+[1f1c3704b68c0] gc-hardware}
+[1f1c3704b97f0] {gc-hardware
+memtotal = 7981957120.000000
+[1f1c3704d0360] gc-hardware}
+[1f1c3704d52ac] {gc-minor
+[1f1c3704d5644] {gc-minor-walkroots
+[1f1c3704d5ae0] gc-minor-walkroots}
+minor collect, total memory used: 0
+number of pinned objects: 0
+total size of surviving objects: 0
+time taken: 0.000009
+[1f1c3704d9eb0] gc-minor}
+[1f1c3704e5cc4] {gc-set-nursery-size
+nursery size: 4194304
+[1f1c3704e9db0] gc-set-nursery-size}
+[1f1c370d36504] {gc-minor
+[1f1c370d38318] {gc-minor-walkroots
+[1f1c370d3db88] gc-minor-walkroots}
+minor collect, total memory used: 15952
+number of pinned objects: 0
+total size of surviving objects: 15952
+time taken: 0.000080
+[1f1c370d5e450] gc-minor}
+[1f1c3711f6da0] {gc-minor
+[1f1c3711f7700] {gc-minor-walkroots
+[1f1c371201c78] gc-minor-walkroots}
+minor collect, total memory used: 120424
+number of pinned objects: 0
+total size of surviving objects: 80448
+time taken: 0.000171
+[1f1c37124ab1c] gc-minor}
+[1f1c3713d9cbc] {gc-minor
+[1f1c3713da5f4] {gc-minor-walkroots
+[1f1c3713dab44] gc-minor-walkroots}
+minor collect, total memory used: 148064
+number of pinned objects: 0
+total size of surviving objects: 27312
+time taken: 0.000046
+[1f1c3713f0930] gc-minor}
+[1f1c3716ad2b8] {gc-minor
+[1f1c3716adb78] {gc-minor-walkroots
+[1f1c3716b06c0] gc-minor-walkroots}
+minor collect, total memory used: 261744
+number of pinned objects: 0
+total size of surviving objects: 104288
+time taken: 0.000136
+[1f1c3716effdc] gc-minor}
+[1f1c371eb1c48] {gc-minor
+[1f1c371eb2594] {gc-minor-walkroots
+[1f1c371eb3b88] gc-minor-walkroots}
+minor collect, total memory used: 1069080
+number of pinned objects: 0
+total size of surviving objects: 807136
+time taken: 0.000807
+[1f1c37203c450] gc-minor}
+[1f1c3726b8d9c] {gc-minor
+[1f1c3726b9dc8] {gc-minor-walkroots
+[1f1c3726baa84] gc-minor-walkroots}
+minor collect, total memory used: 2200352
+number of pinned objects: 0
+total size of surviving objects: 1131272
+time taken: 0.001827
+[1f1c372a36a78] gc-minor}
+[1f1c37305ffd0] {gc-minor
+[1f1c373060afc] {gc-minor-walkroots
+[1f1c373061664] gc-minor-walkroots}
+minor collect, total memory used: 3416944
+number of pinned objects: 0
+total size of surviving objects: 1216592
+time taken: 0.001169
+[1f1c37329b880] gc-minor}
+[1f1c37374d0cc] {gc-minor
+[1f1c37374d9a0] {gc-minor-walkroots
+[1f1c37374e15c] gc-minor-walkroots}
+minor collect, total memory used: 3948080
+number of pinned objects: 0
+total size of surviving objects: 531136
+time taken: 0.000515
+[1f1c373849520] gc-minor}
+[1f1c3739d02e0] {gc-minor
+[1f1c3739d0a4c] {gc-minor-walkroots
+[1f1c3739d0fd8] gc-minor-walkroots}
+minor collect, total memory used: 3967136
+number of pinned objects: 0
+total size of surviving objects: 15864
+time taken: 0.000068
+[1f1c3739f1e40] gc-minor}
+[1f1c373b004d0] {gc-minor
+[1f1c373b00c28] {gc-minor-walkroots
+[1f1c373b00f20] gc-minor-walkroots}
+minor collect, total memory used: 3975568
+number of pinned objects: 0
+total size of surviving objects: 8432
+time taken: 0.000029
+[1f1c373b0ea6c] gc-minor}
+[1f1c373c22958] {gc-minor
+[1f1c373c23088] {gc-minor-walkroots
+[1f1c373c23358] gc-minor-walkroots}
+minor collect, total memory used: 3984864
+number of pinned objects: 0
+total size of surviving objects: 9296
+time taken: 0.000033
+[1f1c373c33974] gc-minor}
+[1f1c373d3afc0] {gc-minor
+[1f1c373d3b27c] {gc-minor-walkroots
+[1f1c373d3b45c] gc-minor-walkroots}
+minor collect, total memory used: 3995024
+number of pinned objects: 0
+total size of surviving objects: 10160
+time taken: 0.000014
+[1f1c373d4243c] gc-minor}
+[1f1c373e4a62c] {gc-minor
+[1f1c373e4ad0c] {gc-minor-walkroots
+[1f1c373e4afa0] gc-minor-walkroots}
+minor collect, total memory used: 4006048
+number of pinned objects: 0
+total size of surviving objects: 11024
+time taken: 0.000022
+[1f1c373e554b4] gc-minor}
+[1f1c373f551ac] {gc-minor
+[1f1c373f553f0] {gc-minor-walkroots
+[1f1c373f55580] gc-minor-walkroots}
+minor collect, total memory used: 4017936
+number of pinned objects: 0
+total size of surviving objects: 11888
+time taken: 0.000015
+[1f1c373f5c754] gc-minor}
+[1f1c374061bf4] {gc-minor
+[1f1c374061e74] {gc-minor-walkroots
+[1f1c374061fc8] gc-minor-walkroots}
+minor collect, total memory used: 4030688
+number of pinned objects: 0
+total size of surviving objects: 12752
+time taken: 0.000020
+[1f1c37406b7f8] gc-minor}
+[1f1c37416fd84] {gc-minor
+[1f1c37417043c] {gc-minor-walkroots
+[1f1c3741706f8] gc-minor-walkroots}
+minor collect, total memory used: 4044304
+number of pinned objects: 0
+total size of surviving objects: 13616
+time taken: 0.000029
+[1f1c37417e424] gc-minor}
+[1f1c37428555c] {gc-minor
+[1f1c374285bec] {gc-minor-walkroots
+[1f1c374285e6c] gc-minor-walkroots}
+minor collect, total memory used: 4058784
+number of pinned objects: 0
+total size of surviving objects: 14480
+time taken: 0.000024
+[1f1c374291190] gc-minor}
+[1f1c37439ee0c] {gc-minor
+[1f1c37439f03c] {gc-minor-walkroots
+[1f1c37439f1a4] gc-minor-walkroots}
+minor collect, total memory used: 4073384
+number of pinned objects: 0
+total size of surviving objects: 14600
+time taken: 0.000019
+[1f1c3743a8650] gc-minor}
+[1f1c3744dfa3c] {gc-minor
+[1f1c3744e0270] {gc-minor-walkroots
+[1f1c3744e0504] gc-minor-walkroots}
+minor collect, total memory used: 4087280
+number of pinned objects: 0
+total size of surviving objects: 13896
+time taken: 0.000036
+[1f1c3744f1b24] gc-minor}
+[1f1c374618714] {gc-minor
+[1f1c374618df4] {gc-minor-walkroots
+[1f1c374619088] gc-minor-walkroots}
+minor collect, total memory used: 4100448
+number of pinned objects: 0
+total size of surviving objects: 13168
+time taken: 0.000042
+[1f1c37462d114] gc-minor}
+[1f1c374739e7c] {gc-minor
+[1f1c37473a0fc] {gc-minor-walkroots
+[1f1c37473a264] gc-minor-walkroots}
+minor collect, total memory used: 4112888
+number of pinned objects: 0
+total size of surviving objects: 12440
+time taken: 0.000021
+[1f1c3747447f0] gc-minor}
+[1f1c37484ef60] {gc-minor
+[1f1c37484f1b8] {gc-minor-walkroots
+[1f1c37484f2f8] gc-minor-walkroots}
+minor collect, total memory used: 4124600
+number of pinned objects: 0
+total size of surviving objects: 11712
+time taken: 0.000014
+[1f1c374855e28] gc-minor}
+[1f1c37497cf2c] {gc-minor
+[1f1c37497eb10] {gc-minor-walkroots
+[1f1c37497f038] gc-minor-walkroots}
+minor collect, total memory used: 4135584
+number of pinned objects: 0
+total size of surviving objects: 10984
+time taken: 0.000030
+[1f1c37498b860] gc-minor}
+[1f1c374a95e90] {gc-minor
+[1f1c374a960e8] {gc-minor-walkroots
+[1f1c374a96228] gc-minor-walkroots}
+minor collect, total memory used: 4145840
+number of pinned objects: 0
+total size of surviving objects: 10256
+time taken: 0.000020
+[1f1c374a9ffbc] gc-minor}
+[1f1c374bc8740] {gc-minor
+[1f1c374bc8f10] {gc-minor-walkroots
+[1f1c374bc917c] gc-minor-walkroots}
+minor collect, total memory used: 4155368
+number of pinned objects: 0
+total size of surviving objects: 9528
+time taken: 0.000029
+[1f1c374bd6e08] gc-minor}
+[1f1c374cea9fc] {gc-minor
+[1f1c374ceb0dc] {gc-minor-walkroots
+[1f1c374ceb35c] gc-minor-walkroots}
+minor collect, total memory used: 4164168
+number of pinned objects: 0
+total size of surviving objects: 8800
+time taken: 0.000027
+[1f1c374cf800c] gc-minor}
+[1f1c374e07d08] {gc-minor
+[1f1c374e083e8] {gc-minor-walkroots
+[1f1c374e08640] gc-minor-walkroots}
+minor collect, total memory used: 4172240
+number of pinned objects: 0
+total size of surviving objects: 8072
+time taken: 0.000019
+[1f1c374e116a0] gc-minor}
+[1f1c374f1923c] {gc-minor
+[1f1c374f194e4] {gc-minor-walkroots
+[1f1c374f19624] gc-minor-walkroots}
+minor collect, total memory used: 4179584
+number of pinned objects: 0
+total size of surviving objects: 7344
+time taken: 0.000007
+[1f1c374f1ccd4] gc-minor}
+[1f1c375023650] {gc-minor
+[1f1c37502386c] {gc-minor-walkroots
+[1f1c375023998] gc-minor-walkroots}
+minor collect, total memory used: 4186200
+number of pinned objects: 0
+total size of surviving objects: 6616
+time taken: 0.000018
+[1f1c37502c7a0] gc-minor}
+[1f1c37513a408] {gc-minor
+[1f1c37513aae8] {gc-minor-walkroots
+[1f1c37513ad68] gc-minor-walkroots}
+minor collect, total memory used: 4192088
+number of pinned objects: 0
+total size of surviving objects: 5888
+time taken: 0.000015
+[1f1c375142360] gc-minor}
+[1f1c375262a10] {gc-minor
+[1f1c3752630f0] {gc-minor-walkroots
+[1f1c37526335c] gc-minor-walkroots}
+minor collect, total memory used: 4197248
+number of pinned objects: 0
+total size of surviving objects: 5160
+time taken: 0.000020
+[1f1c37526ca60] gc-minor}
+[1f1c375379764] {gc-minor
+[1f1c3753799d0] {gc-minor-walkroots
+[1f1c375379b24] gc-minor-walkroots}
+minor collect, total memory used: 4197520
+number of pinned objects: 0
+total size of surviving objects: 272
+time taken: 0.000007
+[1f1c37537d850] gc-minor}
+[1f1c37548133c] {gc-minor
+[1f1c375481594] {gc-minor-walkroots
+[1f1c3754816c0] gc-minor-walkroots}
+minor collect, total memory used: 4197592
+number of pinned objects: 0
+total size of surviving objects: 72
+time taken: 0.000003
+[1f1c375483128] gc-minor}
+[1f1c3755926e0] {gc-minor
+[1f1c375592dac] {gc-minor-walkroots
+[1f1c375592fdc] gc-minor-walkroots}
+minor collect, total memory used: 4198536
+number of pinned objects: 0
+total size of surviving objects: 944
+time taken: 0.000007
+[1f1c37559668c] gc-minor}
+[1f1c3756a5b40] {gc-minor
+[1f1c3756a61f8] {gc-minor-walkroots
+[1f1c3756a6540] gc-minor-walkroots}
+minor collect, total memory used: 4200344
+number of pinned objects: 0
+total size of surviving objects: 1808
+time taken: 0.000008
+[1f1c3756a9ee8] gc-minor}
+[1f1c3757aed34] {gc-minor
+[1f1c3757aef8c] {gc-minor-walkroots
+[1f1c3757af0f4] gc-minor-walkroots}
+minor collect, total memory used: 4203016
+number of pinned objects: 0
+total size of surviving objects: 2672
+time taken: 0.000014
+[1f1c3757b59cc] gc-minor}
+[1f1c3758c6adc] {gc-minor
+[1f1c3758c7194] {gc-minor-walkroots
+[1f1c3758c7428] gc-minor-walkroots}
+minor collect, total memory used: 4206552
+number of pinned objects: 0
+total size of surviving objects: 3536
+time taken: 0.000014
+[1f1c3758cdaf8] gc-minor}
+[1f1c3759d1f58] {gc-minor
+[1f1c3759d21d8] {gc-minor-walkroots
+[1f1c3759d2340] gc-minor-walkroots}
+minor collect, total memory used: 4210952
+number of pinned objects: 0
+total size of surviving objects: 4400
+time taken: 0.000005
+[1f1c3759d4c08] gc-minor}
+[1f1c375ade4c8] {gc-minor
+[1f1c375ade6d0] {gc-minor-walkroots
+[1f1c375ade824] gc-minor-walkroots}
+minor collect, total memory used: 4216216
+number of pinned objects: 0
+total size of surviving objects: 5264
+time taken: 0.000013
+[1f1c375ae4cc4] gc-minor}
+[1f1c375be7090] {gc-minor
+[1f1c375be72d4] {gc-minor-walkroots
+[1f1c375be7414] gc-minor-walkroots}
+minor collect, total memory used: 4222344
+number of pinned objects: 0
+total size of surviving objects: 6128
+time taken: 0.000017
+[1f1c375bef86c] gc-minor}
+[1f1c375cf886c] {gc-minor
+[1f1c375cf8f10] {gc-minor-walkroots
+[1f1c375cf9168] gc-minor-walkroots}
+minor collect, total memory used: 4229336
+number of pinned objects: 0
+total size of surviving objects: 6992
+time taken: 0.000015
+[1f1c375d00440] gc-minor}
+[1f1c375e00908] {gc-minor
+[1f1c375e00b38] {gc-minor-walkroots
+[1f1c375e00ca0] gc-minor-walkroots}
+minor collect, total memory used: 4237192
+number of pinned objects: 0
+total size of surviving objects: 7856
+time taken: 0.000016
+[1f1c375e080cc] gc-minor}
+[1f1c375f081ac] {gc-minor
+[1f1c375f083b4] {gc-minor-walkroots
+[1f1c375f084f4] gc-minor-walkroots}
+minor collect, total memory used: 4245912
+number of pinned objects: 0
+total size of surviving objects: 8720
+time taken: 0.000011
+[1f1c375f0d7c4] gc-minor}
+[1f1c37600e560] {gc-minor
+[1f1c37600e7a4] {gc-minor-walkroots
+[1f1c37600e8e4] gc-minor-walkroots}
+minor collect, total memory used: 4255496
+number of pinned objects: 0
+total size of surviving objects: 9584
+time taken: 0.000015
+[1f1c3760160bc] gc-minor}
+[1f1c376122e4c] {gc-minor
+[1f1c376123518] {gc-minor-walkroots
+[1f1c376123784] gc-minor-walkroots}
+minor collect, total memory used: 4265944
+number of pinned objects: 0
+total size of surviving objects: 10448
+time taken: 0.000019
+[1f1c37612c7d0] gc-minor}
+[1f1c37622c824] {gc-minor
+[1f1c37622ca90] {gc-minor-walkroots
+[1f1c37622cbd0] gc-minor-walkroots}
+minor collect, total memory used: 4277256
+number of pinned objects: 0
+total size of surviving objects: 11312
+time taken: 0.000017
+[1f1c37623512c] gc-minor}
+[1f1c37633f2d4] {gc-minor
+[1f1c37633f554] {gc-minor-walkroots
+[1f1c37633f6d0] gc-minor-walkroots}
+minor collect, total memory used: 4289432
+number of pinned objects: 0
+total size of surviving objects: 12176
+time taken: 0.000031
+[1f1c37634e7c0] gc-minor}
+[1f1c3764c6773] {gc-minor
+[1f1c3764c7e43] {gc-minor-walkroots
+[1f1c3764c81c7] gc-minor-walkroots}
+minor collect, total memory used: 4302472
+number of pinned objects: 0
+total size of surviving objects: 13040
+time taken: 0.000040
+[1f1c3764da66f] gc-minor}
+[1f1c376610863] {gc-minor
+[1f1c376611637] {gc-minor-walkroots
+[1f1c3766119bb] gc-minor-walkroots}
+minor collect, total memory used: 4316376
+number of pinned objects: 0
+total size of surviving objects: 13904
+time taken: 0.000033
+[1f1c376621e5b] gc-minor}
+[1f1c376730a8b] {gc-minor
+[1f1c376730dbf] {gc-minor-walkroots
+[1f1c376730f9f] gc-minor-walkroots}
+minor collect, total memory used: 4331144
+number of pinned objects: 0
+total size of surviving objects: 14768
+time taken: 0.000020
+[1f1c37673ab53] gc-minor}
+[1f1c37684cfeb] {gc-minor
+[1f1c37684d743] {gc-minor-walkroots
+[1f1c37684d9eb] gc-minor-walkroots}
+minor collect, total memory used: 4345392
+number of pinned objects: 0
+total size of surviving objects: 14248
+time taken: 0.000043
+[1f1c3768624c7] gc-minor}
+[1f1c37696d083] {gc-minor
+[1f1c37696d32b] {gc-minor-walkroots
+[1f1c37696d4e3] gc-minor-walkroots}
+minor collect, total memory used: 4358952
+number of pinned objects: 0
+total size of surviving objects: 13560
+time taken: 0.000020
+[1f1c3769770d3] gc-minor}
+[1f1c376ab395b] {gc-minor
+[1f1c376ab4077] {gc-minor-walkroots
+[1f1c376ab435b] gc-minor-walkroots}
+minor collect, total memory used: 4371808
+number of pinned objects: 0
+total size of surviving objects: 12856
+time taken: 0.000041
+[1f1c376ac7a87] gc-minor}
+[1f1c376bd5a23] {gc-minor
+[1f1c376bd5cb7] {gc-minor-walkroots
+[1f1c376bd5e47] gc-minor-walkroots}
+minor collect, total memory used: 4383936
+number of pinned objects: 0
+total size of surviving objects: 12128
+time taken: 0.000023
+[1f1c376be0adb] gc-minor}
+[1f1c376cf3cf7] {gc-minor
+[1f1c376cf43d7] {gc-minor-walkroots
+[1f1c376cf4657] gc-minor-walkroots}
+minor collect, total memory used: 4395336
+number of pinned objects: 0
+total size of surviving objects: 11400
+time taken: 0.000019
+[1f1c376cfd3d3] gc-minor}
+[1f1c376e06c1b] {gc-minor
+[1f1c376e06e73] {gc-minor-walkroots
+[1f1c376e07003] gc-minor-walkroots}
+minor collect, total memory used: 4406008
+number of pinned objects: 0
+total size of surviving objects: 10672
+time taken: 0.000026
+[1f1c376e13713] gc-minor}
+[1f1c376f3d157] {gc-minor
+[1f1c376f3d80f] {gc-minor-walkroots
+[1f1c376f3daa3] gc-minor-walkroots}
+minor collect, total memory used: 4415952
+number of pinned objects: 0
+total size of surviving objects: 9944
+time taken: 0.000024
+[1f1c376f48b0b] gc-minor}
+[1f1c37705d18b] {gc-minor
+[1f1c37705d843] {gc-minor-walkroots
+[1f1c37705dd93] gc-minor-walkroots}
+minor collect, total memory used: 4425168
+number of pinned objects: 0
+total size of surviving objects: 9216
+time taken: 0.000018
+[1f1c3770663b7] gc-minor}
+[1f1c37716dd87] {gc-minor
+[1f1c37716e007] {gc-minor-walkroots
+[1f1c37716e183] gc-minor-walkroots}
+minor collect, total memory used: 4433656
+number of pinned objects: 0
+total size of surviving objects: 8488
+time taken: 0.000017
+[1f1c37717662b] gc-minor}
+[1f1c37729165f] {gc-minor
+[1f1c377291d17] {gc-minor-walkroots
+[1f1c377291f83] gc-minor-walkroots}
+minor collect, total memory used: 4441416
+number of pinned objects: 0
+total size of surviving objects: 7760
+time taken: 0.000024
+[1f1c37729d03b] gc-minor}
+[1f1c3773a569f] {gc-minor
+[1f1c3773a5933] {gc-minor-walkroots
+[1f1c3773a5aaf] gc-minor-walkroots}
+minor collect, total memory used: 4448448
+number of pinned objects: 0
+total size of surviving objects: 7032
+time taken: 0.000011
+[1f1c3773aaf5f] gc-minor}
+[1f1c3774ba2bf] {gc-minor
+[1f1c3774ba977] {gc-minor-walkroots
+[1f1c3774bac1f] gc-minor-walkroots}
+minor collect, total memory used: 4454752
+number of pinned objects: 0
+total size of surviving objects: 6304
+time taken: 0.000019
+[1f1c3774c3bf3] gc-minor}
+[1f1c3775d33db] {gc-minor
+[1f1c3775d3a93] {gc-minor-walkroots
+[1f1c3775d3d3b] gc-minor-walkroots}
+minor collect, total memory used: 4460328
+number of pinned objects: 0
+total size of surviving objects: 5576
+time taken: 0.000037
+[1f1c3775e5973] gc-minor}
+[1f1c3776ec687] {gc-minor
+[1f1c3776ec907] {gc-minor-walkroots
+[1f1c3776eca5b] gc-minor-walkroots}
+minor collect, total memory used: 4465176
+number of pinned objects: 0
+total size of surviving objects: 4848
+time taken: 0.000009
+[1f1c3776f146b] gc-minor}
+[1f1c377946cf8] {gc-minor
+[1f1c3779483dc] {gc-minor-walkroots
+[1f1c3779489f4] gc-minor-walkroots}
+minor collect, total memory used: 4465272
+number of pinned objects: 0
+total size of surviving objects: 96
+time taken: 0.000027
+[1f1c377954ce0] gc-minor}
+[1f1c377aa5964] {gc-minor
+[1f1c377aa6044] {gc-minor-walkroots
+[1f1c377aa62ec] gc-minor-walkroots}
+minor collect, total memory used: 4466216
+number of pinned objects: 0
+total size of surviving objects: 944
+time taken: 0.000008
+[1f1c377aa9d0c] gc-minor}
+[1f1c377bb2fc8] {gc-minor
+[1f1c377bb3298] {gc-minor-walkroots
+[1f1c377bb3428] gc-minor-walkroots}
+minor collect, total memory used: 4468024
+number of pinned objects: 0
+total size of surviving objects: 1808
+time taken: 0.000004
+[1f1c377bb578c] gc-minor}
+[1f1c377cb6028] {gc-minor
+[1f1c377cb6280] {gc-minor-walkroots
+[1f1c377cb63fc] gc-minor-walkroots}
+minor collect, total memory used: 4470696
+number of pinned objects: 0
+total size of surviving objects: 2672
+time taken: 0.000005
+[1f1c377cb85e4] gc-minor}
+[1f1c377db8ebc] {gc-minor
+[1f1c377db90ec] {gc-minor-walkroots
+[1f1c377db922c] gc-minor-walkroots}
+minor collect, total memory used: 4474232
+number of pinned objects: 0
+total size of surviving objects: 3536
+time taken: 0.000016
+[1f1c377dc0cac] gc-minor}
+[1f1c377ecbe6c] {gc-minor
+[1f1c377ecc524] {gc-minor-walkroots
+[1f1c377ecc7a4] gc-minor-walkroots}
+minor collect, total memory used: 4478632
+number of pinned objects: 0
+total size of surviving objects: 4400
+time taken: 0.000014
+[1f1c377ed3108] gc-minor}
+[1f1c377fd2e28] {gc-minor
+[1f1c377fd3080] {gc-minor-walkroots
+[1f1c377fd31fc] gc-minor-walkroots}
+minor collect, total memory used: 4483896
+number of pinned objects: 0
+total size of surviving objects: 5264
+time taken: 0.000010
+[1f1c377fd7874] gc-minor}
+[1f1c3780e04dc] {gc-minor
+[1f1c3780e06f8] {gc-minor-walkroots
+[1f1c3780e0860] gc-minor-walkroots}
+minor collect, total memory used: 4490024
+number of pinned objects: 0
+total size of surviving objects: 6128
+time taken: 0.000010
+[1f1c3780e54a0] gc-minor}
+[1f1c3781e5774] {gc-minor
+[1f1c3781e59cc] {gc-minor-walkroots
+[1f1c3781e5af8] gc-minor-walkroots}
+minor collect, total memory used: 4497016
+number of pinned objects: 0
+total size of surviving objects: 6992
+time taken: 0.000032
+[1f1c3781f54d0] gc-minor}
+[1f1c378315554] {gc-minor
+[1f1c378315c34] {gc-minor-walkroots
+[1f1c378315ec8] gc-minor-walkroots}
+minor collect, total memory used: 4504872
+number of pinned objects: 0
+total size of surviving objects: 7856
+time taken: 0.000019
+[1f1c37831edc0] gc-minor}
+[1f1c37842a340] {gc-minor
+[1f1c37842b6a0] {gc-minor-walkroots
+[1f1c37842b7e0] gc-minor-walkroots}
+minor collect, total memory used: 4513592
+number of pinned objects: 0
+total size of surviving objects: 8720
+time taken: 0.000028
+[1f1c3784383dc] gc-minor}
+[1f1c378557128] {gc-minor
+[1f1c378557808] {gc-minor-walkroots
+[1f1c378557a60] gc-minor-walkroots}
+minor collect, total memory used: 4523176
+number of pinned objects: 0
+total size of surviving objects: 9584
+time taken: 0.000022
+[1f1c37856235c] gc-minor}
+[1f1c378673a84] {gc-minor
+[1f1c378674164] {gc-minor-walkroots
+[1f1c3786743f8] gc-minor-walkroots}
+minor collect, total memory used: 4533624
+number of pinned objects: 0
+total size of surviving objects: 10448
+time taken: 0.000023
+[1f1c37867eda8] gc-minor}
+[1f1c37878e4c8] {gc-minor
+[1f1c37878e748] {gc-minor-walkroots
+[1f1c37878e8d8] gc-minor-walkroots}
+minor collect, total memory used: 4544936
+number of pinned objects: 0
+total size of surviving objects: 11312
+time taken: 0.000016
+[1f1c3787964d4] gc-minor}
+[1f1c3788b7818] {gc-minor
+[1f1c3788b7a98] {gc-minor-walkroots
+[1f1c3788b7c14] gc-minor-walkroots}
+minor collect, total memory used: 4557112
+number of pinned objects: 0
+total size of surviving objects: 12176
+time taken: 0.000029
+[1f1c3788c5e40] gc-minor}
+[1f1c3789e09d8] {gc-minor
+[1f1c3789e10a4] {gc-minor-walkroots
+[1f1c3789e1324] gc-minor-walkroots}
+minor collect, total memory used: 4570152
+number of pinned objects: 0
+total size of surviving objects: 13040
+time taken: 0.000040
+[1f1c3789f4b68] gc-minor}
+[1f1c378b0280c] {gc-minor
+[1f1c378b02a8c] {gc-minor-walkroots
+[1f1c378b02c1c] gc-minor-walkroots}
+minor collect, total memory used: 4584056
+number of pinned objects: 0
+total size of surviving objects: 13904
+time taken: 0.000029
+[1f1c378b10ccc] gc-minor}
+[1f1c378c19484] {gc-minor
+[1f1c378c196c8] {gc-minor-walkroots
+[1f1c378c1981c] gc-minor-walkroots}
+minor collect, total memory used: 4598824
+number of pinned objects: 0
+total size of surviving objects: 14768
+time taken: 0.000062
+[1f1c378c37ec0] gc-minor}
+[1f1c378d42ef0] {gc-minor
+[1f1c378d431c0] {gc-minor-walkroots
+[1f1c378d4342c] gc-minor-walkroots}
+minor collect, total memory used: 4613072
+number of pinned objects: 0
+total size of surviving objects: 14248
+time taken: 0.000023
+[1f1c378d4de40] gc-minor}
+[1f1c378e5e1e0] {gc-minor
+[1f1c378e5e8e8] {gc-minor-walkroots
+[1f1c378e5eb90] gc-minor-walkroots}
+minor collect, total memory used: 4626632
+number of pinned objects: 0
+total size of surviving objects: 13560
+time taken: 0.000022
+[1f1c378e69310] gc-minor}
+[1f1c378f6fae8] {gc-minor
+[1f1c378f6fd7c] {gc-minor-walkroots
+[1f1c378f6fed0] gc-minor-walkroots}
+minor collect, total memory used: 4639488
+number of pinned objects: 0
+total size of surviving objects: 12856
+time taken: 0.000028
+[1f1c378f7d328] gc-minor}
+[1f1c379089ec4] {gc-minor
+[1f1c37908a130] {gc-minor-walkroots
+[1f1c37908a2ac] gc-minor-walkroots}
+minor collect, total memory used: 4651616
+number of pinned objects: 0
+total size of surviving objects: 12128
+time taken: 0.000022
+[1f1c379094cd4] gc-minor}
+[1f1c3791a2ef0] {gc-minor
+[1f1c3791a35bc] {gc-minor-walkroots
+[1f1c3791a3850] gc-minor-walkroots}
+minor collect, total memory used: 4663016
+number of pinned objects: 0
+total size of surviving objects: 11400
+time taken: 0.000018
+[1f1c3791abd70] gc-minor}
+[1f1c3792b7534] {gc-minor
+[1f1c3792b7bec] {gc-minor-walkroots
+[1f1c3792b7e6c] gc-minor-walkroots}
+minor collect, total memory used: 4673688
+number of pinned objects: 0
+total size of surviving objects: 10672
+time taken: 0.000025
+[1f1c3792c3d48] gc-minor}
+[1f1c3793c89b4] {gc-minor
+[1f1c3793c8c0c] {gc-minor-walkroots
+[1f1c3793c8d88] gc-minor-walkroots}
+minor collect, total memory used: 4683632
+number of pinned objects: 0
+total size of surviving objects: 9944
+time taken: 0.000015
+[1f1c3793cfca0] gc-minor}
+[1f1c3794d2e40] {gc-minor
+[1f1c3794d3098] {gc-minor-walkroots
+[1f1c3794d31d8] gc-minor-walkroots}
+minor collect, total memory used: 4692848
+number of pinned objects: 0
+total size of surviving objects: 9216
+time taken: 0.000018
+[1f1c3794dbc0c] gc-minor}
+[1f1c3795e7768] {gc-minor
+[1f1c3795e7e48] {gc-minor-walkroots
+[1f1c3795e80c8] gc-minor-walkroots}
+minor collect, total memory used: 4701336
+number of pinned objects: 0
+total size of surviving objects: 8488
+time taken: 0.000019
+[1f1c3795f0dcc] gc-minor}
+[1f1c3796f58bc] {gc-minor
+[1f1c3796f5b28] {gc-minor-walkroots
+[1f1c3796f5ca4] gc-minor-walkroots}
+minor collect, total memory used: 4709096
+number of pinned objects: 0
+total size of surviving objects: 7760
+time taken: 0.000014
+[1f1c3796fc464] gc-minor}
+[1f1c37980aea0] {gc-minor
+[1f1c37980b0e4] {gc-minor-walkroots
+[1f1c37980b260] gc-minor-walkroots}
+minor collect, total memory used: 4716128
+number of pinned objects: 0
+total size of surviving objects: 7032
+time taken: 0.000018
+[1f1c379813884] gc-minor}
+[1f1c37991dd4c] {gc-minor
+[1f1c37991e3f0] {gc-minor-walkroots
+[1f1c37991e65c] gc-minor-walkroots}
+minor collect, total memory used: 4722432
+number of pinned objects: 0
+total size of surviving objects: 6304
+time taken: 0.000015
+[1f1c379925ad8] gc-minor}
+[1f1c379a28b10] {gc-minor
+[1f1c379a28d68] {gc-minor-walkroots
+[1f1c379a28ebc] gc-minor-walkroots}
+minor collect, total memory used: 4728008
+number of pinned objects: 0
+total size of surviving objects: 5576
+time taken: 0.000015
+[1f1c379a30900] gc-minor}
+[1f1c379b37128] {gc-minor
+[1f1c379b37380] {gc-minor-walkroots
+[1f1c379b374d4] gc-minor-walkroots}
+minor collect, total memory used: 4732856
+number of pinned objects: 0
+total size of surviving objects: 4848
+time taken: 0.000010
+[1f1c379b3c038] gc-minor}
+[1f1c379c3e634] {gc-minor
+[1f1c379c3e878] {gc-minor-walkroots
+[1f1c379c3e9b8] gc-minor-walkroots}
+minor collect, total memory used: 4732952
+number of pinned objects: 0
+total size of surviving objects: 96
+time taken: 0.000007
+[1f1c379c41e4c] gc-minor}
+[1f1c379d4a938] {gc-minor
+[1f1c379d4afdc] {gc-minor-walkroots
+[1f1c379d4b234] gc-minor-walkroots}
+minor collect, total memory used: 4733896
+number of pinned objects: 0
+total size of surviving objects: 944
+time taken: 0.000008
+[1f1c379d4e948] gc-minor}
+[1f1c379e4fc34] {gc-minor
+[1f1c379e4fe8c] {gc-minor-walkroots
+[1f1c379e4ffb8] gc-minor-walkroots}
+minor collect, total memory used: 4735704
+number of pinned objects: 0
+total size of surviving objects: 1808
+time taken: 0.000009
+[1f1c379e544b4] gc-minor}
+[1f1c379f5abb0] {gc-minor
+[1f1c379f5ae1c] {gc-minor-walkroots
+[1f1c379f5af98] gc-minor-walkroots}
+minor collect, total memory used: 4738376
+number of pinned objects: 0
+total size of surviving objects: 2672
+time taken: 0.000008
+[1f1c379f5eff8] gc-minor}
+[1f1c37a06661c] {gc-minor
+[1f1c37a066cd4] {gc-minor-walkroots
+[1f1c37a066f54] gc-minor-walkroots}
+minor collect, total memory used: 4741912
+number of pinned objects: 0
+total size of surviving objects: 3536
+time taken: 0.000014
+[1f1c37a06d41c] gc-minor}
+[1f1c37a1741d0] {gc-minor
+[1f1c37a174860] {gc-minor-walkroots
+[1f1c37a174c20] gc-minor-walkroots}
+minor collect, total memory used: 4746312
+number of pinned objects: 0
+total size of surviving objects: 4400
+time taken: 0.000014
+[1f1c37a17b3f4] gc-minor}
+[1f1c37a27a098] {gc-minor
+[1f1c37a27a2f0] {gc-minor-walkroots
+[1f1c37a27a458] gc-minor-walkroots}
+minor collect, total memory used: 4751576
+number of pinned objects: 0
+total size of surviving objects: 5264
+time taken: 0.000013
+[1f1c37a280754] gc-minor}
+[1f1c37a3931a0] {gc-minor
+[1f1c37a3933e4] {gc-minor-walkroots
+[1f1c37a393510] gc-minor-walkroots}
+minor collect, total memory used: 4757704
+number of pinned objects: 0
+total size of surviving objects: 6128
+time taken: 0.000012
+[1f1c37a399820] gc-minor}
+[1f1c37a4b4944] {gc-minor
+[1f1c37a4b5060] {gc-minor-walkroots
+[1f1c37a4b52cc] gc-minor-walkroots}
+minor collect, total memory used: 4764696
+number of pinned objects: 0
+total size of surviving objects: 6992
+time taken: 0.000020
+[1f1c37a4bec64] gc-minor}
+[1f1c37a5d60c0] {gc-minor
+[1f1c37a5d6304] {gc-minor-walkroots
+[1f1c37a5d6444] gc-minor-walkroots}
+minor collect, total memory used: 4772552
+number of pinned objects: 0
+total size of surviving objects: 7856
+time taken: 0.000011
+[1f1c37a5db778] gc-minor}
+[1f1c37a6dbd30] {gc-minor
+[1f1c37a6dbf88] {gc-minor-walkroots
+[1f1c37a6dc0c8] gc-minor-walkroots}
+minor collect, total memory used: 4781272
+number of pinned objects: 0
+total size of surviving objects: 8720
+time taken: 0.000014
+[1f1c37a6e2b94] gc-minor}
+[1f1c37a809dd8] {gc-minor
+[1f1c37a80a47c] {gc-minor-walkroots
+[1f1c37a80a6fc] gc-minor-walkroots}
+minor collect, total memory used: 4790856
+number of pinned objects: 0
+total size of surviving objects: 9584
+time taken: 0.000032
+[1f1c37a819a80] gc-minor}
+[1f1c37a92b950] {gc-minor
+[1f1c37a92c008] {gc-minor-walkroots
+[1f1c37a92c274] gc-minor-walkroots}
+minor collect, total memory used: 4801304
+number of pinned objects: 0
+total size of surviving objects: 10448
+time taken: 0.000021
+[1f1c37a936058] gc-minor}
+[1f1c37aa4fb4c] {gc-minor
+[1f1c37aa4fdcc] {gc-minor-walkroots
+[1f1c37aa4ff48] gc-minor-walkroots}
+minor collect, total memory used: 4812616
+number of pinned objects: 0
+total size of surviving objects: 11312
+time taken: 0.000025
+[1f1c37aa5c6e4] gc-minor}
+[1f1c37ab680c4] {gc-minor
+[1f1c37ab68308] {gc-minor-walkroots
+[1f1c37ab68448] gc-minor-walkroots}
+minor collect, total memory used: 4824792
+number of pinned objects: 0
+total size of surviving objects: 12176
+time taken: 0.000015
+[1f1c37ab6f7c0] gc-minor}
+[1f1c37ac8b2a8] {gc-minor
+[1f1c37ac8b960] {gc-minor-walkroots
+[1f1c37ac8bd20] gc-minor-walkroots}
+minor collect, total memory used: 4837832
+number of pinned objects: 0
+total size of surviving objects: 13040
+time taken: 0.000036
+[1f1c37ac9d1c4] gc-minor}
+[1f1c37ada2088] {gc-minor
+[1f1c37ada22f4] {gc-minor-walkroots
+[1f1c37ada2484] gc-minor-walkroots}
+minor collect, total memory used: 4851736
+number of pinned objects: 0
+total size of surviving objects: 13904
+time taken: 0.000017
+[1f1c37adaaea4] gc-minor}
+[1f1c37aeb8850] {gc-minor
+[1f1c37aeb8a80] {gc-minor-walkroots
+[1f1c37aeb8be8] gc-minor-walkroots}
+minor collect, total memory used: 4866504
+number of pinned objects: 0
+total size of surviving objects: 14768
+time taken: 0.000031
+[1f1c37aec8160] gc-minor}
+[1f1c37afcc32c] {gc-minor
+[1f1c37afcc584] {gc-minor-walkroots
+[1f1c37afcc6c4] gc-minor-walkroots}
+minor collect, total memory used: 4880752
+number of pinned objects: 0
+total size of surviving objects: 14248
+time taken: 0.000021
+[1f1c37afd6b4c] gc-minor}
+[1f1c37b0e29a0] {gc-minor
+[1f1c37b0e3094] {gc-minor-walkroots
+[1f1c37b0e3300] gc-minor-walkroots}
+minor collect, total memory used: 4894312
+number of pinned objects: 0
+total size of surviving objects: 13560
+time taken: 0.000021
+[1f1c37b0ed60c] gc-minor}
+[1f1c37b1f3664] {gc-minor
+[1f1c37b1f38bc] {gc-minor-walkroots
+[1f1c37b1f3a24] gc-minor-walkroots}
+minor collect, total memory used: 4907168
+number of pinned objects: 0
+total size of surviving objects: 12856
+time taken: 0.000020
+[1f1c37b1fd808] gc-minor}
+[1f1c37b300304] {gc-minor
+[1f1c37b300548] {gc-minor-walkroots
+[1f1c37b300688] gc-minor-walkroots}
+minor collect, total memory used: 4919296
+number of pinned objects: 0
+total size of surviving objects: 12128
+time taken: 0.000015
+[1f1c37b3079ec] gc-minor}
+[1f1c37b410730] {gc-minor
+[1f1c37b410dc0] {gc-minor-walkroots
+[1f1c37b41102c] gc-minor-walkroots}
+minor collect, total memory used: 4930696
+number of pinned objects: 0
+total size of surviving objects: 11400
+time taken: 0.000028
+[1f1c37b41e830] gc-minor}
+[1f1c37b51e910] {gc-minor
+[1f1c37b51eb68] {gc-minor-walkroots
+[1f1c37b51ecd0] gc-minor-walkroots}
+minor collect, total memory used: 4941368
+number of pinned objects: 0
+total size of surviving objects: 10672
+time taken: 0.000015
+[1f1c37b525c88] gc-minor}
+[1f1c37b625ae8] {gc-minor
+[1f1c37b625d18] {gc-minor-walkroots
+[1f1c37b625e58] gc-minor-walkroots}
+minor collect, total memory used: 4951312
+number of pinned objects: 0
+total size of surviving objects: 9944
+time taken: 0.000032
+[1f1c37b6354fc] gc-minor}
+[1f1c37b7369b4] {gc-minor
+[1f1c37b736ba8] {gc-minor-walkroots
+[1f1c37b736cfc] gc-minor-walkroots}
+minor collect, total memory used: 4960528
+number of pinned objects: 0
+total size of surviving objects: 9216
+time taken: 0.000016
+[1f1c37b73ea9c] gc-minor}
+[1f1c37b847e34] {gc-minor
+[1f1c37b8484c4] {gc-minor-walkroots
+[1f1c37b84871c] gc-minor-walkroots}
+minor collect, total memory used: 4969016
+number of pinned objects: 0
+total size of surviving objects: 8488
+time taken: 0.000019
+[1f1c37b8518f8] gc-minor}
+[1f1c37b955614] {gc-minor
+[1f1c37b955ce0] {gc-minor-walkroots
+[1f1c37b955f38] gc-minor-walkroots}
+minor collect, total memory used: 4976776
+number of pinned objects: 0
+total size of surviving objects: 7760
+time taken: 0.000022
+[1f1c37b9604b0] gc-minor}
+[1f1c37ba5d674] {gc-minor
+[1f1c37ba5d8b8] {gc-minor-walkroots
+[1f1c37ba5da20] gc-minor-walkroots}
+minor collect, total memory used: 4983808
+number of pinned objects: 0
+total size of surviving objects: 7032
+time taken: 0.000007
+[1f1c37ba60f04] gc-minor}
+[1f1c37bb5c390] {gc-minor
+[1f1c37bb5c598] {gc-minor-walkroots
+[1f1c37bb5c6c4] gc-minor-walkroots}
+minor collect, total memory used: 4990112
+number of pinned objects: 0
+total size of surviving objects: 6304
+time taken: 0.000016
+[1f1c37bb64144] gc-minor}
+[1f1c37bc67118] {gc-minor
+[1f1c37bc677bc] {gc-minor-walkroots
+[1f1c37bc67a28] gc-minor-walkroots}
+minor collect, total memory used: 4995688
+number of pinned objects: 0
+total size of surviving objects: 5576
+time taken: 0.000018
+[1f1c37bc70934] gc-minor}
+[1f1c37bd77080] {gc-minor
+[1f1c37bd772c4] {gc-minor-walkroots
+[1f1c37bd7742c] gc-minor-walkroots}
+minor collect, total memory used: 5000536
+number of pinned objects: 0
+total size of surviving objects: 4848
+time taken: 0.000009
+[1f1c37bd7bf18] gc-minor}
+[1f1c37be7c868] {gc-minor
+[1f1c37be7ca98] {gc-minor-walkroots
+[1f1c37be7cbec] gc-minor-walkroots}
+minor collect, total memory used: 5000632
+number of pinned objects: 0
+total size of surviving objects: 96
+time taken: 0.000007
+[1f1c37be804cc] gc-minor}
+[1f1c37bf813a8] {gc-minor
+[1f1c37bf81a24] {gc-minor-walkroots
+[1f1c37bf81c7c] gc-minor-walkroots}
+minor collect, total memory used: 5001576
+number of pinned objects: 0
+total size of surviving objects: 944
+time taken: 0.000007
+[1f1c37bf850c0] gc-minor}
+[1f1c37c07f9d0] {gc-minor
+[1f1c37c07fc28] {gc-minor-walkroots
+[1f1c37c07fd7c] gc-minor-walkroots}
+minor collect, total memory used: 5003384
+number of pinned objects: 0
+total size of surviving objects: 1808
+time taken: 0.000009
+[1f1c37c0843e0] gc-minor}
+[1f1c37c17ef34] {gc-minor
+[1f1c37c17f1a0] {gc-minor-walkroots
+[1f1c37c17f2e0] gc-minor-walkroots}
+minor collect, total memory used: 5006056
+number of pinned objects: 0
+total size of surviving objects: 2672
+time taken: 0.000005
+[1f1c37c181464] gc-minor}
+[1f1c37c27abe0] {gc-minor
+[1f1c37c27adfc] {gc-minor-walkroots
+[1f1c37c27af28] gc-minor-walkroots}
+minor collect, total memory used: 5009592
+number of pinned objects: 0
+total size of surviving objects: 3536
+time taken: 0.000029
+[1f1c37c289384] gc-minor}
+[1f1c37c3b300c] {gc-minor
+[1f1c37c3b369c] {gc-minor-walkroots
+[1f1c37c3b38f4] gc-minor-walkroots}
+minor collect, total memory used: 5013992
+number of pinned objects: 0
+total size of surviving objects: 4400
+time taken: 0.000015
+[1f1c37c3ba884] gc-minor}
+[1f1c37c4d2550] {gc-minor
+[1f1c37c4d2c08] {gc-minor-walkroots
+[1f1c37c4d2e60] gc-minor-walkroots}
+minor collect, total memory used: 5019256
+number of pinned objects: 0
+total size of surviving objects: 5264
+time taken: 0.000017
+[1f1c37c4daf84] gc-minor}
+[1f1c37c5fac98] {gc-minor
+[1f1c37c5fb364] {gc-minor-walkroots
+[1f1c37c5fb5bc] gc-minor-walkroots}
+minor collect, total memory used: 5025384
+number of pinned objects: 0
+total size of surviving objects: 6128
+time taken: 0.000019
+[1f1c37c604db0] gc-minor}
+[1f1c37c716230] {gc-minor
+[1f1c37c716960] {gc-minor-walkroots
+[1f1c37c716c08] gc-minor-walkroots}
+minor collect, total memory used: 5032376
+number of pinned objects: 0
+total size of surviving objects: 6992
+time taken: 0.000026
+[1f1c37c7234d0] gc-minor}
+[1f1c37c8b05c8] {gc-minor
+[1f1c37c8b1824] {gc-minor-walkroots
+[1f1c37c8b1d60] gc-minor-walkroots}
+minor collect, total memory used: 5040232
+number of pinned objects: 0
+total size of surviving objects: 7856
+time taken: 0.000031
+[1f1c37c8bf744] gc-minor}
+[1f1c37c9ddf04] {gc-minor
+[1f1c37c9de648] {gc-minor-walkroots
+[1f1c37c9de92c] gc-minor-walkroots}
+minor collect, total memory used: 5048952
+number of pinned objects: 0
+total size of surviving objects: 8720
+time taken: 0.000029
+[1f1c37c9ecaa4] gc-minor}
+[1f1c37cafbd78] {gc-minor
+[1f1c37cafc458] {gc-minor-walkroots
+[1f1c37cafc6b0] gc-minor-walkroots}
+minor collect, total memory used: 5058536
+number of pinned objects: 0
+total size of surviving objects: 9584
+time taken: 0.000023
+[1f1c37cb07308] gc-minor}
+[1f1c37cc0a980] {gc-minor
+[1f1c37cc0ac3c] {gc-minor-walkroots
+[1f1c37cc0adf4] gc-minor-walkroots}
+minor collect, total memory used: 5068984
+number of pinned objects: 0
+total size of surviving objects: 10448
+time taken: 0.000015
+[1f1c37cc1243c] gc-minor}
+[1f1c37cd24460] {gc-minor
+[1f1c37cd246b8] {gc-minor-walkroots
+[1f1c37cd24848] gc-minor-walkroots}
+minor collect, total memory used: 5080296
+number of pinned objects: 0
+total size of surviving objects: 11312
+time taken: 0.000030
+[1f1c37cd33244] gc-minor}
+[1f1c37ce35e1c] {gc-minor
+[1f1c37ce3604c] {gc-minor-walkroots
+[1f1c37ce361c8] gc-minor-walkroots}
+minor collect, total memory used: 5092472
+number of pinned objects: 0
+total size of surviving objects: 12176
+time taken: 0.000045
+[1f1c37ce4c34c] gc-minor}
+[1f1c37cf60710] {gc-minor
+[1f1c37cf60ddc] {gc-minor-walkroots
+[1f1c37cf61110] gc-minor-walkroots}
+minor collect, total memory used: 5105512
+number of pinned objects: 0
+total size of surviving objects: 13040
+time taken: 0.000051
+[1f1c37cf79bac] gc-minor}
+[1f1c37d07dc9c] {gc-minor
+[1f1c37d07df80] {gc-minor-walkroots
+[1f1c37d07e1c4] gc-minor-walkroots}
+minor collect, total memory used: 5119416
+number of pinned objects: 0
+total size of surviving objects: 13904
+time taken: 0.000016
+[1f1c37d085bf4] gc-minor}
+[1f1c37d1889fc] {gc-minor
+[1f1c37d188ccc] {gc-minor-walkroots
+[1f1c37d188e20] gc-minor-walkroots}
+minor collect, total memory used: 5134184
+number of pinned objects: 0
+total size of surviving objects: 14768
+time taken: 0.000024
+[1f1c37d1943ec] gc-minor}
+[1f1c37d2a0d6c] {gc-minor
+[1f1c37d2a1438] {gc-minor-walkroots
+[1f1c37d2a16a4] gc-minor-walkroots}
+minor collect, total memory used: 5148432
+number of pinned objects: 0
+total size of surviving objects: 14248
+time taken: 0.000024
+[1f1c37d2ad008] gc-minor}
+[1f1c37d3b08b0] {gc-minor
+[1f1c37d3b0b30] {gc-minor-walkroots
+[1f1c37d3b0c70] gc-minor-walkroots}
+minor collect, total memory used: 5161992
+number of pinned objects: 0
+total size of surviving objects: 13560
+time taken: 0.000026
+[1f1c37d3bd0b0] gc-minor}
+[1f1c37d4cec60] {gc-minor
+[1f1c37d4ceea4] {gc-minor-walkroots
+[1f1c37d4cf020] gc-minor-walkroots}
+minor collect, total memory used: 5174848
+number of pinned objects: 0
+total size of surviving objects: 12856
+time taken: 0.000026
+[1f1c37d4dbb40] gc-minor}
+[1f1c37d5e87f4] {gc-minor
+[1f1c37d5e8ed4] {gc-minor-walkroots
+[1f1c37d5e9140] gc-minor-walkroots}
+minor collect, total memory used: 5186976
+number of pinned objects: 0
+total size of surviving objects: 12128
+time taken: 0.000023
+[1f1c37d5f4234] gc-minor}
+[1f1c37d7036fc] {gc-minor
+[1f1c37d703ad0] {gc-minor-walkroots
+[1f1c37d703cd8] gc-minor-walkroots}
+minor collect, total memory used: 5198376
+number of pinned objects: 0
+total size of surviving objects: 11400
+time taken: 0.000020
+[1f1c37d70d0f8] gc-minor}
+[1f1c37d811bfc] {gc-minor
+[1f1c37d811e54] {gc-minor-walkroots
+[1f1c37d811fd0] gc-minor-walkroots}
+minor collect, total memory used: 5209048
+number of pinned objects: 0
+total size of surviving objects: 10672
+time taken: 0.000014
+[1f1c37d819104] gc-minor}
+[1f1c37d91da28] {gc-minor
+[1f1c37d91dc6c] {gc-minor-walkroots
+[1f1c37d91ddc0] gc-minor-walkroots}
+minor collect, total memory used: 5218992
+number of pinned objects: 0
+total size of surviving objects: 9944
+time taken: 0.000025
+[1f1c37d929d78] gc-minor}
+[1f1c37da36dd8] {gc-minor
+[1f1c37da37490] {gc-minor-walkroots
+[1f1c37da376fc] gc-minor-walkroots}
+minor collect, total memory used: 5228208
+number of pinned objects: 0
+total size of surviving objects: 9216
+time taken: 0.000031
+[1f1c37da468a0] gc-minor}
+[1f1c37db4ba5c] {gc-minor
+[1f1c37db4bcf0] {gc-minor-walkroots
+[1f1c37db4be30] gc-minor-walkroots}
+minor collect, total memory used: 5236696
+number of pinned objects: 0
+total size of surviving objects: 8488
+time taken: 0.000026
+[1f1c37db589f0] gc-minor}
+[1f1c37dcd58b4] {gc-minor
+[1f1c37dcd6ad4] {gc-minor-walkroots
+[1f1c37dcd7024] gc-minor-walkroots}
+minor collect, total memory used: 5244456
+number of pinned objects: 0
+total size of surviving objects: 7760
+time taken: 0.000049
+[1f1c37dcedc48] gc-minor}
+[1f1c37ded2d88] {gc-minor
+[1f1c37ded3724] {gc-minor-walkroots
+[1f1c37ded3c38] gc-minor-walkroots}
+minor collect, total memory used: 5251488
+number of pinned objects: 0
+total size of surviving objects: 7032
+time taken: 0.000038
+[1f1c37dee5e74] gc-minor}
+[1f1c37e0de6cc] {gc-minor
+[1f1c37e0dfea0] {gc-minor-walkroots
+[1f1c37e0e047c] gc-minor-walkroots}
+minor collect, total memory used: 5257792
+number of pinned objects: 0
+total size of surviving objects: 6304
+time taken: 0.000041
+[1f1c37e0f2f14] gc-minor}
+[1f1c37e2a85fc] {gc-minor
+[1f1c37e2a9434] {gc-minor-walkroots
+[1f1c37e2a9768] gc-minor-walkroots}
+minor collect, total memory used: 5263368
+number of pinned objects: 0
+total size of surviving objects: 5576
+time taken: 0.000046
+[1f1c37e2bf6a8] gc-minor}
+[1f1c37e41e148] {gc-minor
+[1f1c37e41e4a4] {gc-minor-walkroots
+[1f1c37e41e6fc] gc-minor-walkroots}
+minor collect, total memory used: 5268216
+number of pinned objects: 0
+total size of surviving objects: 4848
+time taken: 0.000046
+[1f1c37e4350b4] gc-minor}
+[1f1c37e5d0c98] {gc-minor
+[1f1c37e5d1828] {gc-minor-walkroots
+[1f1c37e5d1d28] gc-minor-walkroots}
+minor collect, total memory used: 5268312
+number of pinned objects: 0
+total size of surviving objects: 96
+time taken: 0.000019
+[1f1c37e5da270] gc-minor}
+[1f1c37e71f1e4] {gc-minor
+[1f1c37e71f518] {gc-minor-walkroots
+[1f1c37e71f6d0] gc-minor-walkroots}
+minor collect, total memory used: 5269256
+number of pinned objects: 0
+total size of surviving objects: 944
+time taken: 0.000008
+[1f1c37e723460] gc-minor}
+[1f1c37e898570] {gc-minor
+[1f1c37e89968c] {gc-minor-walkroots
+[1f1c37e899ab0] gc-minor-walkroots}
+minor collect, total memory used: 5271064
+number of pinned objects: 0
+total size of surviving objects: 1808
+time taken: 0.000019
+[1f1c37e8a17ec] gc-minor}
+[1f1c37e9e8114] {gc-minor
+[1f1c37e9e8934] {gc-minor-walkroots
+[1f1c37e9e8c40] gc-minor-walkroots}
+minor collect, total memory used: 5273736
+number of pinned objects: 0
+total size of surviving objects: 2672
+time taken: 0.000032
+[1f1c37e9f8730] gc-minor}
+[1f1c37eb34810] {gc-minor
+[1f1c37eb34be4] {gc-minor-walkroots
+[1f1c37eb34e14] gc-minor-walkroots}
+minor collect, total memory used: 5277272
+number of pinned objects: 0
+total size of surviving objects: 3536
+time taken: 0.000022
+[1f1c37eb3f454] gc-minor}
+[1f1c37ec7e43c] {gc-minor
+[1f1c37ec7e734] {gc-minor-walkroots
+[1f1c37ec7e900] gc-minor-walkroots}
+minor collect, total memory used: 5281672
+number of pinned objects: 0
+total size of surviving objects: 4400
+time taken: 0.000025
+[1f1c37ec8ad04] gc-minor}
+[1f1c37edcff20] {gc-minor
+[1f1c37edd08a8] {gc-minor-walkroots
+[1f1c37edd0d94] gc-minor-walkroots}
+minor collect, total memory used: 5286936
+number of pinned objects: 0
+total size of surviving objects: 5264
+time taken: 0.000013
+[1f1c37edd6b04] gc-minor}
+[1f1c37ef0b72c] {gc-minor
+[1f1c37ef0ba88] {gc-minor-walkroots
+[1f1c37ef0bc18] gc-minor-walkroots}
+minor collect, total memory used: 5293064
+number of pinned objects: 0
+total size of surviving objects: 6128
+time taken: 0.000019
+[1f1c37ef14f5c] gc-minor}
+[1f1c37f04b6f0] {gc-minor
+[1f1c37f04ba38] {gc-minor-walkroots
+[1f1c37f04bc40] gc-minor-walkroots}
+minor collect, total memory used: 5300056
+number of pinned objects: 0
+total size of surviving objects: 6992
+time taken: 0.000017
+[1f1c37f053d8c] gc-minor}
+[1f1c37f18e10c] {gc-minor
+[1f1c37f18e8dc] {gc-minor-walkroots
+[1f1c37f18ebc0] gc-minor-walkroots}
+minor collect, total memory used: 5307912
+number of pinned objects: 0
+total size of surviving objects: 7856
+time taken: 0.000022
+[1f1c37f199228] gc-minor}
+[1f1c37f2c61b4] {gc-minor
+[1f1c37f2c64c0] {gc-minor-walkroots
+[1f1c37f2c6678] gc-minor-walkroots}
+minor collect, total memory used: 5316632
+number of pinned objects: 0
+total size of surviving objects: 8720
+time taken: 0.000016
+[1f1c37f2cdfa4] gc-minor}
+[1f1c37f40c71c] {gc-minor
+[1f1c37f40ced8] {gc-minor-walkroots
+[1f1c37f40d1d0] gc-minor-walkroots}
+minor collect, total memory used: 5326216
+number of pinned objects: 0
+total size of surviving objects: 9584
+time taken: 0.000035
+[1f1c37f41d8f0] gc-minor}
+[1f1c37f557a90] {gc-minor
+[1f1c37f55824c] {gc-minor-walkroots
+[1f1c37f558530] gc-minor-walkroots}
+minor collect, total memory used: 5336664
+number of pinned objects: 0
+total size of surviving objects: 10448
+time taken: 0.000035
+[1f1c37f569740] gc-minor}
+[1f1c37f694a98] {gc-minor
+[1f1c37f694d2c] {gc-minor-walkroots
+[1f1c37f694ee4] gc-minor-walkroots}
+minor collect, total memory used: 5347976
+number of pinned objects: 0
+total size of surviving objects: 11312
+time taken: 0.000025
+[1f1c37f6a13ec] gc-minor}
+[1f1c37f7cea58] {gc-minor
+[1f1c37f7ced00] {gc-minor-walkroots
+[1f1c37f7cee90] gc-minor-walkroots}
+minor collect, total memory used: 5360152
+number of pinned objects: 0
+total size of surviving objects: 12176
+time taken: 0.000019
+[1f1c37f7d8648] gc-minor}
+[1f1c37f90d5f4] {gc-minor
+[1f1c37f90dd9c] {gc-minor-walkroots
+[1f1c37f90e0a8] gc-minor-walkroots}
+minor collect, total memory used: 5373192
+number of pinned objects: 0
+total size of surviving objects: 13040
+time taken: 0.000023
+[1f1c37f9191ec] gc-minor}
+[1f1c37fa5d6fc] {gc-minor
+[1f1c37fa5deb8] {gc-minor-walkroots
+[1f1c37fa5e1c4] gc-minor-walkroots}
+minor collect, total memory used: 5387096
+number of pinned objects: 0
+total size of surviving objects: 13904
+time taken: 0.000033
+[1f1c37fa6dcf0] gc-minor}
+[1f1c37fbb04f0] {gc-minor
+[1f1c37fbb0978] {gc-minor-walkroots
+[1f1c37fbb0bbc] gc-minor-walkroots}
+minor collect, total memory used: 5401864
+number of pinned objects: 0
+total size of surviving objects: 14768
+time taken: 0.000034
+[1f1c37fbc1214] gc-minor}
+[1f1c37fcf3a10] {gc-minor
+[1f1c37fcf41a4] {gc-minor-walkroots
+[1f1c37fcf4460] gc-minor-walkroots}
+minor collect, total memory used: 5416112
+number of pinned objects: 0
+total size of surviving objects: 14248
+time taken: 0.000030
+[1f1c37fd02d44] gc-minor}
+[1f1c37fe2693c] {gc-minor
+[1f1c37fe26c5c] {gc-minor-walkroots
+[1f1c37fe26dec] gc-minor-walkroots}
+minor collect, total memory used: 5429672
+number of pinned objects: 0
+total size of surviving objects: 13560
+time taken: 0.000021
+[1f1c37fe30bbc] gc-minor}
+[1f1c37ff686c4] {gc-minor
+[1f1c37ff68e1c] {gc-minor-walkroots
+[1f1c37ff690d8] gc-minor-walkroots}
+minor collect, total memory used: 5442528
+number of pinned objects: 0
+total size of surviving objects: 12856
+time taken: 0.000031
+[1f1c37ff77b10] gc-minor}
+[1f1c3800a29cc] {gc-minor
+[1f1c3800a314c] {gc-minor-walkroots
+[1f1c3800a3408] gc-minor-walkroots}
+minor collect, total memory used: 5454656
+number of pinned objects: 0
+total size of surviving objects: 12128
+time taken: 0.000033
+[1f1c3800b30b0] gc-minor}
+[1f1c3801e170c] {gc-minor
+[1f1c3801e19f0] {gc-minor-walkroots
+[1f1c3801e1b94] gc-minor-walkroots}
+minor collect, total memory used: 5466056
+number of pinned objects: 0
+total size of surviving objects: 11400
+time taken: 0.000021
+[1f1c3801eca58] gc-minor}
+[1f1c3803646b0] {gc-minor
+[1f1c380365290] {gc-minor-walkroots
+[1f1c3803657a4] gc-minor-walkroots}
+minor collect, total memory used: 5476728
+number of pinned objects: 0
+total size of surviving objects: 10672
+time taken: 0.000045
+[1f1c38037b040] gc-minor}
+[1f1c3804b634c] {gc-minor
+[1f1c3804b6b30] {gc-minor-walkroots
+[1f1c3804b6e14] gc-minor-walkroots}
+minor collect, total memory used: 5486672
+number of pinned objects: 0
+total size of surviving objects: 9944
+time taken: 0.000036
+[1f1c3804c8600] gc-minor}
+[1f1c3805f8ca0] {gc-minor
+[1f1c3805f91f0] {gc-minor-walkroots
+[1f1c3805f94c0] gc-minor-walkroots}
+minor collect, total memory used: 5495888
+number of pinned objects: 0
+total size of surviving objects: 9216
+time taken: 0.000015
+[1f1c38060020c] gc-minor}
+[1f1c380763220] {gc-minor
+[1f1c380764508] {gc-minor-walkroots
+[1f1c380764878] gc-minor-walkroots}
+minor collect, total memory used: 5504376
+number of pinned objects: 0
+total size of surviving objects: 8488
+time taken: 0.000043
+[1f1c3807787b0] gc-minor}
+[1f1c3808afbec] {gc-minor
+[1f1c3808b03d0] {gc-minor-walkroots
+[1f1c3808b06a0] gc-minor-walkroots}
+minor collect, total memory used: 5512136
+number of pinned objects: 0
+total size of surviving objects: 7760
+time taken: 0.000014
+[1f1c3808b6fdc] gc-minor}
+[1f1c3809e0368] {gc-minor
+[1f1c3809e0674] {gc-minor-walkroots
+[1f1c3809e0854] gc-minor-walkroots}
+minor collect, total memory used: 5519168
+number of pinned objects: 0
+total size of surviving objects: 7032
+time taken: 0.000075
+[1f1c380a05410] gc-minor}
+[1f1c380b49394] {gc-minor
+[1f1c380b49da8] {gc-minor-walkroots
+[1f1c380b4a1a4] gc-minor-walkroots}
+minor collect, total memory used: 5525472
+number of pinned objects: 0
+total size of surviving objects: 6304
+time taken: 0.000038
+[1f1c380b5c2dc] gc-minor}
+[1f1c380c8706c] {gc-minor
+[1f1c380c877ec] {gc-minor-walkroots
+[1f1c380c87abc] gc-minor-walkroots}
+minor collect, total memory used: 5531048
+number of pinned objects: 0
+total size of surviving objects: 5576
+time taken: 0.000015
+[1f1c380c8f1f4] gc-minor}
+[1f1c380dad928] {gc-minor
+[1f1c380dadbf8] {gc-minor-walkroots
+[1f1c380daddb0] gc-minor-walkroots}
+minor collect, total memory used: 5535896
+number of pinned objects: 0
+total size of surviving objects: 4848
+time taken: 0.000015
+[1f1c380db53bc] gc-minor}
+[1f1c380ed7628] {gc-minor
+[1f1c380ed78bc] {gc-minor-walkroots
+[1f1c380ed7a38] gc-minor-walkroots}
+minor collect, total memory used: 5535992
+number of pinned objects: 0
+total size of surviving objects: 96
+time taken: 0.000004
+[1f1c380ed99c8] gc-minor}
+[1f1c381002778] {gc-minor
+[1f1c381002ed0] {gc-minor-walkroots
+[1f1c381003164] gc-minor-walkroots}
+minor collect, total memory used: 5536936
+number of pinned objects: 0
+total size of surviving objects: 944
+time taken: 0.000008
+[1f1c381006d64] gc-minor}
+[1f1c3811232b0] {gc-minor
+[1f1c38112356c] {gc-minor-walkroots
+[1f1c3811236c0] gc-minor-walkroots}
+minor collect, total memory used: 5538744
+number of pinned objects: 0
+total size of surviving objects: 1808
+time taken: 0.000005
+[1f1c381125ab0] gc-minor}
+[1f1c38125ae30] {gc-minor
+[1f1c38125b5c4] {gc-minor-walkroots
+[1f1c38125b86c] gc-minor-walkroots}
+minor collect, total memory used: 5541416
+number of pinned objects: 0
+total size of surviving objects: 2672
+time taken: 0.000022
+[1f1c38126603c] gc-minor}
+[1f1c38138d424] {gc-minor
+[1f1c38138db54] {gc-minor-walkroots
+[1f1c38138dde8] gc-minor-walkroots}
+minor collect, total memory used: 5544952
+number of pinned objects: 0
+total size of surviving objects: 3536
+time taken: 0.000018
+[1f1c38139654c] gc-minor}
+[1f1c3814b6b70] {gc-minor
+[1f1c3814b72a0] {gc-minor-walkroots
+[1f1c3814b7548] gc-minor-walkroots}
+minor collect, total memory used: 5549352
+number of pinned objects: 0
+total size of surviving objects: 4400
+time taken: 0.000010
+[1f1c3814bbc38] gc-minor}
+[1f1c3815df038] {gc-minor
+[1f1c3815df31c] {gc-minor-walkroots
+[1f1c3815df498] gc-minor-walkroots}
+minor collect, total memory used: 5554616
+number of pinned objects: 0
+total size of surviving objects: 5264
+time taken: 0.000013
+[1f1c3815e5988] gc-minor}
+[1f1c381705ffc] {gc-minor
+[1f1c3817067b8] {gc-minor-walkroots
+[1f1c381706b14] gc-minor-walkroots}
+minor collect, total memory used: 5560744
+number of pinned objects: 0
+total size of surviving objects: 6128
+time taken: 0.000019
+[1f1c38170f700] gc-minor}
+[1f1c3818337f8] {gc-minor
+[1f1c381833eec] {gc-minor-walkroots
+[1f1c3818341bc] gc-minor-walkroots}
+minor collect, total memory used: 5567736
+number of pinned objects: 0
+total size of surviving objects: 6992
+time taken: 0.000017
+[1f1c38183bf0c] gc-minor}
+[1f1c3819559d8] {gc-minor
+[1f1c381955c6c] {gc-minor-walkroots
+[1f1c381955dfc] gc-minor-walkroots}
+minor collect, total memory used: 5575592
+number of pinned objects: 0
+total size of surviving objects: 7856
+time taken: 0.000049
+[1f1c38196dad8] gc-minor}
+[1f1c381a865f0] {gc-minor
+[1f1c381a86870] {gc-minor-walkroots
+[1f1c381a869c4] gc-minor-walkroots}
+minor collect, total memory used: 5584312
+number of pinned objects: 0
+total size of surviving objects: 8720
+time taken: 0.000012
+[1f1c381a8c464] gc-minor}
+[1f1c381ba7e20] {gc-minor
+[1f1c381ba8550] {gc-minor-walkroots
+[1f1c381ba87e4] gc-minor-walkroots}
+minor collect, total memory used: 5593896
+number of pinned objects: 0
+total size of surviving objects: 9584
+time taken: 0.000023
+[1f1c381bb3914] gc-minor}
+[1f1c381cc729c] {gc-minor
+[1f1c381cc751c] {gc-minor-walkroots
+[1f1c381cc7684] gc-minor-walkroots}
+minor collect, total memory used: 5604344
+number of pinned objects: 0
+total size of surviving objects: 10448
+time taken: 0.000015
+[1f1c381cce8d0] gc-minor}
+[1f1c381e01360] {gc-minor
+[1f1c381e01b80] {gc-minor-walkroots
+[1f1c381e01e00] gc-minor-walkroots}
+minor collect, total memory used: 5615656
+number of pinned objects: 0
+total size of surviving objects: 11312
+time taken: 0.000028
+[1f1c381e0f7bc] gc-minor}
+[1f1c381f2fe08] {gc-minor
+[1f1c381f30538] {gc-minor-walkroots
+[1f1c381f307e0] gc-minor-walkroots}
+minor collect, total memory used: 5627832
+number of pinned objects: 0
+total size of surviving objects: 12176
+time taken: 0.000021
+[1f1c381f3aac4] gc-minor}
+[1f1c38204c444] {gc-minor
+[1f1c38204c6b0] {gc-minor-walkroots
+[1f1c38204c818] gc-minor-walkroots}
+minor collect, total memory used: 5640872
+number of pinned objects: 0
+total size of surviving objects: 13040
+time taken: 0.000022
+[1f1c382057740] gc-minor}
+[1f1c382176360] {gc-minor
+[1f1c3821765e0] {gc-minor-walkroots
+[1f1c382176748] gc-minor-walkroots}
+minor collect, total memory used: 5654776
+number of pinned objects: 0
+total size of surviving objects: 13904
+time taken: 0.000048
+[1f1c38218dd94] gc-minor}
+[1f1c3822e14e8] {gc-minor
+[1f1c3822e1f9c] {gc-minor-walkroots
+[1f1c3822e2424] gc-minor-walkroots}
+minor collect, total memory used: 5669544
+number of pinned objects: 0
+total size of surviving objects: 14768
+time taken: 0.000034
+[1f1c3822f2284] gc-minor}
+[1f1c382433bc0] {gc-minor
+[1f1c38243428c] {gc-minor-walkroots
+[1f1c382434570] gc-minor-walkroots}
+minor collect, total memory used: 5683792
+number of pinned objects: 0
+total size of surviving objects: 14248
+time taken: 0.000043
+[1f1c382449010] gc-minor}
+[1f1c382582d64] {gc-minor
+[1f1c382583020] {gc-minor-walkroots
+[1f1c38258319c] gc-minor-walkroots}
+minor collect, total memory used: 5697352
+number of pinned objects: 0
+total size of surviving objects: 13560
+time taken: 0.000025
+[1f1c38258f258] gc-minor}
+[1f1c3826ce13c] {gc-minor
+[1f1c3826cf99c] {gc-minor-walkroots
+[1f1c3826cfe9c] gc-minor-walkroots}
+minor collect, total memory used: 5710208
+number of pinned objects: 0
+total size of surviving objects: 12856
+time taken: 0.000038
+[1f1c3826e0a30] gc-minor}
+[1f1c382821458] {gc-minor
+[1f1c382821d7c] {gc-minor-walkroots
+[1f1c382821f98] gc-minor-walkroots}
+minor collect, total memory used: 5722336
+number of pinned objects: 0
+total size of surviving objects: 12128
+time taken: 0.000031
+[1f1c382830ad4] gc-minor}
+[1f1c38296e194] {gc-minor
+[1f1c38296e928] {gc-minor-walkroots
+[1f1c38296ebd0] gc-minor-walkroots}
+minor collect, total memory used: 5733736
+number of pinned objects: 0
+total size of surviving objects: 11400
+time taken: 0.000033
+[1f1c38297e8dc] gc-minor}
+[1f1c382aa17dc] {gc-minor
+[1f1c382aa1f20] {gc-minor-walkroots
+[1f1c382aa21dc] gc-minor-walkroots}
+minor collect, total memory used: 5744408
+number of pinned objects: 0
+total size of surviving objects: 10672
+time taken: 0.000026
+[1f1c382aaed4c] gc-minor}
+[1f1c382bc4394] {gc-minor
+[1f1c382bc4628] {gc-minor-walkroots
+[1f1c382bc47cc] gc-minor-walkroots}
+minor collect, total memory used: 5754352
+number of pinned objects: 0
+total size of surviving objects: 9944
+time taken: 0.000023
+[1f1c382bcfa50] gc-minor}
+[1f1c382cf32b0] {gc-minor
+[1f1c382cf3a30] {gc-minor-walkroots
+[1f1c382cf3cd8] gc-minor-walkroots}
+minor collect, total memory used: 5763568
+number of pinned objects: 0
+total size of surviving objects: 9216
+time taken: 0.000019
+[1f1c382cfc9a0] gc-minor}
+[1f1c382e1a7d8] {gc-minor
+[1f1c382e1aef4] {gc-minor-walkroots
+[1f1c382e1b19c] gc-minor-walkroots}
+minor collect, total memory used: 5772056
+number of pinned objects: 0
+total size of surviving objects: 8488
+time taken: 0.000023
+[1f1c382e261f0] gc-minor}
+[1f1c382f3c24c] {gc-minor
+[1f1c382f3c4cc] {gc-minor-walkroots
+[1f1c382f3c684] gc-minor-walkroots}
+minor collect, total memory used: 5779816
+number of pinned objects: 0
+total size of surviving objects: 7760
+time taken: 0.000012
+[1f1c382f4205c] gc-minor}
+[1f1c383060fec] {gc-minor
+[1f1c383061348] {gc-minor-walkroots
+[1f1c3830614c4] gc-minor-walkroots}
+minor collect, total memory used: 5786848
+number of pinned objects: 0
+total size of surviving objects: 7032
+time taken: 0.000023
+[1f1c38306cc84] gc-minor}
+[1f1c383180c74] {gc-minor
+[1f1c383180ee0] {gc-minor-walkroots
+[1f1c383181048] gc-minor-walkroots}
+minor collect, total memory used: 5793152
+number of pinned objects: 0
+total size of surviving objects: 6304
+time taken: 0.000014
+[1f1c383188244] gc-minor}
+[1f1c3832a95c4] {gc-minor
+[1f1c3832a9ce0] {gc-minor-walkroots
+[1f1c3832a9f88] gc-minor-walkroots}
+minor collect, total memory used: 5798728
+number of pinned objects: 0
+total size of surviving objects: 5576
+time taken: 0.000022
+[1f1c3832b4690] gc-minor}
+[1f1c3833ce6ac] {gc-minor
+[1f1c3833cedb4] {gc-minor-walkroots
+[1f1c3833cf05c] gc-minor-walkroots}
+minor collect, total memory used: 5803576
+number of pinned objects: 0
+total size of surviving objects: 4848
+time taken: 0.000019
+[1f1c3833d8008] gc-minor}
+[1f1c3834f0620] {gc-minor
+[1f1c3834f08a0] {gc-minor-walkroots
+[1f1c3834f0a30] gc-minor-walkroots}
+minor collect, total memory used: 5803672
+number of pinned objects: 0
+total size of surviving objects: 96
+time taken: 0.000004
+[1f1c3834f27f4] gc-minor}
+[1f1c38360ba8c] {gc-minor
+[1f1c38360c1a8] {gc-minor-walkroots
+[1f1c38360c428] gc-minor-walkroots}
+minor collect, total memory used: 5804616
+number of pinned objects: 0
+total size of surviving objects: 944
+time taken: 0.000007
+[1f1c38360fd58] gc-minor}
+[1f1c38372123c] {gc-minor
+[1f1c3837214bc] {gc-minor-walkroots
+[1f1c383721624] gc-minor-walkroots}
+minor collect, total memory used: 5806424
+number of pinned objects: 0
+total size of surviving objects: 1808
+time taken: 0.000004
+[1f1c3837237f8] gc-minor}
+[1f1c383840b7c] {gc-minor
+[1f1c383840e38] {gc-minor-walkroots
+[1f1c383840fa0] gc-minor-walkroots}
+minor collect, total memory used: 5809096
+number of pinned objects: 0
+total size of surviving objects: 2672
+time taken: 0.000013
+[1f1c383847724] gc-minor}
+[1f1c38395f788] {gc-minor
+[1f1c38395fe40] {gc-minor-walkroots
+[1f1c3839600e8] gc-minor-walkroots}
+minor collect, total memory used: 5812632
+number of pinned objects: 0
+total size of surviving objects: 3536
+time taken: 0.000023
+[1f1c38396b358] gc-minor}
+[1f1c383a80874] {gc-minor
+[1f1c383a80af4] {gc-minor-walkroots
+[1f1c383a80c84] gc-minor-walkroots}
+minor collect, total memory used: 5817032
+number of pinned objects: 0
+total size of surviving objects: 4400
+time taken: 0.000009
+[1f1c383a8548c] gc-minor}
+[1f1c383b9979c] {gc-minor
+[1f1c383b99a1c] {gc-minor-walkroots
+[1f1c383b99b84] gc-minor-walkroots}
+minor collect, total memory used: 5822296
+number of pinned objects: 0
+total size of surviving objects: 5264
+time taken: 0.000009
+[1f1c383b9e558] gc-minor}
+[1f1c383caf03c] {gc-minor
+[1f1c383caf2a8] {gc-minor-walkroots
+[1f1c383caf410] gc-minor-walkroots}
+minor collect, total memory used: 5828424
+number of pinned objects: 0
+total size of surviving objects: 6128
+time taken: 0.000020
+[1f1c383cb8e0c] gc-minor}
+[1f1c383df7944] {gc-minor
+[1f1c383df8358] {gc-minor-walkroots
+[1f1c383df881c] gc-minor-walkroots}
+minor collect, total memory used: 5835416
+number of pinned objects: 0
+total size of surviving objects: 6992
+time taken: 0.000026
+[1f1c383e04478] gc-minor}
+[1f1c383f22468] {gc-minor
+[1f1c383f22b98] {gc-minor-walkroots
+[1f1c383f22e2c] gc-minor-walkroots}
+minor collect, total memory used: 5843272
+number of pinned objects: 0
+total size of surviving objects: 7856
+time taken: 0.000020
+[1f1c383f2c97c] gc-minor}
+[1f1c384045b74] {gc-minor
+[1f1c384045df4] {gc-minor-walkroots
+[1f1c384045f48] gc-minor-walkroots}
+minor collect, total memory used: 5851992
+number of pinned objects: 0
+total size of surviving objects: 8720
+time taken: 0.000017
+[1f1c38404e6e8] gc-minor}
+[1f1c384174040] {gc-minor
+[1f1c38417475c] {gc-minor-walkroots
+[1f1c384174a04] gc-minor-walkroots}
+minor collect, total memory used: 5861576
+number of pinned objects: 0
+total size of surviving objects: 9584
+time taken: 0.000023
+[1f1c38417fddc] gc-minor}
+[1f1c3842cf520] {gc-minor
+[1f1c3842d1b2c] {gc-minor-walkroots
+[1f1c3842d2888] gc-minor-walkroots}
+minor collect, total memory used: 5872024
+number of pinned objects: 0
+total size of surviving objects: 10448
+time taken: 0.000058
+[1f1c3842eaaf0] gc-minor}
+[1f1c38444d76c] {gc-minor
+[1f1c38444e220] {gc-minor-walkroots
+[1f1c38444e5cc] gc-minor-walkroots}
+minor collect, total memory used: 5883336
+number of pinned objects: 0
+total size of surviving objects: 11312
+time taken: 0.000030
+[1f1c38445c3e8] gc-minor}
+[1f1c38459ed8c] {gc-minor
+[1f1c38459f6c4] {gc-minor-walkroots
+[1f1c38459f96c] gc-minor-walkroots}
+minor collect, total memory used: 5895512
+number of pinned objects: 0
+total size of surviving objects: 12176
+time taken: 0.000029
+[1f1c3845ad8f0] gc-minor}
+[1f1c3846e207c] {gc-minor
+[1f1c3846e2914] {gc-minor-walkroots
+[1f1c3846e2eb4] gc-minor-walkroots}
+minor collect, total memory used: 5908552
+number of pinned objects: 0
+total size of surviving objects: 13040
+time taken: 0.000044
+[1f1c3846f8408] gc-minor}
+[1f1c384849a00] {gc-minor
+[1f1c38484a360] {gc-minor-walkroots
+[1f1c38484a608] gc-minor-walkroots}
+minor collect, total memory used: 5922456
+number of pinned objects: 0
+total size of surviving objects: 13904
+time taken: 0.000050
+[1f1c38486230c] gc-minor}
+[1f1c38498f1a8] {gc-minor
+[1f1c38498f8ec] {gc-minor-walkroots
+[1f1c38498fb80] gc-minor-walkroots}
+minor collect, total memory used: 5937224
+number of pinned objects: 0
+total size of surviving objects: 14768
+time taken: 0.000034
+[1f1c3849a0160] gc-minor}
+[1f1c384ab59b0] {gc-minor
+[1f1c384ab5c6c] {gc-minor-walkroots
+[1f1c384ab5dfc] gc-minor-walkroots}
+minor collect, total memory used: 5951472
+number of pinned objects: 0
+total size of surviving objects: 14248
+time taken: 0.000023
+[1f1c384ac10d0] gc-minor}
+[1f1c384bd4e90] {gc-minor
+[1f1c384bd50fc] {gc-minor-walkroots
+[1f1c384bd528c] gc-minor-walkroots}
+minor collect, total memory used: 5965032
+number of pinned objects: 0
+total size of surviving objects: 13560
+time taken: 0.000020
+[1f1c384bdef1c] gc-minor}
+[1f1c384cfb134] {gc-minor
+[1f1c384cfb850] {gc-minor-walkroots
+[1f1c384cfbaf8] gc-minor-walkroots}
+minor collect, total memory used: 5977888
+number of pinned objects: 0
+total size of surviving objects: 12856
+time taken: 0.000029
+[1f1c384d09978] gc-minor}
+[1f1c384e1c4dc] {gc-minor
+[1f1c384e1c7c0] {gc-minor-walkroots
+[1f1c384e1c950] gc-minor-walkroots}
+minor collect, total memory used: 5990016
+number of pinned objects: 0
+total size of surviving objects: 12128
+time taken: 0.000023
+[1f1c384e27bc0] gc-minor}
+[1f1c384f53cb0] {gc-minor
+[1f1c384f54480] {gc-minor-walkroots
+[1f1c384f54700] gc-minor-walkroots}
+minor collect, total memory used: 6001416
+number of pinned objects: 0
+total size of surviving objects: 11400
+time taken: 0.000028
+[1f1c384f6201c] gc-minor}
+[1f1c38507a990] {gc-minor
+[1f1c38507b0ac] {gc-minor-walkroots
+[1f1c38507b368] gc-minor-walkroots}
+minor collect, total memory used: 6012088
+number of pinned objects: 0
+total size of surviving objects: 10672
+time taken: 0.000026
+[1f1c385087af0] gc-minor}
+[1f1c38519e510] {gc-minor
+[1f1c38519ec2c] {gc-minor-walkroots
+[1f1c38519eed4] gc-minor-walkroots}
+minor collect, total memory used: 6022032
+number of pinned objects: 0
+total size of surviving objects: 9944
+time taken: 0.000021
+[1f1c3851a8970] gc-minor}
+[1f1c3852b848c] {gc-minor
+[1f1c3852b875c] {gc-minor-walkroots
+[1f1c3852b88c4] gc-minor-walkroots}
+minor collect, total memory used: 6031248
+number of pinned objects: 0
+total size of surviving objects: 9216
+time taken: 0.000035
+[1f1c3852c9a20] gc-minor}
+[1f1c3853d9c1c] {gc-minor
+[1f1c3853d9e9c] {gc-minor-walkroots
+[1f1c3853d9ff0] gc-minor-walkroots}
+minor collect, total memory used: 6039736
+number of pinned objects: 0
+total size of surviving objects: 8488
+time taken: 0.000012
+[1f1c3853dfef0] gc-minor}
+[1f1c3854fc090] {gc-minor
+[1f1c3854fc7d4] {gc-minor-walkroots
+[1f1c3854fca68] gc-minor-walkroots}
+minor collect, total memory used: 6047496
+number of pinned objects: 0
+total size of surviving objects: 7760
+time taken: 0.000023
+[1f1c385507df0] gc-minor}
+[1f1c385626e34] {gc-minor
+[1f1c385627528] {gc-minor-walkroots
+[1f1c3856277d0] gc-minor-walkroots}
+minor collect, total memory used: 6054528
+number of pinned objects: 0
+total size of surviving objects: 7032
+time taken: 0.000021
+[1f1c3856319c4] gc-minor}
+[1f1c38574d9c0] {gc-minor
+[1f1c38574dc68] {gc-minor-walkroots
+[1f1c38574de48] gc-minor-walkroots}
+minor collect, total memory used: 6060832
+number of pinned objects: 0
+total size of surviving objects: 6304
+time taken: 0.000019
+[1f1c385756d2c] gc-minor}
+[1f1c385894324] {gc-minor
+[1f1c385894c34] {gc-minor-walkroots
+[1f1c385894f18] gc-minor-walkroots}
+minor collect, total memory used: 6066408
+number of pinned objects: 0
+total size of surviving objects: 5576
+time taken: 0.000022
+[1f1c38589f828] gc-minor}
+[1f1c3859aeca0] {gc-minor
+[1f1c3859aef34] {gc-minor-walkroots
+[1f1c3859af09c] gc-minor-walkroots}
+minor collect, total memory used: 6071256
+number of pinned objects: 0
+total size of surviving objects: 4848
+time taken: 0.000014
+[1f1c3859b5910] gc-minor}
+[1f1c385ad9558] {gc-minor
+[1f1c385ad9c88] {gc-minor-walkroots
+[1f1c385ad9f1c] gc-minor-walkroots}
+minor collect, total memory used: 6071352
+number of pinned objects: 0
+total size of surviving objects: 96
+time taken: 0.000029
+[1f1c385ae7798] gc-minor}
+[1f1c385bfff7c] {gc-minor
+[1f1c385c00698] {gc-minor-walkroots
+[1f1c385c00918] gc-minor-walkroots}
+minor collect, total memory used: 6072296
+number of pinned objects: 0
+total size of surviving objects: 944
+time taken: 0.000013
+[1f1c385c06ffc] gc-minor}
+[1f1c385d157b8] {gc-minor
+[1f1c385d15ab0] {gc-minor-walkroots
+[1f1c385d15c2c] gc-minor-walkroots}
+minor collect, total memory used: 6074104
+number of pinned objects: 0
+total size of surviving objects: 1808
+time taken: 0.000005
+[1f1c385d17ef0] gc-minor}
+[1f1c385e3f65c] {gc-minor
+[1f1c385e3faa8] {gc-minor-walkroots
+[1f1c385e3fc38] gc-minor-walkroots}
+minor collect, total memory used: 6076776
+number of pinned objects: 0
+total size of surviving objects: 2672
+time taken: 0.000014
+[1f1c385e46920] gc-minor}
+[1f1c385f539a8] {gc-minor
+[1f1c385f53c28] {gc-minor-walkroots
+[1f1c385f53d90] gc-minor-walkroots}
+minor collect, total memory used: 6080312
+number of pinned objects: 0
+total size of surviving objects: 3536
+time taken: 0.000006
+[1f1c385f564dc] gc-minor}
+[1f1c38606b3e0] {gc-minor
+[1f1c38606bac0] {gc-minor-walkroots
+[1f1c38606bd40] gc-minor-walkroots}
+minor collect, total memory used: 6084712
+number of pinned objects: 0
+total size of surviving objects: 4400
+time taken: 0.000021
+[1f1c386075e80] gc-minor}
+[1f1c3861bedc8] {gc-minor
+[1f1c3861bf8a4] {gc-minor-walkroots
+[1f1c3861bfd90] gc-minor-walkroots}
+minor collect, total memory used: 6089976
+number of pinned objects: 0
+total size of surviving objects: 5264
+time taken: 0.000014
+[1f1c3861c608c] gc-minor}
+[1f1c3862ded34] {gc-minor
+[1f1c3862defb4] {gc-minor-walkroots
+[1f1c3862df11c] gc-minor-walkroots}
+minor collect, total memory used: 6096104
+number of pinned objects: 0
+total size of surviving objects: 6128
+time taken: 0.000020
+[1f1c3862e9054] gc-minor}
+[1f1c386415c5c] {gc-minor
+[1f1c3864164e0] {gc-minor-walkroots
+[1f1c386416788] gc-minor-walkroots}
+minor collect, total memory used: 6103096
+number of pinned objects: 0
+total size of surviving objects: 6992
+time taken: 0.000032
+[1f1c386425710] gc-minor}
+[1f1c38655854c] {gc-minor
+[1f1c386559000] {gc-minor-walkroots
+[1f1c386559294] gc-minor-walkroots}
+minor collect, total memory used: 6110952
+number of pinned objects: 0
+total size of surviving objects: 7856
+time taken: 0.000015
+[1f1c38655ff18] gc-minor}
+[1f1c3866b6308] {gc-minor
+[1f1c3866b6bf0] {gc-minor-walkroots
+[1f1c3866b6f88] gc-minor-walkroots}
+minor collect, total memory used: 6119672
+number of pinned objects: 0
+total size of surviving objects: 8720
+time taken: 0.000041
+[1f1c3866caa74] gc-minor}
+[1f1c3867f04d0] {gc-minor
+[1f1c3867f0c3c] {gc-minor-walkroots
+[1f1c3867f0ef8] gc-minor-walkroots}
+minor collect, total memory used: 6129256
+number of pinned objects: 0
+total size of surviving objects: 9584
+time taken: 0.000025
+[1f1c3867fc99c] gc-minor}
+[1f1c38691647c] {gc-minor
+[1f1c386916774] {gc-minor-walkroots
+[1f1c386916968] gc-minor-walkroots}
+minor collect, total memory used: 6139704
+number of pinned objects: 0
+total size of surviving objects: 10448
+time taken: 0.000016
+[1f1c38691e5f0] gc-minor}
+[1f1c386a3ae84] {gc-minor
+[1f1c386a3b104] {gc-minor-walkroots
+[1f1c386a3b26c] gc-minor-walkroots}
+minor collect, total memory used: 6151016
+number of pinned objects: 0
+total size of surviving objects: 11312
+time taken: 0.000022
+[1f1c386a45e24] gc-minor}
+[1f1c386b64b98] {gc-minor
+[1f1c386b65304] {gc-minor-walkroots
+[1f1c386b65584] gc-minor-walkroots}
+minor collect, total memory used: 6163192
+number of pinned objects: 0
+total size of surviving objects: 12176
+time taken: 0.000022
+[1f1c386b6fcc8] gc-minor}
+[1f1c386c85004] {gc-minor
+[1f1c386c85298] {gc-minor-walkroots
+[1f1c386c85400] gc-minor-walkroots}
+minor collect, total memory used: 6176232
+number of pinned objects: 0
+total size of surviving objects: 13040
+time taken: 0.000027
+[1f1c386c92614] gc-minor}
+[1f1c386dc3f38] {gc-minor
+[1f1c386dc4654] {gc-minor-walkroots
+[1f1c386dc48e8] gc-minor-walkroots}
+minor collect, total memory used: 6190136
+number of pinned objects: 0
+total size of surviving objects: 13904
+time taken: 0.000035
+[1f1c386dd57ec] gc-minor}
+[1f1c386ef6c34] {gc-minor
+[1f1c386ef7350] {gc-minor-walkroots
+[1f1c386ef75d0] gc-minor-walkroots}
+minor collect, total memory used: 6204904
+number of pinned objects: 0
+total size of surviving objects: 14768
+time taken: 0.000028
+[1f1c386f04a64] gc-minor}
+[1f1c387016da8] {gc-minor
+[1f1c38701703c] {gc-minor-walkroots
+[1f1c3870171a4] gc-minor-walkroots}
+minor collect, total memory used: 6219152
+number of pinned objects: 0
+total size of surviving objects: 14248
+time taken: 0.000028
+[1f1c38702450c] gc-minor}
+[1f1c38713836c] {gc-minor
+[1f1c3871385ec] {gc-minor-walkroots
+[1f1c387138740] gc-minor-walkroots}
+minor collect, total memory used: 6232712
+number of pinned objects: 0
+total size of surviving objects: 13560
+time taken: 0.000018
+[1f1c3871414d0] gc-minor}
+[1f1c387250830] {gc-minor
+[1f1c387250a9c] {gc-minor-walkroots
+[1f1c387250bf0] gc-minor-walkroots}
+minor collect, total memory used: 6245568
+number of pinned objects: 0
+total size of surviving objects: 12856
+time taken: 0.000021
+[1f1c38725b2bc] gc-minor}
+[1f1c387376480] {gc-minor
+[1f1c387376b88] {gc-minor-walkroots
+[1f1c387376e08] gc-minor-walkroots}
+minor collect, total memory used: 6257696
+number of pinned objects: 0
+total size of surviving objects: 12128
+time taken: 0.000024
+[1f1c3873825dc] gc-minor}
+[1f1c38748f8bc] {gc-minor
+[1f1c38748fb14] {gc-minor-walkroots
+[1f1c38748fca4] gc-minor-walkroots}
+minor collect, total memory used: 6269096
+number of pinned objects: 0
+total size of surviving objects: 11400
+time taken: 0.000018
+[1f1c387498944] gc-minor}
+[1f1c3875ab6c4] {gc-minor
+[1f1c3875ab958] {gc-minor-walkroots
+[1f1c3875abac0] gc-minor-walkroots}
+minor collect, total memory used: 6279768
+number of pinned objects: 0
+total size of surviving objects: 10672
+time taken: 0.000026
+[1f1c3875b84a0] gc-minor}
+[1f1c3876cb798] {gc-minor
+[1f1c3876cbe50] {gc-minor-walkroots
+[1f1c3876cc0d0] gc-minor-walkroots}
+minor collect, total memory used: 6289712
+number of pinned objects: 0
+total size of surviving objects: 9944
+time taken: 0.000012
+[1f1c3876d1cc4] gc-minor}
+[1f1c3877e1894] {gc-minor
+[1f1c3877e1f74] {gc-minor-walkroots
+[1f1c3877e21e0] gc-minor-walkroots}
+minor collect, total memory used: 6298928
+number of pinned objects: 0
+total size of surviving objects: 9216
+time taken: 0.000025
+[1f1c3877ee134] gc-minor}
+[1f1c3878fb9dc] {gc-minor
+[1f1c3878fbc48] {gc-minor-walkroots
+[1f1c3878fbd9c] gc-minor-walkroots}
+minor collect, total memory used: 6307416
+number of pinned objects: 0
+total size of surviving objects: 8488
+time taken: 0.000014
+[1f1c387902840] gc-minor}
+[1f1c387a0c09c] {gc-minor
+[1f1c387a0c2e0] {gc-minor-walkroots
+[1f1c387a0c448] gc-minor-walkroots}
+minor collect, total memory used: 6315176
+number of pinned objects: 0
+total size of surviving objects: 7760
+time taken: 0.000013
+[1f1c387a12be0] gc-minor}
+[1f1c387b23778] {gc-minor
+[1f1c387b23e1c] {gc-minor-walkroots
+[1f1c387b24088] gc-minor-walkroots}
+minor collect, total memory used: 6322208
+number of pinned objects: 0
+total size of surviving objects: 7032
+time taken: 0.000028
+[1f1c387b31198] gc-minor}
+[1f1c387c392d4] {gc-minor
+[1f1c387c39568] {gc-minor-walkroots
+[1f1c387c396bc] gc-minor-walkroots}
+minor collect, total memory used: 6328512
+number of pinned objects: 0
+total size of surviving objects: 6304
+time taken: 0.000010
+[1f1c387c3e504] gc-minor}
+[1f1c387d4d760] {gc-minor
+[1f1c387d4d9e0] {gc-minor-walkroots
+[1f1c387d4db34] gc-minor-walkroots}
+minor collect, total memory used: 6334088
+number of pinned objects: 0
+total size of surviving objects: 5576
+time taken: 0.000018
+[1f1c387d56acc] gc-minor}
+[1f1c387e64f54] {gc-minor
+[1f1c387e65634] {gc-minor-walkroots
+[1f1c387e658a0] gc-minor-walkroots}
+minor collect, total memory used: 6338936
+number of pinned objects: 0
+total size of surviving objects: 4848
+time taken: 0.000015
+[1f1c387e6c970] gc-minor}
+[1f1c387f7126c] {gc-minor
+[1f1c387f71488] {gc-minor-walkroots
+[1f1c387f715f0] gc-minor-walkroots}
+minor collect, total memory used: 6339032
+number of pinned objects: 0
+total size of surviving objects: 96
+time taken: 0.000004
+[1f1c387f73080] gc-minor}
+[1f1c38807a050] {gc-minor
+[1f1c38807a280] {gc-minor-walkroots
+[1f1c38807a3c0] gc-minor-walkroots}
+minor collect, total memory used: 6339976
+number of pinned objects: 0
+total size of surviving objects: 944
+time taken: 0.000004
+[1f1c38807c1d4] gc-minor}
+[1f1c388184374] {gc-minor
+[1f1c388184a04] {gc-minor-walkroots
+[1f1c388184c70] gc-minor-walkroots}
+minor collect, total memory used: 6341784
+number of pinned objects: 0
+total size of surviving objects: 1808
+time taken: 0.000017
+[1f1c38818c9d4] gc-minor}
+[1f1c3882e9958] {gc-minor
+[1f1c3882ecf2c] {gc-minor-walkroots
+[1f1c3882ed9a4] gc-minor-walkroots}
+minor collect, total memory used: 6344456
+number of pinned objects: 0
+total size of surviving objects: 2672
+time taken: 0.000037
+[1f1c3882fb338] gc-minor}
+[1f1c38841bc90] {gc-minor
+[1f1c38841bf60] {gc-minor-walkroots
+[1f1c38841c0c8] gc-minor-walkroots}
+minor collect, total memory used: 6347992
+number of pinned objects: 0
+total size of surviving objects: 3536
+time taken: 0.000007
+[1f1c38841f318] gc-minor}
+[1f1c38853e9c4] {gc-minor
+[1f1c38853ec30] {gc-minor-walkroots
+[1f1c38853ed98] gc-minor-walkroots}
+minor collect, total memory used: 6352392
+number of pinned objects: 0
+total size of surviving objects: 4400
+time taken: 0.000024
+[1f1c38854a738] gc-minor}
+[1f1c38866b9c8] {gc-minor
+[1f1c38866c10c] {gc-minor-walkroots
+[1f1c38866c3c8] gc-minor-walkroots}
+minor collect, total memory used: 6357656
+number of pinned objects: 0
+total size of surviving objects: 5264
+time taken: 0.000022
+[1f1c388676c60] gc-minor}
+[1f1c3887ba798] {gc-minor
+[1f1c3887bb418] {gc-minor-walkroots
+[1f1c3887bb724] gc-minor-walkroots}
+minor collect, total memory used: 6363784
+number of pinned objects: 0
+total size of surviving objects: 6128
+time taken: 0.000020
+[1f1c3887c47d4] gc-minor}
+[1f1c3888d82b0] {gc-minor
+[1f1c3888d8544] {gc-minor-walkroots
+[1f1c3888d86e8] gc-minor-walkroots}
+minor collect, total memory used: 6370776
+number of pinned objects: 0
+total size of surviving objects: 6992
+time taken: 0.000014
+[1f1c3888df330] gc-minor}
+[1f1c3889fca4c] {gc-minor
+[1f1c3889fd118] {gc-minor-walkroots
+[1f1c3889fd398] gc-minor-walkroots}
+minor collect, total memory used: 6378632
+number of pinned objects: 0
+total size of surviving objects: 7856
+time taken: 0.000016
+[1f1c388a0500c] gc-minor}
+[1f1c388b14790] {gc-minor
+[1f1c388b149fc] {gc-minor-walkroots
+[1f1c388b14b78] gc-minor-walkroots}
+minor collect, total memory used: 6387352
+number of pinned objects: 0
+total size of surviving objects: 8720
+time taken: 0.000014
+[1f1c388b1b9b4] gc-minor}
+[1f1c388c34be8] {gc-minor
+[1f1c388c34e7c] {gc-minor-walkroots
+[1f1c388c34ff8] gc-minor-walkroots}
+minor collect, total memory used: 6396936
+number of pinned objects: 0
+total size of surviving objects: 9584
+time taken: 0.000026
+[1f1c388c414d8] gc-minor}
+[1f1c388d53ce0] {gc-minor
+[1f1c388d53f4c] {gc-minor-walkroots
+[1f1c388d540a0] gc-minor-walkroots}
+minor collect, total memory used: 6407384
+number of pinned objects: 0
+total size of surviving objects: 10448
+time taken: 0.000036
+[1f1c388d65a1c] gc-minor}
+[1f1c388e75b8c] {gc-minor
+[1f1c388e75e98] {gc-minor-walkroots
+[1f1c388e7612c] gc-minor-walkroots}
+minor collect, total memory used: 6418696
+number of pinned objects: 0
+total size of surviving objects: 11312
+time taken: 0.000020
+[1f1c388e7f3a8] gc-minor}
+[1f1c388f8c6ec] {gc-minor
+[1f1c388f8c96c] {gc-minor-walkroots
+[1f1c388f8cac0] gc-minor-walkroots}
+minor collect, total memory used: 6430872
+number of pinned objects: 0
+total size of surviving objects: 12176
+time taken: 0.000021
+[1f1c388f96a48] gc-minor}
+[1f1c3890a32c4] {gc-minor
+[1f1c3890a3544] {gc-minor-walkroots
+[1f1c3890a3698] gc-minor-walkroots}
+minor collect, total memory used: 6443912
+number of pinned objects: 0
+total size of surviving objects: 13040
+time taken: 0.000018
+[1f1c3890ac4c8] gc-minor}
+[1f1c3891bf914] {gc-minor
+[1f1c3891bfff4] {gc-minor-walkroots
+[1f1c3891c0274] gc-minor-walkroots}
+minor collect, total memory used: 6457816
+number of pinned objects: 0
+total size of surviving objects: 13904
+time taken: 0.000021
+[1f1c3891ca4f4] gc-minor}
+[1f1c3892e3a34] {gc-minor
+[1f1c3892e4114] {gc-minor-walkroots
+[1f1c3892e4380] gc-minor-walkroots}
+minor collect, total memory used: 6472584
+number of pinned objects: 0
+total size of surviving objects: 14768
+time taken: 0.000033
+[1f1c3892f44d8] gc-minor}
+[1f1c389416fdc] {gc-minor
+[1f1c3894176bc] {gc-minor-walkroots
+[1f1c3894179b4] gc-minor-walkroots}
+minor collect, total memory used: 6486832
+number of pinned objects: 0
+total size of surviving objects: 14248
+time taken: 0.000030
+[1f1c389425eb0] gc-minor}
+[1f1c38953b7c8] {gc-minor
+[1f1c38953bea8] {gc-minor-walkroots
+[1f1c38953c114] gc-minor-walkroots}
+minor collect, total memory used: 6500392
+number of pinned objects: 0
+total size of surviving objects: 13560
+time taken: 0.000027
+[1f1c389548cfc] gc-minor}
+[1f1c389653f0c] {gc-minor
+[1f1c38965418c] {gc-minor-walkroots
+[1f1c38965431c] gc-minor-walkroots}
+minor collect, total memory used: 6513248
+number of pinned objects: 0
+total size of surviving objects: 12856
+time taken: 0.000017
+[1f1c38965bff4] gc-minor}
+[1f1c389769cd4] {gc-minor
+[1f1c389769f18] {gc-minor-walkroots
+[1f1c38976a080] gc-minor-walkroots}
+minor collect, total memory used: 6525376
+number of pinned objects: 0
+total size of surviving objects: 12128
+time taken: 0.000022
+[1f1c389774a94] gc-minor}
+[1f1c38987da1c] {gc-minor
+[1f1c38987dc60] {gc-minor-walkroots
+[1f1c38987ddc8] gc-minor-walkroots}
+minor collect, total memory used: 6536776
+number of pinned objects: 0
+total size of surviving objects: 11400
+time taken: 0.000017
+[1f1c389886478] gc-minor}
+[1f1c38999a530] {gc-minor
+[1f1c38999abfc] {gc-minor-walkroots
+[1f1c38999ae68] gc-minor-walkroots}
+minor collect, total memory used: 6547448
+number of pinned objects: 0
+total size of surviving objects: 10672
+time taken: 0.000040
+[1f1c3899ae328] gc-minor}
+[1f1c389ab4de4] {gc-minor
+[1f1c389ab5050] {gc-minor-walkroots
+[1f1c389ab51cc] gc-minor-walkroots}
+minor collect, total memory used: 6557392
+number of pinned objects: 0
+total size of surviving objects: 9944
+time taken: 0.000015
+[1f1c389abbf54] gc-minor}
+[1f1c389bcdd98] {gc-minor
+[1f1c389bce450] {gc-minor-walkroots
+[1f1c389bce6d0] gc-minor-walkroots}
+minor collect, total memory used: 6566608
+number of pinned objects: 0
+total size of surviving objects: 9216
+time taken: 0.000035
+[1f1c389bdf958] gc-minor}
+[1f1c389ced818] {gc-minor
+[1f1c389ceded0] {gc-minor-walkroots
+[1f1c389cee150] gc-minor-walkroots}
+minor collect, total memory used: 6575096
+number of pinned objects: 0
+total size of surviving objects: 8488
+time taken: 0.000017
+[1f1c389cf606c] gc-minor}
+[1f1c389dfb9d0] {gc-minor
+[1f1c389dfbc3c] {gc-minor-walkroots
+[1f1c389dfbdb8] gc-minor-walkroots}
+minor collect, total memory used: 6582856
+number of pinned objects: 0
+total size of surviving objects: 7760
+time taken: 0.000017
+[1f1c389e03fa4] gc-minor}
+[1f1c389f0851c] {gc-minor
+[1f1c389f087b0] {gc-minor-walkroots
+[1f1c389f08904] gc-minor-walkroots}
+minor collect, total memory used: 6589888
+number of pinned objects: 0
+total size of surviving objects: 7032
+time taken: 0.000013
+[1f1c389f0ec00] gc-minor}
+[1f1c38a012430] {gc-minor
+[1f1c38a01269c] {gc-minor-walkroots
+[1f1c38a0127dc] gc-minor-walkroots}
+minor collect, total memory used: 6596192
+number of pinned objects: 0
+total size of surviving objects: 6304
+time taken: 0.000015
+[1f1c38a019960] gc-minor}
+[1f1c38a135a9c] {gc-minor
+[1f1c38a138044] {gc-minor-walkroots
+[1f1c38a138954] gc-minor-walkroots}
+minor collect, total memory used: 6601768
+number of pinned objects: 0
+total size of surviving objects: 5576
+time taken: 0.000030
+[1f1c38a1449d4] gc-minor}
+[1f1c38a26ab74] {gc-minor
+[1f1c38a26b574] {gc-minor-walkroots
+[1f1c38a26b808] gc-minor-walkroots}
+minor collect, total memory used: 6606616
+number of pinned objects: 0
+total size of surviving objects: 4848
+time taken: 0.000022
+[1f1c38a2755d8] gc-minor}
+[1f1c38a397060] {gc-minor
+[1f1c38a3973bc] {gc-minor-walkroots
+[1f1c38a39777c] gc-minor-walkroots}
+minor collect, total memory used: 6606712
+number of pinned objects: 0
+total size of surviving objects: 96
+time taken: 0.000027
+[1f1c38a3a492c] gc-minor}
+[1f1c38a4b39d0] {gc-minor
+[1f1c38a4b4100] {gc-minor-walkroots
+[1f1c38a4b4448] gc-minor-walkroots}
+minor collect, total memory used: 6607656
+number of pinned objects: 0
+total size of surviving objects: 944
+time taken: 0.000020
+[1f1c38a4be650] gc-minor}
+[1f1c38a628edc] {gc-minor
+[1f1c38a629788] {gc-minor-walkroots
+[1f1c38a629b70] gc-minor-walkroots}
+minor collect, total memory used: 6609464
+number of pinned objects: 0
+total size of surviving objects: 1808
+time taken: 0.000016
+[1f1c38a630484] gc-minor}
+[1f1c38a743894] {gc-minor
+[1f1c38a743a9c] {gc-minor-walkroots
+[1f1c38a743bf0] gc-minor-walkroots}
+minor collect, total memory used: 6612136
+number of pinned objects: 0
+total size of surviving objects: 2672
+time taken: 0.000019
+[1f1c38a74cae8] gc-minor}
+[1f1c38a871fcc] {gc-minor
+[1f1c38a8726d4] {gc-minor-walkroots
+[1f1c38a872954] gc-minor-walkroots}
+minor collect, total memory used: 6615672
+number of pinned objects: 0
+total size of surviving objects: 3536
+time taken: 0.000019
+[1f1c38a87b568] gc-minor}
+[1f1c38a986034] {gc-minor
+[1f1c38a986304] {gc-minor-walkroots
+[1f1c38a986480] gc-minor-walkroots}
+minor collect, total memory used: 6620072
+number of pinned objects: 0
+total size of surviving objects: 4400
+time taken: 0.000010
+[1f1c38a98ab84] gc-minor}
+[1f1c38aaa0488] {gc-minor
+[1f1c38aaa06cc] {gc-minor-walkroots
+[1f1c38aaa0820] gc-minor-walkroots}
+minor collect, total memory used: 6625336
+number of pinned objects: 0
+total size of surviving objects: 5264
+time taken: 0.000022
+[1f1c38aaab20c] gc-minor}
+[1f1c38abb7a60] {gc-minor
+[1f1c38abb7ccc] {gc-minor-walkroots
+[1f1c38abb7e20] gc-minor-walkroots}
+minor collect, total memory used: 6631464
+number of pinned objects: 0
+total size of surviving objects: 6128
+time taken: 0.000007
+[1f1c38abbae04] gc-minor}
+[1f1c38acd3afc] {gc-minor
+[1f1c38acd41f0] {gc-minor-walkroots
+[1f1c38acd445c] gc-minor-walkroots}
+minor collect, total memory used: 6638456
+number of pinned objects: 0
+total size of surviving objects: 6992
+time taken: 0.000021
+[1f1c38acde7f4] gc-minor}
+[1f1c38adea0bc] {gc-minor
+[1f1c38adea328] {gc-minor-walkroots
+[1f1c38adea490] gc-minor-walkroots}
+minor collect, total memory used: 6646312
+number of pinned objects: 0
+total size of surviving objects: 7856
+time taken: 0.000016
+[1f1c38adf1fc4] gc-minor}
+[1f1c38aefea84] {gc-minor
+[1f1c38aefecf0] {gc-minor-walkroots
+[1f1c38aefee58] gc-minor-walkroots}
+minor collect, total memory used: 6655032
+number of pinned objects: 0
+total size of surviving objects: 8720
+time taken: 0.000017
+[1f1c38af06cc0] gc-minor}
+[1f1c38b01bee4] {gc-minor
+[1f1c38b01c5c4] {gc-minor-walkroots
+[1f1c38b01c894] gc-minor-walkroots}
+minor collect, total memory used: 6664616
+number of pinned objects: 0
+total size of surviving objects: 9584
+time taken: 0.000020
+[1f1c38b025df4] gc-minor}
+[1f1c38b154b94] {gc-minor
+[1f1c38b15538c] {gc-minor-walkroots
+[1f1c38b155710] gc-minor-walkroots}
+minor collect, total memory used: 6675064
+number of pinned objects: 0
+total size of surviving objects: 10448
+time taken: 0.000029
+[1f1c38b163414] gc-minor}
+[1f1c38b3151f4] {gc-minor
+[1f1c38b316040] {gc-minor-walkroots
+[1f1c38b3163b0] gc-minor-walkroots}
+minor collect, total memory used: 6686376
+number of pinned objects: 0
+total size of surviving objects: 11312
+time taken: 0.000042
+[1f1c38b329d0c] gc-minor}
+[1f1c38b47d564] {gc-minor
+[1f1c38b47dd34] {gc-minor-walkroots
+[1f1c38b47e018] gc-minor-walkroots}
+minor collect, total memory used: 6698552
+number of pinned objects: 0
+total size of surviving objects: 12176
+time taken: 0.000031
+[1f1c38b48d068] gc-minor}
+[1f1c38b5a7d40] {gc-minor
+[1f1c38b5a7ffc] {gc-minor-walkroots
+[1f1c38b5a81f0] gc-minor-walkroots}
+minor collect, total memory used: 6711592
+number of pinned objects: 0
+total size of surviving objects: 13040
+time taken: 0.000023
+[1f1c38b5b33ac] gc-minor}
+[1f1c38b6ccb08] {gc-minor
+[1f1c38b6ccd9c] {gc-minor-walkroots
+[1f1c38b6ccf18] gc-minor-walkroots}
+minor collect, total memory used: 6725496
+number of pinned objects: 0
+total size of surviving objects: 13904
+time taken: 0.000017
+[1f1c38b6d508c] gc-minor}
+[1f1c38b7f7c1c] {gc-minor
+[1f1c38b7f84b4] {gc-minor-walkroots
+[1f1c38b7f8770] gc-minor-walkroots}
+minor collect, total memory used: 6740264
+number of pinned objects: 0
+total size of surviving objects: 14768
+time taken: 0.000045
+[1f1c38b80e4a8] gc-minor}
+[1f1c38b92cc54] {gc-minor
+[1f1c38b92cf38] {gc-minor-walkroots
+[1f1c38b92d0f0] gc-minor-walkroots}
+minor collect, total memory used: 6754512
+number of pinned objects: 0
+total size of surviving objects: 14248
+time taken: 0.000026
+[1f1c38b9397d8] gc-minor}
+[1f1c38ba605d0] {gc-minor
+[1f1c38ba60864] {gc-minor-walkroots
+[1f1c38ba609e0] gc-minor-walkroots}
+minor collect, total memory used: 6768072
+number of pinned objects: 0
+total size of surviving objects: 13560
+time taken: 0.000024
+[1f1c38ba6cad8] gc-minor}
+[1f1c38bb92520] {gc-minor
+[1f1c38bb92c78] {gc-minor-walkroots
+[1f1c38bb92f20] gc-minor-walkroots}
+minor collect, total memory used: 6780928
+number of pinned objects: 0
+total size of surviving objects: 12856
+time taken: 0.000028
+[1f1c38bba0a94] gc-minor}
+[1f1c38bcc3a20] {gc-minor
+[1f1c38bcc418c] {gc-minor-walkroots
+[1f1c38bcc4470] gc-minor-walkroots}
+minor collect, total memory used: 6793056
+number of pinned objects: 0
+total size of surviving objects: 12128
+time taken: 0.000025
+[1f1c38bcd0694] gc-minor}
+[1f1c38bdec3fc] {gc-minor
+[1f1c38bdec6a4] {gc-minor-walkroots
+[1f1c38bdec820] gc-minor-walkroots}
+minor collect, total memory used: 6804456
+number of pinned objects: 0
+total size of surviving objects: 11400
+time taken: 0.000020
+[1f1c38bdf5dbc] gc-minor}
+[1f1c38bf18bb8] {gc-minor
+[1f1c38bf19310] {gc-minor-walkroots
+[1f1c38bf195cc] gc-minor-walkroots}
+minor collect, total memory used: 6815128
+number of pinned objects: 0
+total size of surviving objects: 10672
+time taken: 0.000026
+[1f1c38bf25c8c] gc-minor}
+[1f1c38c04039c] {gc-minor
+[1f1c38c040658] {gc-minor-walkroots
+[1f1c38c0407e8] gc-minor-walkroots}
+minor collect, total memory used: 6825072
+number of pinned objects: 0
+total size of surviving objects: 9944
+time taken: 0.000029
+[1f1c38c04ef3c] gc-minor}
+[1f1c38c18ac5c] {gc-minor
+[1f1c38c18b404] {gc-minor-walkroots
+[1f1c38c18ba58] gc-minor-walkroots}
+minor collect, total memory used: 6834288
+number of pinned objects: 0
+total size of surviving objects: 9216
+time taken: 0.000035
+[1f1c38c19c790] gc-minor}
+[1f1c38c2e9e04] {gc-minor
+[1f1c38c2ea7b4] {gc-minor-walkroots
+[1f1c38c2eaa98] gc-minor-walkroots}
+minor collect, total memory used: 6842776
+number of pinned objects: 0
+total size of surviving objects: 8488
+time taken: 0.000033
+[1f1c38c2fa7e0] gc-minor}
+[1f1c38c41f29c] {gc-minor
+[1f1c38c41f544] {gc-minor-walkroots
+[1f1c38c41f6e8] gc-minor-walkroots}
+minor collect, total memory used: 6850536
+number of pinned objects: 0
+total size of surviving objects: 7760
+time taken: 0.000010
+[1f1c38c423ec8] gc-minor}
+[1f1c38c583354] {gc-minor
+[1f1c38c583f5c] {gc-minor-walkroots
+[1f1c38c5842f4] gc-minor-walkroots}
+minor collect, total memory used: 6857568
+number of pinned objects: 0
+total size of surviving objects: 7032
+time taken: 0.000033
+[1f1c38c593704] gc-minor}
+[1f1c38c6c6b58] {gc-minor
+[1f1c38c6c7378] {gc-minor-walkroots
+[1f1c38c6c7634] gc-minor-walkroots}
+minor collect, total memory used: 6863872
+number of pinned objects: 0
+total size of surviving objects: 6304
+time taken: 0.000021
+[1f1c38c6d165c] gc-minor}
+[1f1c38c7fd120] {gc-minor
+[1f1c38c7fd490] {gc-minor-walkroots
+[1f1c38c7fd65c] gc-minor-walkroots}
+minor collect, total memory used: 6869448
+number of pinned objects: 0
+total size of surviving objects: 5576
+time taken: 0.000013
+[1f1c38c8035e8] gc-minor}
+[1f1c38c938d3c] {gc-minor
+[1f1c38c938fe4] {gc-minor-walkroots
+[1f1c38c93919c] gc-minor-walkroots}
+minor collect, total memory used: 6874296
+number of pinned objects: 0
+total size of surviving objects: 4848
+time taken: 0.000031
+[1f1c38c94864c] gc-minor}
+[1f1c38ca73404] {gc-minor
+[1f1c38ca736c0] {gc-minor-walkroots
+[1f1c38ca738a0] gc-minor-walkroots}
+minor collect, total memory used: 6874392
+number of pinned objects: 0
+total size of surviving objects: 96
+time taken: 0.000005
+[1f1c38ca7595c] gc-minor}
+[1f1c38cba3bd0] {gc-minor
+[1f1c38cba43b4] {gc-minor-walkroots
+[1f1c38cba46ac] gc-minor-walkroots}
+minor collect, total memory used: 6875336
+number of pinned objects: 0
+total size of surviving objects: 944
+time taken: 0.000021
+[1f1c38cbaea6c] gc-minor}
+[1f1c38ccdb3b8] {gc-minor
+[1f1c38ccdbb60] {gc-minor-walkroots
+[1f1c38ccdbe1c] gc-minor-walkroots}
+minor collect, total memory used: 6877144
+number of pinned objects: 0
+total size of surviving objects: 1808
+time taken: 0.000016
+[1f1c38cce334c] gc-minor}
+[1f1c38ce07020] {gc-minor
+[1f1c38ce072c8] {gc-minor-walkroots
+[1f1c38ce07480] gc-minor-walkroots}
+minor collect, total memory used: 6879816
+number of pinned objects: 0
+total size of surviving objects: 2672
+time taken: 0.000006
+[1f1c38ce09c80] gc-minor}
+[1f1c38cf35460] {gc-minor
+[1f1c38cf35bcc] {gc-minor-walkroots
+[1f1c38cf35e9c] gc-minor-walkroots}
+minor collect, total memory used: 6883352
+number of pinned objects: 0
+total size of surviving objects: 3536
+time taken: 0.000016
+[1f1c38cf3d368] gc-minor}
+[1f1c38d061e24] {gc-minor
+[1f1c38d0620e0] {gc-minor-walkroots
+[1f1c38d062248] gc-minor-walkroots}
+minor collect, total memory used: 6887752
+number of pinned objects: 0
+total size of surviving objects: 4400
+time taken: 0.000012
+[1f1c38d0684b8] gc-minor}
+[1f1c38d193aa4] {gc-minor
+[1f1c38d193d38] {gc-minor-walkroots
+[1f1c38d193eb4] gc-minor-walkroots}
+minor collect, total memory used: 6893016
+number of pinned objects: 0
+total size of surviving objects: 5264
+time taken: 0.000012
+[1f1c38d199a94] gc-minor}
+[1f1c38d2ca580] {gc-minor
+[1f1c38d2cad14] {gc-minor-walkroots
+[1f1c38d2cafe4] gc-minor-walkroots}
+minor collect, total memory used: 6899144
+number of pinned objects: 0
+total size of surviving objects: 6128
+time taken: 0.000019
+[1f1c38d2d4328] gc-minor}
+[1f1c38d3f6d00] {gc-minor
+[1f1c38d3f700c] {gc-minor-walkroots
+[1f1c38d3f71b0] gc-minor-walkroots}
+minor collect, total memory used: 6906136
+number of pinned objects: 0
+total size of surviving objects: 6992
+time taken: 0.000011
+[1f1c38d3fc624] gc-minor}
+[1f1c38d52d340] {gc-minor
+[1f1c38d52dad4] {gc-minor-walkroots
+[1f1c38d52dee4] gc-minor-walkroots}
+minor collect, total memory used: 6913992
+number of pinned objects: 0
+total size of surviving objects: 7856
+time taken: 0.000024
+[1f1c38d53903c] gc-minor}
+[1f1c38d666360] {gc-minor
+[1f1c38d666acc] {gc-minor-walkroots
+[1f1c38d666d9c] gc-minor-walkroots}
+minor collect, total memory used: 6922712
+number of pinned objects: 0
+total size of surviving objects: 8720
+time taken: 0.000018
+[1f1c38d66f2bc] gc-minor}
+[1f1c38d78dc70] {gc-minor
+[1f1c38d78df2c] {gc-minor-walkroots
+[1f1c38d78e0a8] gc-minor-walkroots}
+minor collect, total memory used: 6932296
+number of pinned objects: 0
+total size of surviving objects: 9584
+time taken: 0.000022
+[1f1c38d7989b8] gc-minor}
+[1f1c38d8cb560] {gc-minor
+[1f1c38d8cbc90] {gc-minor-walkroots
+[1f1c38d8cbf24] gc-minor-walkroots}
+minor collect, total memory used: 6942744
+number of pinned objects: 0
+total size of surviving objects: 10448
+time taken: 0.000025
+[1f1c38d8d7bd0] gc-minor}
+[1f1c38d9fdfb4] {gc-minor
+[1f1c38d9fe70c] {gc-minor-walkroots
+[1f1c38d9fe9dc] gc-minor-walkroots}
+minor collect, total memory used: 6954056
+number of pinned objects: 0
+total size of surviving objects: 11312
+time taken: 0.000030
+[1f1c38da0d0cc] gc-minor}
+[1f1c38db27b74] {gc-minor
+[1f1c38db27e1c] {gc-minor-walkroots
+[1f1c38db27fac] gc-minor-walkroots}
+minor collect, total memory used: 6966232
+number of pinned objects: 0
+total size of surviving objects: 12176
+time taken: 0.000013
+[1f1c38db2e550] gc-minor}
+[1f1c38dc517d4] {gc-minor
+[1f1c38dc51f18] {gc-minor-walkroots
+[1f1c38dc521d4] gc-minor-walkroots}
+minor collect, total memory used: 6979272
+number of pinned objects: 0
+total size of surviving objects: 13040
+time taken: 0.000026
+[1f1c38dc5e1dc] gc-minor}
+[1f1c38dd7631c] {gc-minor
+[1f1c38dd765d8] {gc-minor-walkroots
+[1f1c38dd7677c] gc-minor-walkroots}
+minor collect, total memory used: 6993176
+number of pinned objects: 0
+total size of surviving objects: 13904
+time taken: 0.000028
+[1f1c38dd83e7c] gc-minor}
+[1f1c38dea28a8] {gc-minor
+[1f1c38dea2fd8] {gc-minor-walkroots
+[1f1c38dea3280] gc-minor-walkroots}
+minor collect, total memory used: 7007944
+number of pinned objects: 0
+total size of surviving objects: 14768
+time taken: 0.000025
+[1f1c38deaf594] gc-minor}
+[1f1c38dfcf564] {gc-minor
+[1f1c38dfcf80c] {gc-minor-walkroots
+[1f1c38dfcf99c] gc-minor-walkroots}
+minor collect, total memory used: 7022192
+number of pinned objects: 0
+total size of surviving objects: 14248
+time taken: 0.000030
+[1f1c38dfde7a8] gc-minor}
+[1f1c38e11598c] {gc-minor
+[1f1c38e115e78] {gc-minor-walkroots
+[1f1c38e116058] gc-minor-walkroots}
+minor collect, total memory used: 7035752
+number of pinned objects: 0
+total size of surviving objects: 13560
+time taken: 0.000023
+[1f1c38e121764] gc-minor}
+[1f1c38e296568] {gc-minor
+[1f1c38e29742c] {gc-minor-walkroots
+[1f1c38e29783c] gc-minor-walkroots}
+minor collect, total memory used: 7048608
+number of pinned objects: 0
+total size of surviving objects: 12856
+time taken: 0.000043
+[1f1c38e2ac0ac] gc-minor}
+[1f1c38e3d32f0] {gc-minor
+[1f1c38e3d35c0] {gc-minor-walkroots
+[1f1c38e3d373c] gc-minor-walkroots}
+minor collect, total memory used: 7060736
+number of pinned objects: 0
+total size of surviving objects: 12128
+time taken: 0.000061
+[1f1c38e3f1598] gc-minor}
+[1f1c38e53b624] {gc-minor
+[1f1c38e53c09c] {gc-minor-walkroots
+[1f1c38e53c510] gc-minor-walkroots}
+minor collect, total memory used: 7072136
+number of pinned objects: 0
+total size of surviving objects: 11400
+time taken: 0.000053
+[1f1c38e5556f0] gc-minor}
+[1f1c38e670df0] {gc-minor
+[1f1c38e67114c] {gc-minor-walkroots
+[1f1c38e6713a4] gc-minor-walkroots}
+minor collect, total memory used: 7082808
+number of pinned objects: 0
+total size of surviving objects: 10672
+time taken: 0.000017
+[1f1c38e6791e4] gc-minor}
+[1f1c38e7a3268] {gc-minor
+[1f1c38e7a363c] {gc-minor-walkroots
+[1f1c38e7a37e0] gc-minor-walkroots}
+minor collect, total memory used: 7092752
+number of pinned objects: 0
+total size of surviving objects: 9944
+time taken: 0.000030
+[1f1c38e7b1e6c] gc-minor}
+[1f1c38e8c5e20] {gc-minor
+[1f1c38e8c60a0] {gc-minor-walkroots
+[1f1c38e8c6208] gc-minor-walkroots}
+minor collect, total memory used: 7101968
+number of pinned objects: 0
+total size of surviving objects: 9216
+time taken: 0.000014
+[1f1c38e8cd314] gc-minor}
+[1f1c38e9e80c8] {gc-minor
+[1f1c38e9e87f8] {gc-minor-walkroots
+[1f1c38e9e8a78] gc-minor-walkroots}
+minor collect, total memory used: 7110456
+number of pinned objects: 0
+total size of surviving objects: 8488
+time taken: 0.000031
+[1f1c38e9f7154] gc-minor}
+[1f1c38eb0fd34] {gc-minor
+[1f1c38eb10004] {gc-minor-walkroots
+[1f1c38eb101d0] gc-minor-walkroots}
+minor collect, total memory used: 7118216
+number of pinned objects: 0
+total size of surviving objects: 7760
+time taken: 0.000008
+[1f1c38eb13f9c] gc-minor}
+[1f1c38ec23860] {gc-minor
+[1f1c38ec23aa4] {gc-minor-walkroots
+[1f1c38ec23c0c] gc-minor-walkroots}
+minor collect, total memory used: 7125248
+number of pinned objects: 0
+total size of surviving objects: 7032
+time taken: 0.000016
+[1f1c38ec2b95c] gc-minor}
+[1f1c38ed49c80] {gc-minor
+[1f1c38ed4a388] {gc-minor-walkroots
+[1f1c38ed4a630] gc-minor-walkroots}
+minor collect, total memory used: 7131552
+number of pinned objects: 0
+total size of surviving objects: 6304
+time taken: 0.000019
+[1f1c38ed535c8] gc-minor}
+[1f1c38ee61d0c] {gc-minor
+[1f1c38ee61f78] {gc-minor-walkroots
+[1f1c38ee620e0] gc-minor-walkroots}
+minor collect, total memory used: 7137128
+number of pinned objects: 0
+total size of surviving objects: 5576
+time taken: 0.000011
+[1f1c38ee67630] gc-minor}
+[1f1c38ef7babc] {gc-minor
+[1f1c38ef7bcd8] {gc-minor-walkroots
+[1f1c38ef7be54] gc-minor-walkroots}
+minor collect, total memory used: 7141976
+number of pinned objects: 0
+total size of surviving objects: 4848
+time taken: 0.000016
+[1f1c38ef83fa0] gc-minor}
+[1f1c38f0904c0] {gc-minor
+[1f1c38f090718] {gc-minor-walkroots
+[1f1c38f09086c] gc-minor-walkroots}
+minor collect, total memory used: 7142072
+number of pinned objects: 0
+total size of surviving objects: 96
+time taken: 0.000004
+[1f1c38f0923b0] gc-minor}
+[1f1c38f1a5784] {gc-minor
+[1f1c38f1a5e3c] {gc-minor-walkroots
+[1f1c38f1a60bc] gc-minor-walkroots}
+minor collect, total memory used: 7143016
+number of pinned objects: 0
+total size of surviving objects: 944
+time taken: 0.000008
+[1f1c38f1a98ac] gc-minor}
+[1f1c38f2bf78c] {gc-minor
+[1f1c38f2bfa0c] {gc-minor-walkroots
+[1f1c38f2bfb38] gc-minor-walkroots}
+minor collect, total memory used: 7144824
+number of pinned objects: 0
+total size of surviving objects: 1808
+time taken: 0.000004
+[1f1c38f2c1e74] gc-minor}
+[1f1c38f3cc2b0] {gc-minor
+[1f1c38f3cc508] {gc-minor-walkroots
+[1f1c38f3cc634] gc-minor-walkroots}
+minor collect, total memory used: 7147496
+number of pinned objects: 0
+total size of surviving objects: 2672
+time taken: 0.000005
+[1f1c38f3ce8d0] gc-minor}
+[1f1c38f4e97d8] {gc-minor
+[1f1c38f4e9e90] {gc-minor-walkroots
+[1f1c38f4ea0fc] gc-minor-walkroots}
+minor collect, total memory used: 7151032
+number of pinned objects: 0
+total size of surviving objects: 3536
+time taken: 0.000015
+[1f1c38f4f11f4] gc-minor}
+[1f1c38f5fa280] {gc-minor
+[1f1c38f5fa500] {gc-minor-walkroots
+[1f1c38f5fa67c] gc-minor-walkroots}
+minor collect, total memory used: 7155432
+number of pinned objects: 0
+total size of surviving objects: 4400
+time taken: 0.000012
+[1f1c38f5fff8c] gc-minor}
+[1f1c38f70e310] {gc-minor
+[1f1c38f70e590] {gc-minor-walkroots
+[1f1c38f70e6f8] gc-minor-walkroots}
+minor collect, total memory used: 7160696
+number of pinned objects: 0
+total size of surviving objects: 5264
+time taken: 0.000014
+[1f1c38f714e90] gc-minor}
+[1f1c38f81c16c] {gc-minor
+[1f1c38f81c39c] {gc-minor-walkroots
+[1f1c38f81c504] gc-minor-walkroots}
+minor collect, total memory used: 7166824
+number of pinned objects: 0
+total size of surviving objects: 6128
+time taken: 0.000013
+[1f1c38f822cec] gc-minor}
+[1f1c38f930558] {gc-minor
+[1f1c38f930bfc] {gc-minor-walkroots
+[1f1c38f930e7c] gc-minor-walkroots}
+minor collect, total memory used: 7173816
+number of pinned objects: 0
+total size of surviving objects: 6992
+time taken: 0.000018
+[1f1c38f939464] gc-minor}
+[1f1c38fa3ebfc] {gc-minor
+[1f1c38fa3ee68] {gc-minor-walkroots
+[1f1c38fa3eff8] gc-minor-walkroots}
+minor collect, total memory used: 7181672
+number of pinned objects: 0
+total size of surviving objects: 7856
+time taken: 0.000033
+[1f1c38fa4ed7c] gc-minor}
+[1f1c38fb53600] {gc-minor
+[1f1c38fb53880] {gc-minor-walkroots
+[1f1c38fb539d4] gc-minor-walkroots}
+minor collect, total memory used: 7190392
+number of pinned objects: 0
+total size of surviving objects: 8720
+time taken: 0.000010
+[1f1c38fb58b3c] gc-minor}
+[1f1c38fc64148] {gc-minor
+[1f1c38fc647d8] {gc-minor-walkroots
+[1f1c38fc64a58] gc-minor-walkroots}
+minor collect, total memory used: 7199976
+number of pinned objects: 0
+total size of surviving objects: 9584
+time taken: 0.000021
+[1f1c38fc6eecc] gc-minor}
+[1f1c38fd71f04] {gc-minor
+[1f1c38fd7215c] {gc-minor-walkroots
+[1f1c38fd722c4] gc-minor-walkroots}
+minor collect, total memory used: 7210424
+number of pinned objects: 0
+total size of surviving objects: 10448
+time taken: 0.000016
+[1f1c38fd7a0b4] gc-minor}
+[1f1c38fe82bdc] {gc-minor
+[1f1c38fe82e48] {gc-minor-walkroots
+[1f1c38fe82fc4] gc-minor-walkroots}
+minor collect, total memory used: 7221736
+number of pinned objects: 0
+total size of surviving objects: 11312
+time taken: 0.000018
+[1f1c38fe8bd18] gc-minor}
+[1f1c38ff8d3ec] {gc-minor
+[1f1c38ff8d630] {gc-minor-walkroots
+[1f1c38ff8d798] gc-minor-walkroots}
+minor collect, total memory used: 7233912
+number of pinned objects: 0
+total size of surviving objects: 12176
+time taken: 0.000019
+[1f1c38ff96ed8] gc-minor}
+[1f1c3900d699c] {gc-minor
+[1f1c3900d7540] {gc-minor-walkroots
+[1f1c3900d77ac] gc-minor-walkroots}
+minor collect, total memory used: 7246952
+number of pinned objects: 0
+total size of surviving objects: 13040
+time taken: 0.000032
+[1f1c3900e68b0] gc-minor}
+[1f1c3901f9fb8] {gc-minor
+[1f1c3901fa2c4] {gc-minor-walkroots
+[1f1c3901fa418] gc-minor-walkroots}
+minor collect, total memory used: 7260856
+number of pinned objects: 0
+total size of surviving objects: 13904
+time taken: 0.000017
+[1f1c3902029c4] gc-minor}
+[1f1c3903262ec] {gc-minor
+[1f1c390326594] {gc-minor-walkroots
+[1f1c3903266fc] gc-minor-walkroots}
+minor collect, total memory used: 7275624
+number of pinned objects: 0
+total size of surviving objects: 14768
+time taken: 0.000024
+[1f1c390332268] gc-minor}
+[1f1c39044d148] {gc-minor
+[1f1c39044d83c] {gc-minor-walkroots
+[1f1c39044da94] gc-minor-walkroots}
+minor collect, total memory used: 7289872
+number of pinned objects: 0
+total size of surviving objects: 14248
+time taken: 0.000030
+[1f1c39045c24c] gc-minor}
+[1f1c39056e540] {gc-minor
+[1f1c39056ec0c] {gc-minor-walkroots
+[1f1c39056ee8c] gc-minor-walkroots}
+minor collect, total memory used: 7303432
+number of pinned objects: 0
+total size of surviving objects: 13560
+time taken: 0.000026
+[1f1c39057b8bc] gc-minor}
+[1f1c3906997d0] {gc-minor
+[1f1c390699cd0] {gc-minor-walkroots
+[1f1c390699e38] gc-minor-walkroots}
+minor collect, total memory used: 7316288
+number of pinned objects: 0
+total size of surviving objects: 12856
+time taken: 0.000040
+[1f1c3906adab4] gc-minor}
+[1f1c3907dad10] {gc-minor
+[1f1c3907db454] {gc-minor-walkroots
+[1f1c3907db6e8] gc-minor-walkroots}
+minor collect, total memory used: 7328416
+number of pinned objects: 0
+total size of surviving objects: 12128
+time taken: 0.000025
+[1f1c3907e7718] gc-minor}
+[1f1c3908f1a50] {gc-minor
+[1f1c3908f1cd0] {gc-minor-walkroots
+[1f1c3908f1e74] gc-minor-walkroots}
+minor collect, total memory used: 7339816
+number of pinned objects: 0
+total size of surviving objects: 11400
+time taken: 0.000016
+[1f1c3908f93e0] gc-minor}
+[1f1c390a018f0] {gc-minor
+[1f1c390a01b48] {gc-minor-walkroots
+[1f1c390a01c9c] gc-minor-walkroots}
+minor collect, total memory used: 7350488
+number of pinned objects: 0
+total size of surviving objects: 10672
+time taken: 0.000025
+[1f1c390a0dec0] gc-minor}
+[1f1c390b1866c] {gc-minor
+[1f1c390b1893c] {gc-minor-walkroots
+[1f1c390b18ab8] gc-minor-walkroots}
+minor collect, total memory used: 7360432
+number of pinned objects: 0
+total size of surviving objects: 9944
+time taken: 0.000015
+[1f1c390b20114] gc-minor}
+[1f1c390c30bf8] {gc-minor
+[1f1c390c31288] {gc-minor-walkroots
+[1f1c390c31508] gc-minor-walkroots}
+minor collect, total memory used: 7369648
+number of pinned objects: 0
+total size of surviving objects: 9216
+time taken: 0.000022
+[1f1c390c3c1b0] gc-minor}
+[1f1c390d46970] {gc-minor
+[1f1c390d47028] {gc-minor-walkroots
+[1f1c390d472a8] gc-minor-walkroots}
+minor collect, total memory used: 7378136
+number of pinned objects: 0
+total size of surviving objects: 8488
+time taken: 0.000016
+[1f1c390d4f070] gc-minor}
+[1f1c390e5bb44] {gc-minor
+[1f1c390e5bdb0] {gc-minor-walkroots
+[1f1c390e5bf18] gc-minor-walkroots}
+minor collect, total memory used: 7385896
+number of pinned objects: 0
+total size of surviving objects: 7760
+time taken: 0.000019
+[1f1c390e64e9c] gc-minor}
+[1f1c390f6ffd0] {gc-minor
+[1f1c390f70688] {gc-minor-walkroots
+[1f1c390f708f4] gc-minor-walkroots}
+minor collect, total memory used: 7392928
+number of pinned objects: 0
+total size of surviving objects: 7032
+time taken: 0.000018
+[1f1c390f793b4] gc-minor}
+[1f1c39107b9d8] {gc-minor
+[1f1c39107bc30] {gc-minor-walkroots
+[1f1c39107bd98] gc-minor-walkroots}
+minor collect, total memory used: 7399232
+number of pinned objects: 0
+total size of surviving objects: 6304
+time taken: 0.000010
+[1f1c391080bb8] gc-minor}
+[1f1c3911820fc] {gc-minor
+[1f1c391182354] {gc-minor-walkroots
+[1f1c3911824a8] gc-minor-walkroots}
+minor collect, total memory used: 7404808
+number of pinned objects: 0
+total size of surviving objects: 5576
+time taken: 0.000022
+[1f1c39118d18c] gc-minor}
+[1f1c39128d640] {gc-minor
+[1f1c39128d884] {gc-minor-walkroots
+[1f1c39128d9d8] gc-minor-walkroots}
+minor collect, total memory used: 7409656
+number of pinned objects: 0
+total size of surviving objects: 4848
+time taken: 0.000010
+[1f1c391292118] gc-minor}
+[1f1c391399c28] {gc-minor
+[1f1c39139a2a4] {gc-minor-walkroots
+[1f1c39139a510] gc-minor-walkroots}
+minor collect, total memory used: 7409752
+number of pinned objects: 0
+total size of surviving objects: 96
+time taken: 0.000007
+[1f1c39139d88c] gc-minor}
+[1f1c39149bc5c] {gc-minor
+[1f1c39149bec8] {gc-minor-walkroots
+[1f1c39149bff4] gc-minor-walkroots}
+minor collect, total memory used: 7410696
+number of pinned objects: 0
+total size of surviving objects: 944
+time taken: 0.000004
+[1f1c39149de6c] gc-minor}
+[1f1c3915b03b8] {gc-minor
+[1f1c3915b0b4c] {gc-minor-walkroots
+[1f1c3915b0f34] gc-minor-walkroots}
+minor collect, total memory used: 7412504
+number of pinned objects: 0
+total size of surviving objects: 1808
+time taken: 0.000020
+[1f1c3915ba3cc] gc-minor}
+[1f1c3916b8d28] {gc-minor
+[1f1c3916b8f80] {gc-minor-walkroots
+[1f1c3916b90e8] gc-minor-walkroots}
+minor collect, total memory used: 7415176
+number of pinned objects: 0
+total size of surviving objects: 2672
+time taken: 0.000005
+[1f1c3916bb35c] gc-minor}
+[1f1c3917bfac8] {gc-minor
+[1f1c3917c0158] {gc-minor-walkroots
+[1f1c3917c03c4] gc-minor-walkroots}
+minor collect, total memory used: 7418712
+number of pinned objects: 0
+total size of surviving objects: 3536
+time taken: 0.000008
+[1f1c3917c40dc] gc-minor}
+[1f1c3918c2060] {gc-minor
+[1f1c3918c22b8] {gc-minor-walkroots
+[1f1c3918c240c] gc-minor-walkroots}
+minor collect, total memory used: 7423112
+number of pinned objects: 0
+total size of surviving objects: 4400
+time taken: 0.000015
+[1f1c3918c9950] gc-minor}
+[1f1c3919c749c] {gc-minor
+[1f1c3919c76cc] {gc-minor-walkroots
+[1f1c3919c780c] gc-minor-walkroots}
+minor collect, total memory used: 7428376
+number of pinned objects: 0
+total size of surviving objects: 5264
+time taken: 0.000005
+[1f1c3919ca160] gc-minor}
+[1f1c391acd698] {gc-minor
+[1f1c391acdd00] {gc-minor-walkroots
+[1f1c391acdf58] gc-minor-walkroots}
+minor collect, total memory used: 7434504
+number of pinned objects: 0
+total size of surviving objects: 6128
+time taken: 0.000017
+[1f1c391ad5e24] gc-minor}
+[1f1c391bd296c] {gc-minor
+[1f1c391bd2bc4] {gc-minor-walkroots
+[1f1c391bd2d18] gc-minor-walkroots}
+minor collect, total memory used: 7441496
+number of pinned objects: 0
+total size of surviving objects: 6992
+time taken: 0.000012
+[1f1c391bd8844] gc-minor}
+[1f1c391cd30c8] {gc-minor
+[1f1c391cd3320] {gc-minor-walkroots
+[1f1c391cd344c] gc-minor-walkroots}
+minor collect, total memory used: 7449352
+number of pinned objects: 0
+total size of surviving objects: 7856
+time taken: 0.000012
+[1f1c391cd9130] gc-minor}
+[1f1c391defb78] {gc-minor
+[1f1c391df0258] {gc-minor-walkroots
+[1f1c391df04ec] gc-minor-walkroots}
+minor collect, total memory used: 7458072
+number of pinned objects: 0
+total size of surviving objects: 8720
+time taken: 0.000019
+[1f1c391df968c] gc-minor}
+[1f1c391efc28c] {gc-minor
+[1f1c391efc930] {gc-minor-walkroots
+[1f1c391efcb9c] gc-minor-walkroots}
+minor collect, total memory used: 7467656
+number of pinned objects: 0
+total size of surviving objects: 9584
+time taken: 0.000024
+[1f1c391f08488] gc-minor}
+[1f1c3920040f8] {gc-minor
+[1f1c392004350] {gc-minor-walkroots
+[1f1c3920044cc] gc-minor-walkroots}
+minor collect, total memory used: 7478104
+number of pinned objects: 0
+total size of surviving objects: 10448
+time taken: 0.000017
+[1f1c39200c410] gc-minor}
+[1f1c392141f4c] {gc-minor
+[1f1c39214267c] {gc-minor-walkroots
+[1f1c3921428d4] gc-minor-walkroots}
+minor collect, total memory used: 7489416
+number of pinned objects: 0
+total size of surviving objects: 11312
+time taken: 0.000030
+[1f1c3921511a4] gc-minor}
+[1f1c39226e3e8] {gc-minor
+[1f1c39226eadc] {gc-minor-walkroots
+[1f1c39226ee9c] gc-minor-walkroots}
+minor collect, total memory used: 7501592
+number of pinned objects: 0
+total size of surviving objects: 12176
+time taken: 0.000022
+[1f1c392278c58] gc-minor}
+[1f1c39237bdd0] {gc-minor
+[1f1c39237c028] {gc-minor-walkroots
+[1f1c39237c17c] gc-minor-walkroots}
+minor collect, total memory used: 7514632
+number of pinned objects: 0
+total size of surviving objects: 13040
+time taken: 0.000020
+[1f1c392385c54] gc-minor}
+[1f1c3924fe360] {gc-minor
+[1f1c3924ff2ec] {gc-minor-walkroots
+[1f1c3924ff7b0] gc-minor-walkroots}
+minor collect, total memory used: 7528536
+number of pinned objects: 0
+total size of surviving objects: 13904
+time taken: 0.000063
+[1f1c39251d0a8] gc-minor}
+[1f1c392639180] {gc-minor
+[1f1c3926398c4] {gc-minor-walkroots
+[1f1c392639b80] gc-minor-walkroots}
+minor collect, total memory used: 7543304
+number of pinned objects: 0
+total size of surviving objects: 14768
+time taken: 0.000025
+[1f1c39264564c] gc-minor}
+[1f1c392756e3c] {gc-minor
+[1f1c3927574f4] {gc-minor-walkroots
+[1f1c392757760] gc-minor-walkroots}
+minor collect, total memory used: 7557552
+number of pinned objects: 0
+total size of surviving objects: 14248
+time taken: 0.000047
+[1f1c39276df60] gc-minor}
+[1f1c392875d7c] {gc-minor
+[1f1c392876010] {gc-minor-walkroots
+[1f1c3928761c8] gc-minor-walkroots}
+minor collect, total memory used: 7571112
+number of pinned objects: 0
+total size of surviving objects: 13560
+time taken: 0.000025
+[1f1c392882040] gc-minor}
+[1f1c392985514] {gc-minor
+[1f1c39298576c] {gc-minor-walkroots
+[1f1c3929858c0] gc-minor-walkroots}
+minor collect, total memory used: 7583968
+number of pinned objects: 0
+total size of surviving objects: 12856
+time taken: 0.000042
+[1f1c39299a1f8] gc-minor}
+[1f1c392aa75dc] {gc-minor
+[1f1c392aa7c94] {gc-minor-walkroots
+[1f1c392aa7f00] gc-minor-walkroots}
+minor collect, total memory used: 7596096
+number of pinned objects: 0
+total size of surviving objects: 12128
+time taken: 0.000018
+[1f1c392ab08bc] gc-minor}
+[1f1c392bb878c] {gc-minor
+[1f1c392bb8a5c] {gc-minor-walkroots
+[1f1c392bb8bb0] gc-minor-walkroots}
+minor collect, total memory used: 7607496
+number of pinned objects: 0
+total size of surviving objects: 11400
+time taken: 0.000020
+[1f1c392bc2660] gc-minor}
+[1f1c392cccbb4] {gc-minor
+[1f1c392cccde4] {gc-minor-walkroots
+[1f1c392cccf60] gc-minor-walkroots}
+minor collect, total memory used: 7618168
+number of pinned objects: 0
+total size of surviving objects: 10672
+time taken: 0.000024
+[1f1c392cd8d9c] gc-minor}
+[1f1c392dde78c] {gc-minor
+[1f1c392dde9bc] {gc-minor-walkroots
+[1f1c392ddeb10] gc-minor-walkroots}
+minor collect, total memory used: 7628112
+number of pinned objects: 0
+total size of surviving objects: 9944
+time taken: 0.000011
+[1f1c392de41dc] gc-minor}
+[1f1c392ef2e48] {gc-minor
+[1f1c392ef34d8] {gc-minor-walkroots
+[1f1c392ef3730] gc-minor-walkroots}
+minor collect, total memory used: 7637328
+number of pinned objects: 0
+total size of surviving objects: 9216
+time taken: 0.000025
+[1f1c392eff670] gc-minor}
+[1f1c393001974] {gc-minor
+[1f1c393001bcc] {gc-minor-walkroots
+[1f1c393001d5c] gc-minor-walkroots}
+minor collect, total memory used: 7645816
+number of pinned objects: 0
+total size of surviving objects: 8488
+time taken: 0.000014
+[1f1c3930085a8] gc-minor}
+[1f1c393109128] {gc-minor
+[1f1c393109358] {gc-minor-walkroots
+[1f1c3931094ac] gc-minor-walkroots}
+minor collect, total memory used: 7653576
+number of pinned objects: 0
+total size of surviving objects: 7760
+time taken: 0.000012
+[1f1c39310f794] gc-minor}
+[1f1c393216f48] {gc-minor
+[1f1c3932175c4] {gc-minor-walkroots
+[1f1c39321781c] gc-minor-walkroots}
+minor collect, total memory used: 7660608
+number of pinned objects: 0
+total size of surviving objects: 7032
+time taken: 0.000018
+[1f1c393220444] gc-minor}
+[1f1c39332090c] {gc-minor
+[1f1c393320ba0] {gc-minor-walkroots
+[1f1c393320d08] gc-minor-walkroots}
+minor collect, total memory used: 7666912
+number of pinned objects: 0
+total size of surviving objects: 6304
+time taken: 0.000010
+[1f1c393325ad8] gc-minor}
+[1f1c39342a168] {gc-minor
+[1f1c39342a35c] {gc-minor-walkroots
+[1f1c39342a4c4] gc-minor-walkroots}
+minor collect, total memory used: 7672488
+number of pinned objects: 0
+total size of surviving objects: 5576
+time taken: 0.000017
+[1f1c393432ed0] gc-minor}
+[1f1c39353092c] {gc-minor
+[1f1c393530b70] {gc-minor-walkroots
+[1f1c393530cc4] gc-minor-walkroots}
+minor collect, total memory used: 7677336
+number of pinned objects: 0
+total size of surviving objects: 4848
+time taken: 0.000009
+[1f1c3935351fc] gc-minor}
+[1f1c39363d838] {gc-minor
+[1f1c39363dea0] {gc-minor-walkroots
+[1f1c39363e0f8] gc-minor-walkroots}
+minor collect, total memory used: 7677432
+number of pinned objects: 0
+total size of surviving objects: 96
+time taken: 0.000006
+[1f1c3936411f4] gc-minor}
+[1f1c3937464f0] {gc-minor
+[1f1c393746b80] {gc-minor-walkroots
+[1f1c393746dd8] gc-minor-walkroots}
+minor collect, total memory used: 7678376
+number of pinned objects: 0
+total size of surviving objects: 944
+time taken: 0.000012
+[1f1c39374c83c] gc-minor}
+[1f1c39384953c] {gc-minor
+[1f1c3938497bc] {gc-minor-walkroots
+[1f1c393849938] gc-minor-walkroots}
+minor collect, total memory used: 7680184
+number of pinned objects: 0
+total size of surviving objects: 1808
+time taken: 0.000004
+[1f1c39384b8a0] gc-minor}
+[1f1c39394dff0] {gc-minor
+[1f1c39394e248] {gc-minor-walkroots
+[1f1c39394e374] gc-minor-walkroots}
+minor collect, total memory used: 7682856
+number of pinned objects: 0
+total size of surviving objects: 2672
+time taken: 0.000008
+[1f1c3939523d4] gc-minor}
+[1f1c393a539b8] {gc-minor
+[1f1c393a5400c] {gc-minor-walkroots
+[1f1c393a54264] gc-minor-walkroots}
+minor collect, total memory used: 7686392
+number of pinned objects: 0
+total size of surviving objects: 3536
+time taken: 0.000009
+[1f1c393a57f04] gc-minor}
+[1f1c393b51838] {gc-minor
+[1f1c393b51a90] {gc-minor-walkroots
+[1f1c393b51bd0] gc-minor-walkroots}
+minor collect, total memory used: 7690792
+number of pinned objects: 0
+total size of surviving objects: 4400
+time taken: 0.000013
+[1f1c393b57c9c] gc-minor}
+[1f1c393c59604] {gc-minor
+[1f1c393c5980c] {gc-minor-walkroots
+[1f1c393c59960] gc-minor-walkroots}
+minor collect, total memory used: 7696056
+number of pinned objects: 0
+total size of surviving objects: 5264
+time taken: 0.000018
+[1f1c393c62664] gc-minor}
+[1f1c393d5c470] {gc-minor
+[1f1c393d5c68c] {gc-minor-walkroots
+[1f1c393d5c7e0] gc-minor-walkroots}
+minor collect, total memory used: 7702184
+number of pinned objects: 0
+total size of surviving objects: 6128
+time taken: 0.000009
+[1f1c393d60e58] gc-minor}
+[1f1c393e60ba0] {gc-minor
+[1f1c393e61208] {gc-minor-walkroots
+[1f1c393e61460] gc-minor-walkroots}
+minor collect, total memory used: 7709176
+number of pinned objects: 0
+total size of surviving objects: 6992
+time taken: 0.000014
+[1f1c393e68080] gc-minor}
+[1f1c393f60f28] {gc-minor
+[1f1c393f61194] {gc-minor-walkroots
+[1f1c393f612fc] gc-minor-walkroots}
+minor collect, total memory used: 7717032
+number of pinned objects: 0
+total size of surviving objects: 7856
+time taken: 0.000013
+[1f1c393f6701c] gc-minor}
+[1f1c3940664b8] {gc-minor
+[1f1c394066b0c] {gc-minor-walkroots
+[1f1c394066d8c] gc-minor-walkroots}
+minor collect, total memory used: 7725752
+number of pinned objects: 0
+total size of surviving objects: 8720
+time taken: 0.000018
+[1f1c39406f428] gc-minor}
+[1f1c3941aecf8] {gc-minor
+[1f1c3941af554] {gc-minor-walkroots
+[1f1c3941af7ac] gc-minor-walkroots}
+minor collect, total memory used: 7735336
+number of pinned objects: 0
+total size of surviving objects: 9584
+time taken: 0.000028
+[1f1c3941bd190] gc-minor}
+[1f1c3942e3484] {gc-minor
+[1f1c3942e39c0] {gc-minor-walkroots
+[1f1c3942e3bdc] gc-minor-walkroots}
+minor collect, total memory used: 7745784
+number of pinned objects: 0
+total size of surviving objects: 10448
+time taken: 0.000028
+[1f1c3942f0c60] gc-minor}
+[1f1c394407bbc] {gc-minor
+[1f1c394407dd8] {gc-minor-walkroots
+[1f1c394407f18] gc-minor-walkroots}
+minor collect, total memory used: 7757096
+number of pinned objects: 0
+total size of surviving objects: 11312
+time taken: 0.000023
+[1f1c394413138] gc-minor}
+[1f1c39451c020] {gc-minor
+[1f1c39451c250] {gc-minor-walkroots
+[1f1c39451c3cc] gc-minor-walkroots}
+minor collect, total memory used: 7769272
+number of pinned objects: 0
+total size of surviving objects: 12176
+time taken: 0.000047
+[1f1c394533950] gc-minor}
+[1f1c39463be10] {gc-minor
+[1f1c39463c2e8] {gc-minor-walkroots
+[1f1c39463c554] gc-minor-walkroots}
+minor collect, total memory used: 7782312
+number of pinned objects: 0
+total size of surviving objects: 13040
+time taken: 0.000020
+[1f1c39464599c] gc-minor}
+[1f1c39476c898] {gc-minor
+[1f1c39476ccf8] {gc-minor-walkroots
+[1f1c39476cec4] gc-minor-walkroots}
+minor collect, total memory used: 7796216
+number of pinned objects: 0
+total size of surviving objects: 13904
+time taken: 0.000023
+[1f1c394777f2c] gc-minor}
+[1f1c394883ee8] {gc-minor
+[1f1c3948845dc] {gc-minor-walkroots
+[1f1c394884924] gc-minor-walkroots}
+minor collect, total memory used: 7810984
+number of pinned objects: 0
+total size of surviving objects: 14768
+time taken: 0.000033
+[1f1c394894360] gc-minor}
+[1f1c3949aaab0] {gc-minor
+[1f1c3949ab168] {gc-minor-walkroots
+[1f1c3949ab3e8] gc-minor-walkroots}
+minor collect, total memory used: 7825232
+number of pinned objects: 0
+total size of surviving objects: 14248
+time taken: 0.000029
+[1f1c3949b8ed0] gc-minor}
+[1f1c394acca4c] {gc-minor
+[1f1c394accccc] {gc-minor-walkroots
+[1f1c394acce48] gc-minor-walkroots}
+minor collect, total memory used: 7838792
+number of pinned objects: 0
+total size of surviving objects: 13560
+time taken: 0.000027
+[1f1c394ad9f6c] gc-minor}
+[1f1c394bdacb8] {gc-minor
+[1f1c394bdaee8] {gc-minor-walkroots
+[1f1c394bdb050] gc-minor-walkroots}
+minor collect, total memory used: 7851648
+number of pinned objects: 0
+total size of surviving objects: 12856
+time taken: 0.000020
+[1f1c394be49c0] gc-minor}
+[1f1c394cf30f0] {gc-minor
+[1f1c394cf37a8] {gc-minor-walkroots
+[1f1c394cf3a28] gc-minor-walkroots}
+minor collect, total memory used: 7863776
+number of pinned objects: 0
+total size of surviving objects: 12128
+time taken: 0.000018
+[1f1c394cfc240] gc-minor}
+[1f1c394dfcdd4] {gc-minor
+[1f1c394dfd068] {gc-minor-walkroots
+[1f1c394dfd1a8] gc-minor-walkroots}
+minor collect, total memory used: 7875176
+number of pinned objects: 0
+total size of surviving objects: 11400
+time taken: 0.000023
+[1f1c394e08120] gc-minor}
+[1f1c394f0c7b0] {gc-minor
+[1f1c394f0c9e0] {gc-minor-walkroots
+[1f1c394f0cb34] gc-minor-walkroots}
+minor collect, total memory used: 7885848
+number of pinned objects: 0
+total size of surviving objects: 10672
+time taken: 0.000016
+[1f1c394f14a28] gc-minor}
+[1f1c395012dd0] {gc-minor
+[1f1c395013000] {gc-minor-walkroots
+[1f1c395013168] gc-minor-walkroots}
+minor collect, total memory used: 7895792
+number of pinned objects: 0
+total size of surviving objects: 9944
+time taken: 0.000013
+[1f1c395019ab8] gc-minor}
+[1f1c395120524] {gc-minor
+[1f1c395120bb4] {gc-minor-walkroots
+[1f1c395120df8] gc-minor-walkroots}
+minor collect, total memory used: 7905008
+number of pinned objects: 0
+total size of surviving objects: 9216
+time taken: 0.000021
+[1f1c39512af10] gc-minor}
+[1f1c39522f708] {gc-minor
+[1f1c39522fd98] {gc-minor-walkroots
+[1f1c395230018] gc-minor-walkroots}
+minor collect, total memory used: 7913496
+number of pinned objects: 0
+total size of surviving objects: 8488
+time taken: 0.000019
+[1f1c395238a60] gc-minor}
+[1f1c39533e9dc] {gc-minor
+[1f1c39533ec48] {gc-minor-walkroots
+[1f1c39533edb0] gc-minor-walkroots}
+minor collect, total memory used: 7921256
+number of pinned objects: 0
+total size of surviving objects: 7760
+time taken: 0.000014
+[1f1c395345f34] gc-minor}
+[1f1c3954444f8] {gc-minor
+[1f1c395444750] {gc-minor-walkroots
+[1f1c3954448a4] gc-minor-walkroots}
+minor collect, total memory used: 7928288
+number of pinned objects: 0
+total size of surviving objects: 7032
+time taken: 0.000012
+[1f1c39544aa88] gc-minor}
+[1f1c39554f7a8] {gc-minor
+[1f1c39554fe24] {gc-minor-walkroots
+[1f1c39555007c] gc-minor-walkroots}
+minor collect, total memory used: 7934592
+number of pinned objects: 0
+total size of surviving objects: 6304
+time taken: 0.000021
+[1f1c39555a0a4] gc-minor}
+[1f1c39565b048] {gc-minor
+[1f1c39565b28c] {gc-minor-walkroots
+[1f1c39565b3f4] gc-minor-walkroots}
+minor collect, total memory used: 7940168
+number of pinned objects: 0
+total size of surviving objects: 5576
+time taken: 0.000014
+[1f1c395661b50] gc-minor}
+[1f1c39575f598] {gc-minor
+[1f1c39575f7c8] {gc-minor-walkroots
+[1f1c39575f930] gc-minor-walkroots}
+minor collect, total memory used: 7945016
+number of pinned objects: 0
+total size of surviving objects: 4848
+time taken: 0.000009
+[1f1c395763f80] gc-minor}
+[1f1c39586c33c] {gc-minor
+[1f1c39586c9e0] {gc-minor-walkroots
+[1f1c39586cc38] gc-minor-walkroots}
+minor collect, total memory used: 7945112
+number of pinned objects: 0
+total size of surviving objects: 96
+time taken: 0.000006
+[1f1c39586fd20] gc-minor}
+[1f1c39596c73c] {gc-minor
+[1f1c39596c994] {gc-minor-walkroots
+[1f1c39596cae8] gc-minor-walkroots}
+minor collect, total memory used: 7946056
+number of pinned objects: 0
+total size of surviving objects: 944
+time taken: 0.000004
+[1f1c39596e898] gc-minor}
+[1f1c395a7b984] {gc-minor
+[1f1c395a7bfec] {gc-minor-walkroots
+[1f1c395a7c2f8] gc-minor-walkroots}
+minor collect, total memory used: 7947864
+number of pinned objects: 0
+total size of surviving objects: 1808
+time taken: 0.000011
+[1f1c395a81528] gc-minor}
+[1f1c395b81860] {gc-minor
+[1f1c395b81ab8] {gc-minor-walkroots
+[1f1c395b81c34] gc-minor-walkroots}
+minor collect, total memory used: 7950536
+number of pinned objects: 0
+total size of surviving objects: 2672
+time taken: 0.000009
+[1f1c395b860cc] gc-minor}
+[1f1c395c8980c] {gc-minor
+[1f1c395c89e60] {gc-minor-walkroots
+[1f1c395c8a0b8] gc-minor-walkroots}
+minor collect, total memory used: 7954072
+number of pinned objects: 0
+total size of surviving objects: 3536
+time taken: 0.000016
+[1f1c395c91534] gc-minor}
+[1f1c395d8cb8c] {gc-minor
+[1f1c395d8cde4] {gc-minor-walkroots
+[1f1c395d8cf4c] gc-minor-walkroots}
+minor collect, total memory used: 7958472
+number of pinned objects: 0
+total size of surviving objects: 4400
+time taken: 0.000005
+[1f1c395d8f60c] gc-minor}
+[1f1c395e8a1ec] {gc-minor
+[1f1c395e8a408] {gc-minor-walkroots
+[1f1c395e8a534] gc-minor-walkroots}
+minor collect, total memory used: 7963736
+number of pinned objects: 0
+total size of surviving objects: 5264
+time taken: 0.000013
+[1f1c395e90d44] gc-minor}
+[1f1c395f8d1d4] {gc-minor
+[1f1c395f8d404] {gc-minor-walkroots
+[1f1c395f8d558] gc-minor-walkroots}
+minor collect, total memory used: 7969864
+number of pinned objects: 0
+total size of surviving objects: 6128
+time taken: 0.000006
+[1f1c395f90168] gc-minor}
+[1f1c3960dcd64] {gc-minor
+[1f1c3960dd430] {gc-minor-walkroots
+[1f1c3960dd6ec] gc-minor-walkroots}
+minor collect, total memory used: 7976856
+number of pinned objects: 0
+total size of surviving objects: 6992
+time taken: 0.000027
+[1f1c3960ea5b8] gc-minor}
+[1f1c396214ed4] {gc-minor
+[1f1c3962155c8] {gc-minor-walkroots
+[1f1c396215870] gc-minor-walkroots}
+minor collect, total memory used: 7984712
+number of pinned objects: 0
+total size of surviving objects: 7856
+time taken: 0.000028
+[1f1c396222fd4] gc-minor}
+[1f1c396323ba4] {gc-minor
+[1f1c396323de8] {gc-minor-walkroots
+[1f1c396323f50] gc-minor-walkroots}
+minor collect, total memory used: 7993432
+number of pinned objects: 0
+total size of surviving objects: 8720
+time taken: 0.000020
+[1f1c39632dca8] gc-minor}
+[1f1c3964c4148] {gc-minor
+[1f1c3964c5840] {gc-minor-walkroots
+[1f1c3964c5e44] gc-minor-walkroots}
+minor collect, total memory used: 8003016
+number of pinned objects: 0
+total size of surviving objects: 9584
+time taken: 0.000041
+[1f1c3964d8e40] gc-minor}
+[1f1c39662e3d0] {gc-minor
+[1f1c39662ed30] {gc-minor-walkroots
+[1f1c39662f0dc] gc-minor-walkroots}
+minor collect, total memory used: 8013464
+number of pinned objects: 0
+total size of surviving objects: 10448
+time taken: 0.000026
+[1f1c39663b2b0] gc-minor}
+[1f1c39674ac28] {gc-minor
+[1f1c39674b358] {gc-minor-walkroots
+[1f1c39674b628] gc-minor-walkroots}
+minor collect, total memory used: 8024776
+number of pinned objects: 0
+total size of surviving objects: 11312
+time taken: 0.000021
+[1f1c3967551f0] gc-minor}
+[1f1c39685823c] {gc-minor
+[1f1c396858570] {gc-minor-walkroots
+[1f1c39685873c] gc-minor-walkroots}
+minor collect, total memory used: 8036952
+number of pinned objects: 0
+total size of surviving objects: 12176
+time taken: 0.000021
+[1f1c396862764] gc-minor}
+[1f1c3969711c8] {gc-minor
+[1f1c39697140c] {gc-minor-walkroots
+[1f1c3969715c4] gc-minor-walkroots}
+minor collect, total memory used: 8049992
+number of pinned objects: 0
+total size of surviving objects: 13040
+time taken: 0.000035
+[1f1c3969828ec] gc-minor}
+[1f1c396a8b2e8] {gc-minor
+[1f1c396a8b9f0] {gc-minor-walkroots
+[1f1c396a8bc84] gc-minor-walkroots}
+minor collect, total memory used: 8063896
+number of pinned objects: 0
+total size of surviving objects: 13904
+time taken: 0.000028
+[1f1c396a98cb8] gc-minor}
+[1f1c396b99cfc] {gc-minor
+[1f1c396b99f7c] {gc-minor-walkroots
+[1f1c396b9a0d0] gc-minor-walkroots}
+minor collect, total memory used: 8078664
+number of pinned objects: 0
+total size of surviving objects: 14768
+time taken: 0.000039
+[1f1c396bad234] gc-minor}
+[1f1c396cb4024] {gc-minor
+[1f1c396cb46dc] {gc-minor-walkroots
+[1f1c396cb4934] gc-minor-walkroots}
+minor collect, total memory used: 8092912
+number of pinned objects: 0
+total size of surviving objects: 14248
+time taken: 0.000021
+[1f1c396cbeab0] gc-minor}
+[1f1c396dc3690] {gc-minor
+[1f1c396dc3938] {gc-minor-walkroots
+[1f1c396dc3aa0] gc-minor-walkroots}
+minor collect, total memory used: 8106472
+number of pinned objects: 0
+total size of surviving objects: 13560
+time taken: 0.000024
+[1f1c396dcf648] gc-minor}
+[1f1c396eda59c] {gc-minor
+[1f1c396edac2c] {gc-minor-walkroots
+[1f1c396edae70] gc-minor-walkroots}
+minor collect, total memory used: 8119328
+number of pinned objects: 0
+total size of surviving objects: 12856
+time taken: 0.000024
+[1f1c396ee6298] gc-minor}
+[1f1c396ffa0a8] {gc-minor
+[1f1c396ffa850] {gc-minor-walkroots
+[1f1c396ffaae4] gc-minor-walkroots}
+minor collect, total memory used: 8131456
+number of pinned objects: 0
+total size of surviving objects: 12128
+time taken: 0.000021
+[1f1c3970045d0] gc-minor}
+[1f1c397109d90] {gc-minor
+[1f1c39710a038] {gc-minor-walkroots
+[1f1c39710a1dc] gc-minor-walkroots}
+minor collect, total memory used: 8142856
+number of pinned objects: 0
+total size of surviving objects: 11400
+time taken: 0.000023
+[1f1c39711599c] gc-minor}
+[1f1c39721a658] {gc-minor
+[1f1c39721acfc] {gc-minor-walkroots
+[1f1c39721af68] gc-minor-walkroots}
+minor collect, total memory used: 8153528
+number of pinned objects: 0
+total size of surviving objects: 10672
+time taken: 0.000019
+[1f1c3972244b4] gc-minor}
+[1f1c3973217f4] {gc-minor
+[1f1c397321a60] {gc-minor-walkroots
+[1f1c397321bc8] gc-minor-walkroots}
+minor collect, total memory used: 8163472
+number of pinned objects: 0
+total size of surviving objects: 9944
+time taken: 0.000016
+[1f1c397329760] gc-minor}
+[1f1c3974261f4] {gc-minor
+[1f1c397426410] {gc-minor-walkroots
+[1f1c39742658c] gc-minor-walkroots}
+minor collect, total memory used: 8172688
+number of pinned objects: 0
+total size of surviving objects: 9216
+time taken: 0.000020
+[1f1c397430050] gc-minor}
+[1f1c39752cb0c] {gc-minor
+[1f1c39752cd3c] {gc-minor-walkroots
+[1f1c39752ce7c] gc-minor-walkroots}
+minor collect, total memory used: 8181176
+number of pinned objects: 0
+total size of surviving objects: 8488
+time taken: 0.000013
+[1f1c39753354c] gc-minor}
+[1f1c39763c4d4] {gc-minor
+[1f1c39763cb3c] {gc-minor-walkroots
+[1f1c39763cd80] gc-minor-walkroots}
+minor collect, total memory used: 8188936
+number of pinned objects: 0
+total size of surviving objects: 7760
+time taken: 0.000016
+[1f1c397644198] gc-minor}
+[1f1c397740420] {gc-minor
+[1f1c397740664] {gc-minor-walkroots
+[1f1c3977407b8] gc-minor-walkroots}
+minor collect, total memory used: 8195968
+number of pinned objects: 0
+total size of surviving objects: 7032
+time taken: 0.000012
+[1f1c397746820] gc-minor}
+[1f1c397844a74] {gc-minor
+[1f1c397844cb8] {gc-minor-walkroots
+[1f1c397844df8] gc-minor-walkroots}
+minor collect, total memory used: 8202272
+number of pinned objects: 0
+total size of surviving objects: 6304
+time taken: 0.000010
+[1f1c397849c68] gc-minor}
+[1f1c39794c534] {gc-minor
+[1f1c39794c750] {gc-minor-walkroots
+[1f1c39794c8cc] gc-minor-walkroots}
+minor collect, total memory used: 8207848
+number of pinned objects: 0
+total size of surviving objects: 5576
+time taken: 0.000017
+[1f1c397954dd8] gc-minor}
+[1f1c397a58d38] {gc-minor
+[1f1c397a593dc] {gc-minor-walkroots
+[1f1c397a59634] gc-minor-walkroots}
+minor collect, total memory used: 8212696
+number of pinned objects: 0
+total size of surviving objects: 4848
+time taken: 0.000020
+[1f1c397a629b4] gc-minor}
+[1f1c397b5d3c8] {gc-minor
+[1f1c397b5d60c] {gc-minor-walkroots
+[1f1c397b5d774] gc-minor-walkroots}
+minor collect, total memory used: 8212792
+number of pinned objects: 0
+total size of surviving objects: 96
+time taken: 0.000003
+[1f1c397b5f2e0] gc-minor}
+[1f1c397c58a98] {gc-minor
+[1f1c397c58cb4] {gc-minor-walkroots
+[1f1c397c58dcc] gc-minor-walkroots}
+minor collect, total memory used: 8213736
+number of pinned objects: 0
+total size of surviving objects: 944
+time taken: 0.000003
+[1f1c397c5aa28] gc-minor}
+[1f1c397d549d8] {gc-minor
+[1f1c397d54bf4] {gc-minor-walkroots
+[1f1c397d54d20] gc-minor-walkroots}
+minor collect, total memory used: 8215544
+number of pinned objects: 0
+total size of surviving objects: 1808
+time taken: 0.000004
+[1f1c397d56b70] gc-minor}
+[1f1c397e5bb24] {gc-minor
+[1f1c397e5c1a0] {gc-minor-walkroots
+[1f1c397e5c3f8] gc-minor-walkroots}
+minor collect, total memory used: 8218216
+number of pinned objects: 0
+total size of surviving objects: 2672
+time taken: 0.000015
+[1f1c397e63658] gc-minor}
+[1f1c397f67a04] {gc-minor
+[1f1c397f67c98] {gc-minor-walkroots
+[1f1c397f67dec] gc-minor-walkroots}
+minor collect, total memory used: 8221752
+number of pinned objects: 0
+total size of surviving objects: 3536
+time taken: 0.000010
+[1f1c397f6cba8] gc-minor}
+[1f1c398084e00] {gc-minor
+[1f1c398085530] {gc-minor-walkroots
+[1f1c398085774] gc-minor-walkroots}
+minor collect, total memory used: 8226152
+number of pinned objects: 0
+total size of surviving objects: 4400
+time taken: 0.000027
+[1f1c398092500] gc-minor}
+[1f1c3982445d8] {gc-minor
+[1f1c398245a00] {gc-minor-walkroots
+[1f1c3982461d0] gc-minor-walkroots}
+minor collect, total memory used: 8231416
+number of pinned objects: 0
+total size of surviving objects: 5264
+time taken: 0.000034
+[1f1c39825566c] gc-minor}
+[1f1c3984133c8] {gc-minor
+[1f1c39841478c] {gc-minor-walkroots
+[1f1c398415024] gc-minor-walkroots}
+minor collect, total memory used: 8237544
+number of pinned objects: 0
+total size of surviving objects: 6128
+time taken: 0.000049
+[1f1c39842b914] gc-minor}
+[1f1c398540584] {gc-minor
+[1f1c398540804] {gc-minor-walkroots
+[1f1c3985409f8] gc-minor-walkroots}
+minor collect, total memory used: 8244536
+number of pinned objects: 0
+total size of surviving objects: 6992
+time taken: 0.000013
+[1f1c3985470b4] gc-minor}
+[1f1c3986520a8] {gc-minor
+[1f1c398652314] {gc-minor-walkroots
+[1f1c3986524a4] gc-minor-walkroots}
+minor collect, total memory used: 8252392
+number of pinned objects: 0
+total size of surviving objects: 7856
+time taken: 0.000017
+[1f1c39865a334] gc-minor}
+[1f1c39877bf24] {gc-minor
+[1f1c39877c85c] {gc-minor-walkroots
+[1f1c39877cb68] gc-minor-walkroots}
+minor collect, total memory used: 8261112
+number of pinned objects: 0
+total size of surviving objects: 8720
+time taken: 0.000023
+[1f1c398787964] gc-minor}
+[1f1c3988aa490] {gc-minor
+[1f1c3988aab70] {gc-minor-walkroots
+[1f1c3988aaddc] gc-minor-walkroots}
+minor collect, total memory used: 8270696
+number of pinned objects: 0
+total size of surviving objects: 9584
+time taken: 0.000029
+[1f1c3988b8a68] gc-minor}
+[1f1c3989c4948] {gc-minor
+[1f1c3989c5028] {gc-minor-walkroots
+[1f1c3989c52a8] gc-minor-walkroots}
+minor collect, total memory used: 8281144
+number of pinned objects: 0
+total size of surviving objects: 10448
+time taken: 0.000023
+[1f1c3989cfe10] gc-minor}
+[1f1c398ad439c] {gc-minor
+[1f1c398ad4608] {gc-minor-walkroots
+[1f1c398ad47d4] gc-minor-walkroots}
+minor collect, total memory used: 8292456
+number of pinned objects: 0
+total size of surviving objects: 11312
+time taken: 0.000025
+[1f1c398ae0638] gc-minor}
+[1f1c398beb578] {gc-minor
+[1f1c398bebc30] {gc-minor-walkroots
+[1f1c398bebeb0] gc-minor-walkroots}
+minor collect, total memory used: 8304632
+number of pinned objects: 0
+total size of surviving objects: 12176
+time taken: 0.000029
+[1f1c398bfa190] gc-minor}
+[1f1c398cfe500] {gc-minor
+[1f1c398cfe76c] {gc-minor-walkroots
+[1f1c398cfe8e8] gc-minor-walkroots}
+minor collect, total memory used: 8317672
+number of pinned objects: 0
+total size of surviving objects: 13040
+time taken: 0.000015
+[1f1c398d05f44] gc-minor}
+[1f1c398e09c38] {gc-minor
+[1f1c398e09e54] {gc-minor-walkroots
+[1f1c398e09fbc] gc-minor-walkroots}
+minor collect, total memory used: 8331576
+number of pinned objects: 0
+total size of surviving objects: 13904
+time taken: 0.000021
+[1f1c398e13c88] gc-minor}
+[1f1c398f1c0e4] {gc-minor
+[1f1c398f1c300] {gc-minor-walkroots
+[1f1c398f1c454] gc-minor-walkroots}
+minor collect, total memory used: 8346344
+number of pinned objects: 0
+total size of surviving objects: 14768
+time taken: 0.000018
+[1f1c398f25068] gc-minor}
+[1f1c399036344] {gc-minor
+[1f1c399036a10] {gc-minor-walkroots
+[1f1c399036c90] gc-minor-walkroots}
+minor collect, total memory used: 8360592
+number of pinned objects: 0
+total size of surviving objects: 14248
+time taken: 0.000031
+[1f1c399045ab0] gc-minor}
+[1f1c3991528e0] {gc-minor
+[1f1c399152b38] {gc-minor-walkroots
+[1f1c399152c8c] gc-minor-walkroots}
+minor collect, total memory used: 8374152
+number of pinned objects: 0
+total size of surviving objects: 13560
+time taken: 0.000031
+[1f1c399161ef8] gc-minor}
+[1f1c399277b08] {gc-minor
+[1f1c3992781fc] {gc-minor-walkroots
+[1f1c399278468] gc-minor-walkroots}
+minor collect, total memory used: 8387008
+number of pinned objects: 0
+total size of surviving objects: 12856
+time taken: 0.000023
+[1f1c3992836b0] gc-minor}
+[1f1c39938d4c0] {gc-minor
+[1f1c39938dd1c] {gc-minor-walkroots
+[1f1c39938df88] gc-minor-walkroots}
+minor collect, total memory used: 8399136
+number of pinned objects: 0
+total size of surviving objects: 12128
+time taken: 0.000026
+[1f1c39939a1fc] gc-minor}
+[1f1c39949af5c] {gc-minor
+[1f1c39949b1b4] {gc-minor-walkroots
+[1f1c39949b344] gc-minor-walkroots}
+minor collect, total memory used: 8410536
+number of pinned objects: 0
+total size of surviving objects: 11400
+time taken: 0.000021
+[1f1c3994a563c] gc-minor}
+[1f1c3995a5758] {gc-minor
+[1f1c3995a5974] {gc-minor-walkroots
+[1f1c3995a5af0] gc-minor-walkroots}
+minor collect, total memory used: 8421208
+number of pinned objects: 0
+total size of surviving objects: 10672
+time taken: 0.000014
+[1f1c3995ac7b0] gc-minor}
+[1f1c3996b1f34] {gc-minor
+[1f1c3996b25d8] {gc-minor-walkroots
+[1f1c3996b2844] gc-minor-walkroots}
+minor collect, total memory used: 8431152
+number of pinned objects: 0
+total size of surviving objects: 9944
+time taken: 0.000019
+[1f1c3996bb958] gc-minor}
+[1f1c3997c8ff8] {gc-minor
+[1f1c3997c969c] {gc-minor-walkroots
+[1f1c3997c98e0] gc-minor-walkroots}
+minor collect, total memory used: 8440368
+number of pinned objects: 0
+total size of surviving objects: 9216
+time taken: 0.000023
+[1f1c3997d47a4] gc-minor}
+[1f1c3998d6db4] {gc-minor
+[1f1c3998d700c] {gc-minor-walkroots
+[1f1c3998d7188] gc-minor-walkroots}
+minor collect, total memory used: 8448856
+number of pinned objects: 0
+total size of surviving objects: 8488
+time taken: 0.000018
+[1f1c3998dfcfc] gc-minor}
+[1f1c3999de518] {gc-minor
+[1f1c3999de75c] {gc-minor-walkroots
+[1f1c3999de89c] gc-minor-walkroots}
+minor collect, total memory used: 8456616
+number of pinned objects: 0
+total size of surviving objects: 7760
+time taken: 0.000007
+[1f1c3999e2104] gc-minor}
+[1f1c399adfe08] {gc-minor
+[1f1c399ae0024] {gc-minor-walkroots
+[1f1c399ae013c] gc-minor-walkroots}
+minor collect, total memory used: 8463648
+number of pinned objects: 0
+total size of surviving objects: 7032
+time taken: 0.000019
+[1f1c399ae9174] gc-minor}
+[1f1c399bee9e8] {gc-minor
+[1f1c399bef078] {gc-minor-walkroots
+[1f1c399bef2e4] gc-minor-walkroots}
+minor collect, total memory used: 8469952
+number of pinned objects: 0
+total size of surviving objects: 6304
+time taken: 0.000015
+[1f1c399bf63b4] gc-minor}
+[1f1c399cf3ba4] {gc-minor
+[1f1c399cf3dd4] {gc-minor-walkroots
+[1f1c399cf3f28] gc-minor-walkroots}
+minor collect, total memory used: 8475528
+number of pinned objects: 0
+total size of surviving objects: 5576
+time taken: 0.000014
+[1f1c399cfa83c] gc-minor}
+[1f1c399df7b04] {gc-minor
+[1f1c399df7d34] {gc-minor-walkroots
+[1f1c399df7e74] gc-minor-walkroots}
+minor collect, total memory used: 8480376
+number of pinned objects: 0
+total size of surviving objects: 4848
+time taken: 0.000011
+[1f1c399dfdaf4] gc-minor}
+[1f1c399f0b428] {gc-minor
+[1f1c399f0bb30] {gc-minor-walkroots
+[1f1c399f0bd9c] gc-minor-walkroots}
+minor collect, total memory used: 8480472
+number of pinned objects: 0
+total size of surviving objects: 96
+time taken: 0.000011
+[1f1c399f10dec] gc-minor}
+[1f1c39a01f4a4] {gc-minor
+[1f1c39a01f8b4] {gc-minor-walkroots
+[1f1c39a01f9e0] gc-minor-walkroots}
+minor collect, total memory used: 8481416
+number of pinned objects: 0
+total size of surviving objects: 944
+time taken: 0.000005
+[1f1c39a021bb4] gc-minor}
+[1f1c39a129f5c] {gc-minor
+[1f1c39a12a18c] {gc-minor-walkroots
+[1f1c39a12a2e0] gc-minor-walkroots}
+minor collect, total memory used: 8483224
+number of pinned objects: 0
+total size of surviving objects: 1808
+time taken: 0.000005
+[1f1c39a12c644] gc-minor}
+[1f1c39a23cd7c] {gc-minor
+[1f1c39a23cf98] {gc-minor-walkroots
+[1f1c39a23d0c4] gc-minor-walkroots}
+minor collect, total memory used: 8485896
+number of pinned objects: 0
+total size of surviving objects: 2672
+time taken: 0.000016
+[1f1c39a244c5c] gc-minor}
+[1f1c39a359e44] {gc-minor
+[1f1c39a35a54c] {gc-minor-walkroots
+[1f1c39a35a7b8] gc-minor-walkroots}
+minor collect, total memory used: 8489432
+number of pinned objects: 0
+total size of surviving objects: 3536
+time taken: 0.000014
+[1f1c39a36143c] gc-minor}
+[1f1c39a471a20] {gc-minor
+[1f1c39a4720d8] {gc-minor-walkroots
+[1f1c39a4724ac] gc-minor-walkroots}
+minor collect, total memory used: 8493832
+number of pinned objects: 0
+total size of surviving objects: 4400
+time taken: 0.000009
+[1f1c39a476804] gc-minor}
+[1f1c39a585f9c] {gc-minor
+[1f1c39a5861f4] {gc-minor-walkroots
+[1f1c39a586334] gc-minor-walkroots}
+minor collect, total memory used: 8499096
+number of pinned objects: 0
+total size of surviving objects: 5264
+time taken: 0.000015
+[1f1c39a58ddb4] gc-minor}
+[1f1c39a6c20cc] {gc-minor
+[1f1c39a6c29f0] {gc-minor-walkroots
+[1f1c39a6c2dd8] gc-minor-walkroots}
+minor collect, total memory used: 8505224
+number of pinned objects: 0
+total size of surviving objects: 6128
+time taken: 0.000031
+[1f1c39a6d12fc] gc-minor}
+[1f1c39a7db9b8] {gc-minor
+[1f1c39a7dbc74] {gc-minor-walkroots
+[1f1c39a7dbe04] gc-minor-walkroots}
+minor collect, total memory used: 8512216
+number of pinned objects: 0
+total size of surviving objects: 6992
+time taken: 0.000011
+[1f1c39a7e0cb0] gc-minor}
+[1f1c39a8e65c4] {gc-minor
+[1f1c39a8e6808] {gc-minor-walkroots
+[1f1c39a8e6970] gc-minor-walkroots}
+minor collect, total memory used: 8520072
+number of pinned objects: 0
+total size of surviving objects: 7856
+time taken: 0.000021
+[1f1c39a8f090c] gc-minor}
+[1f1c39a9f47b8] {gc-minor
+[1f1c39a9f4a24] {gc-minor-walkroots
+[1f1c39a9f4b78] gc-minor-walkroots}
+minor collect, total memory used: 8528792
+number of pinned objects: 0
+total size of surviving objects: 8720
+time taken: 0.000010
+[1f1c39a9f9fec] gc-minor}
+[1f1c39ab054e0] {gc-minor
+[1f1c39ab05bac] {gc-minor-walkroots
+[1f1c39ab05e40] gc-minor-walkroots}
+minor collect, total memory used: 8538376
+number of pinned objects: 0
+total size of surviving objects: 9584
+time taken: 0.000019
+[1f1c39ab0ee78] gc-minor}
+[1f1c39ac12630] {gc-minor
+[1f1c39ac12874] {gc-minor-walkroots
+[1f1c39ac129f0] gc-minor-walkroots}
+minor collect, total memory used: 8548824
+number of pinned objects: 0
+total size of surviving objects: 10448
+time taken: 0.000026
+[1f1c39ac1f484] gc-minor}
+[1f1c39ad237f4] {gc-minor
+[1f1c39ad23a24] {gc-minor-walkroots
+[1f1c39ad23b64] gc-minor-walkroots}
+minor collect, total memory used: 8560136
+number of pinned objects: 0
+total size of surviving objects: 11312
+time taken: 0.000012
+[1f1c39ad297a8] gc-minor}
+[1f1c39ae407b8] {gc-minor
+[1f1c39ae40e5c] {gc-minor-walkroots
+[1f1c39ae410dc] gc-minor-walkroots}
+minor collect, total memory used: 8572312
+number of pinned objects: 0
+total size of surviving objects: 12176
+time taken: 0.000030
+[1f1c39ae4f380] gc-minor}
+[1f1c39af51ef4] {gc-minor
+[1f1c39af5214c] {gc-minor-walkroots
+[1f1c39af522a0] gc-minor-walkroots}
+minor collect, total memory used: 8585352
+number of pinned objects: 0
+total size of surviving objects: 13040
+time taken: 0.000015
+[1f1c39af5962c] gc-minor}
+[1f1c39b05b728] {gc-minor
+[1f1c39b05b96c] {gc-minor-walkroots
+[1f1c39b05bac0] gc-minor-walkroots}
+minor collect, total memory used: 8599256
+number of pinned objects: 0
+total size of surviving objects: 13904
+time taken: 0.000023
+[1f1c39b066fec] gc-minor}
+[1f1c39b16edb8] {gc-minor
+[1f1c39b16f484] {gc-minor-walkroots
+[1f1c39b16f704] gc-minor-walkroots}
+minor collect, total memory used: 8614024
+number of pinned objects: 0
+total size of surviving objects: 14768
+time taken: 0.000041
+[1f1c39b1836c8] gc-minor}
+[1f1c39b28d6b8] {gc-minor
+[1f1c39b28dd48] {gc-minor-walkroots
+[1f1c39b28dfa0] gc-minor-walkroots}
+minor collect, total memory used: 8628272
+number of pinned objects: 0
+total size of surviving objects: 14248
+time taken: 0.000023
+[1f1c39b2993b4] gc-minor}
+[1f1c39b39937c] {gc-minor
+[1f1c39b3995c0] {gc-minor-walkroots
+[1f1c39b399728] gc-minor-walkroots}
+minor collect, total memory used: 8641832
+number of pinned objects: 0
+total size of surviving objects: 13560
+time taken: 0.000024
+[1f1c39b3a4f38] gc-minor}
+[1f1c39b4a9280] {gc-minor
+[1f1c39b4a94ec] {gc-minor-walkroots
+[1f1c39b4a9654] gc-minor-walkroots}
+minor collect, total memory used: 8654688
+number of pinned objects: 0
+total size of surviving objects: 12856
+time taken: 0.000017
+[1f1c39b4b1b24] gc-minor}
+[1f1c39b5d9e0c] {gc-minor
+[1f1c39b5da488] {gc-minor-walkroots
+[1f1c39b5da6e0] gc-minor-walkroots}
+minor collect, total memory used: 8666816
+number of pinned objects: 0
+total size of surviving objects: 12128
+time taken: 0.000027
+[1f1c39b5e7084] gc-minor}
+[1f1c39b6e853c] {gc-minor
+[1f1c39b6e87bc] {gc-minor-walkroots
+[1f1c39b6e8924] gc-minor-walkroots}
+minor collect, total memory used: 8678216
+number of pinned objects: 0
+total size of surviving objects: 11400
+time taken: 0.000015
+[1f1c39b6ef6d4] gc-minor}
+[1f1c39b7eecb0] {gc-minor
+[1f1c39b7eef08] {gc-minor-walkroots
+[1f1c39b7ef048] gc-minor-walkroots}
+minor collect, total memory used: 8688888
+number of pinned objects: 0
+total size of surviving objects: 10672
+time taken: 0.000018
+[1f1c39b7f7f90] gc-minor}
+[1f1c39b8f64c8] {gc-minor
+[1f1c39b8f670c] {gc-minor-walkroots
+[1f1c39b8f6838] gc-minor-walkroots}
+minor collect, total memory used: 8698832
+number of pinned objects: 0
+total size of surviving objects: 9944
+time taken: 0.000018
+[1f1c39b8feefc] gc-minor}
+[1f1c39ba051ac] {gc-minor
+[1f1c39ba05828] {gc-minor-walkroots
+[1f1c39ba05a80] gc-minor-walkroots}
+minor collect, total memory used: 8708048
+number of pinned objects: 0
+total size of surviving objects: 9216
+time taken: 0.000020
+[1f1c39ba0ebd0] gc-minor}
+[1f1c39bb0d7d4] {gc-minor
+[1f1c39bb0da40] {gc-minor-walkroots
+[1f1c39bb0db80] gc-minor-walkroots}
+minor collect, total memory used: 8716536
+number of pinned objects: 0
+total size of surviving objects: 8488
+time taken: 0.000013
+[1f1c39bb1423c] gc-minor}
+[1f1c39bc11c20] {gc-minor
+[1f1c39bc11e50] {gc-minor-walkroots
+[1f1c39bc11fa4] gc-minor-walkroots}
+minor collect, total memory used: 8724296
+number of pinned objects: 0
+total size of surviving objects: 7760
+time taken: 0.000012
+[1f1c39bc18098] gc-minor}
+[1f1c39bd1aa7c] {gc-minor
+[1f1c39bd1b134] {gc-minor-walkroots
+[1f1c39bd1b378] gc-minor-walkroots}
+minor collect, total memory used: 8731328
+number of pinned objects: 0
+total size of surviving objects: 7032
+time taken: 0.000031
+[1f1c39bd2a044] gc-minor}
+[1f1c39be30538] {gc-minor
+[1f1c39be30bdc] {gc-minor-walkroots
+[1f1c39be30e98] gc-minor-walkroots}
+minor collect, total memory used: 8737632
+number of pinned objects: 0
+total size of surviving objects: 6304
+time taken: 0.000016
+[1f1c39be380bc] gc-minor}
+[1f1c39bf4741c] {gc-minor
+[1f1c39bf47688] {gc-minor-walkroots
+[1f1c39bf477c8] gc-minor-walkroots}
+minor collect, total memory used: 8743208
+number of pinned objects: 0
+total size of surviving objects: 5576
+time taken: 0.000022
+[1f1c39bf52330] gc-minor}
+[1f1c39c054f6c] {gc-minor
+[1f1c39c0559bc] {gc-minor-walkroots
+[1f1c39c0560ec] gc-minor-walkroots}
+minor collect, total memory used: 8748056
+number of pinned objects: 0
+total size of surviving objects: 4848
+time taken: 0.000022
+[1f1c39c060088] gc-minor}
+[1f1c39c171a1c] {gc-minor
+[1f1c39c1720fc] {gc-minor-walkroots
+[1f1c39c17237c] gc-minor-walkroots}
+minor collect, total memory used: 8748152
+number of pinned objects: 0
+total size of surviving objects: 96
+time taken: 0.000007
+[1f1c39c175ae0] gc-minor}
+[1f1c39c278320] {gc-minor
+[1f1c39c278578] {gc-minor-walkroots
+[1f1c39c2786f4] gc-minor-walkroots}
+minor collect, total memory used: 8749096
+number of pinned objects: 0
+total size of surviving objects: 944
+time taken: 0.000005
+[1f1c39c27a6c0] gc-minor}
+[1f1c39c3cdc0c] {gc-minor
+[1f1c39c3ceb70] {gc-minor-walkroots
+[1f1c39c3cef30] gc-minor-walkroots}
+minor collect, total memory used: 8750904
+number of pinned objects: 0
+total size of surviving objects: 1808
+time taken: 0.000017
+[1f1c39c3d6a50] gc-minor}
+[1f1c39c54dba4] {gc-minor
+[1f1c39c54e568] {gc-minor-walkroots
+[1f1c39c54e900] gc-minor-walkroots}
+minor collect, total memory used: 8753576
+number of pinned objects: 0
+total size of surviving objects: 2672
+time taken: 0.000024
+[1f1c39c5595d0] gc-minor}
+[1f1c39c674ed8] {gc-minor
+[1f1c39c6752c0] {gc-minor-walkroots
+[1f1c39c675428] gc-minor-walkroots}
+minor collect, total memory used: 8757112
+number of pinned objects: 0
+total size of surviving objects: 3536
+time taken: 0.000022
+[1f1c39c67ffcc] gc-minor}
+[1f1c39c791578] {gc-minor
+[1f1c39c7917f8] {gc-minor-walkroots
+[1f1c39c791988] gc-minor-walkroots}
+minor collect, total memory used: 8761512
+number of pinned objects: 0
+total size of surviving objects: 4400
+time taken: 0.000010
+[1f1c39c79658c] gc-minor}
+[1f1c39c8c7708] {gc-minor
+[1f1c39c8c7e60] {gc-minor-walkroots
+[1f1c39c8c8108] gc-minor-walkroots}
+minor collect, total memory used: 8766776
+number of pinned objects: 0
+total size of surviving objects: 5264
+time taken: 0.000019
+[1f1c39c8d0ec0] gc-minor}
+[1f1c39c9eb9e0] {gc-minor
+[1f1c39c9ec124] {gc-minor-walkroots
+[1f1c39c9ec3b8] gc-minor-walkroots}
+minor collect, total memory used: 8772904
+number of pinned objects: 0
+total size of surviving objects: 6128
+time taken: 0.000016
+[1f1c39c9f3aa0] gc-minor}
+[1f1c39cb06438] {gc-minor
+[1f1c39cb066cc] {gc-minor-walkroots
+[1f1c39cb06834] gc-minor-walkroots}
+minor collect, total memory used: 8779896
+number of pinned objects: 0
+total size of surviving objects: 6992
+time taken: 0.000014
+[1f1c39cb0d120] gc-minor}
+[1f1c39cc1f7ac] {gc-minor
+[1f1c39cc1fa04] {gc-minor-walkroots
+[1f1c39cc1fb58] gc-minor-walkroots}
+minor collect, total memory used: 8787752
+number of pinned objects: 0
+total size of surviving objects: 7856
+time taken: 0.000016
+[1f1c39cc27a60] gc-minor}
+[1f1c39cd496a0] {gc-minor
+[1f1c39cd49de4] {gc-minor-walkroots
+[1f1c39cd4a064] gc-minor-walkroots}
+minor collect, total memory used: 8796472
+number of pinned objects: 0
+total size of surviving objects: 8720
+time taken: 0.000031
+[1f1c39cd59078] gc-minor}
+[1f1c39ce6c230] {gc-minor
+[1f1c39ce6c4d8] {gc-minor-walkroots
+[1f1c39ce6c668] gc-minor-walkroots}
+minor collect, total memory used: 8806056
+number of pinned objects: 0
+total size of surviving objects: 9584
+time taken: 0.000015
+[1f1c39ce7374c] gc-minor}
+[1f1c39cf84ab4] {gc-minor
+[1f1c39cf84d34] {gc-minor-walkroots
+[1f1c39cf84e88] gc-minor-walkroots}
+minor collect, total memory used: 8816504
+number of pinned objects: 0
+total size of surviving objects: 10448
+time taken: 0.000023
+[1f1c39cf90670] gc-minor}
+[1f1c39d0aa254] {gc-minor
+[1f1c39d0aa920] {gc-minor-walkroots
+[1f1c39d0aaba0] gc-minor-walkroots}
+minor collect, total memory used: 8827816
+number of pinned objects: 0
+total size of surviving objects: 11312
+time taken: 0.000019
+[1f1c39d0b3674] gc-minor}
+[1f1c39d1c466c] {gc-minor
+[1f1c39d1c48ec] {gc-minor-walkroots
+[1f1c39d1c4a7c] gc-minor-walkroots}
+minor collect, total memory used: 8839992
+number of pinned objects: 0
+total size of surviving objects: 12176
+time taken: 0.000019
+[1f1c39d1cda3c] gc-minor}
+[1f1c39d2e4c18] {gc-minor
+[1f1c39d2e52f8] {gc-minor-walkroots
+[1f1c39d2e55c8] gc-minor-walkroots}
+minor collect, total memory used: 8853032
+number of pinned objects: 0
+total size of surviving objects: 13040
+time taken: 0.000026
+[1f1c39d2f2020] gc-minor}
+[1f1c39d40fc50] {gc-minor
+[1f1c39d40fed0] {gc-minor-walkroots
+[1f1c39d410060] gc-minor-walkroots}
+minor collect, total memory used: 8866936
+number of pinned objects: 0
+total size of surviving objects: 13904
+time taken: 0.000023
+[1f1c39d41b398] gc-minor}
+[1f1c39d533e60] {gc-minor
+[1f1c39d53457c] {gc-minor-walkroots
+[1f1c39d534810] gc-minor-walkroots}
+minor collect, total memory used: 8881704
+number of pinned objects: 0
+total size of surviving objects: 14768
+time taken: 0.000031
+[1f1c39d543950] gc-minor}
+[1f1c39d6576e8] {gc-minor
+[1f1c39d657954] {gc-minor-walkroots
+[1f1c39d657abc] gc-minor-walkroots}
+minor collect, total memory used: 8895952
+number of pinned objects: 0
+total size of surviving objects: 14248
+time taken: 0.000019
+[1f1c39d660f68] gc-minor}
+[1f1c39d76fdc8] {gc-minor
+[1f1c39d770034] {gc-minor-walkroots
+[1f1c39d770188] gc-minor-walkroots}
+minor collect, total memory used: 8909512
+number of pinned objects: 0
+total size of surviving objects: 13560
+time taken: 0.000019
+[1f1c39d779238] gc-minor}
+[1f1c39d896e54] {gc-minor
+[1f1c39d89755c] {gc-minor-walkroots
+[1f1c39d89782c] gc-minor-walkroots}
+minor collect, total memory used: 8922368
+number of pinned objects: 0
+total size of surviving objects: 12856
+time taken: 0.000029
+[1f1c39d8a556c] gc-minor}
+[1f1c39d9b2dc4] {gc-minor
+[1f1c39d9b3030] {gc-minor-walkroots
+[1f1c39d9b3184] gc-minor-walkroots}
+minor collect, total memory used: 8934496
+number of pinned objects: 0
+total size of surviving objects: 12128
+time taken: 0.000019
+[1f1c39d9bca7c] gc-minor}
+[1f1c39dac7ebc] {gc-minor
+[1f1c39dac8150] {gc-minor-walkroots
+[1f1c39dac82a4] gc-minor-walkroots}
+minor collect, total memory used: 8945896
+number of pinned objects: 0
+total size of surviving objects: 11400
+time taken: 0.000015
+[1f1c39dacf784] gc-minor}
+[1f1c39dbe1078] {gc-minor
+[1f1c39dbe12d0] {gc-minor-walkroots
+[1f1c39dbe1438] gc-minor-walkroots}
+minor collect, total memory used: 8956568
+number of pinned objects: 0
+total size of surviving objects: 10672
+time taken: 0.000024
+[1f1c39dbece3c] gc-minor}
+[1f1c39dcfff2c] {gc-minor
+[1f1c39dd005f8] {gc-minor-walkroots
+[1f1c39dd008b4] gc-minor-walkroots}
+minor collect, total memory used: 8966512
+number of pinned objects: 0
+total size of surviving objects: 9944
+time taken: 0.000017
+[1f1c39dd08cbc] gc-minor}
+[1f1c39de2292c] {gc-minor
+[1f1c39de23034] {gc-minor-walkroots
+[1f1c39de23304] gc-minor-walkroots}
+minor collect, total memory used: 8975728
+number of pinned objects: 0
+total size of surviving objects: 9216
+time taken: 0.000033
+[1f1c39de3304c] gc-minor}
+[1f1c39df4753c] {gc-minor
+[1f1c39df477e4] {gc-minor-walkroots
+[1f1c39df47924] gc-minor-walkroots}
+minor collect, total memory used: 8984216
+number of pinned objects: 0
+total size of surviving objects: 8488
+time taken: 0.000014
+[1f1c39df4e15c] gc-minor}
+[1f1c39e06ba08] {gc-minor
+[1f1c39e06c188] {gc-minor-walkroots
+[1f1c39e06c458] gc-minor-walkroots}
+minor collect, total memory used: 8991976
+number of pinned objects: 0
+total size of surviving objects: 7760
+time taken: 0.000040
+[1f1c39e07f800] gc-minor}
+[1f1c39e191aa4] {gc-minor
+[1f1c39e191cfc] {gc-minor-walkroots
+[1f1c39e191e78] gc-minor-walkroots}
+minor collect, total memory used: 8999008
+number of pinned objects: 0
+total size of surviving objects: 7032
+time taken: 0.000010
+[1f1c39e1971ac] gc-minor}
+[1f1c39e2bee18] {gc-minor
+[1f1c39e2bf50c] {gc-minor-walkroots
+[1f1c39e2bf78c] gc-minor-walkroots}
+minor collect, total memory used: 9005312
+number of pinned objects: 0
+total size of surviving objects: 6304
+time taken: 0.000011
+[1f1c39e2c4750] gc-minor}
+[1f1c39e3e6778] {gc-minor
+[1f1c39e3e6e6c] {gc-minor-walkroots
+[1f1c39e3e7114] gc-minor-walkroots}
+minor collect, total memory used: 9010888
+number of pinned objects: 0
+total size of surviving objects: 5576
+time taken: 0.000038
+[1f1c39e3f9058] gc-minor}
+[1f1c39e5174bc] {gc-minor
+[1f1c39e51778c] {gc-minor-walkroots
+[1f1c39e5178f4] gc-minor-walkroots}
+minor collect, total memory used: 9015736
+number of pinned objects: 0
+total size of surviving objects: 4848
+time taken: 0.000014
+[1f1c39e51e5c8] gc-minor}
+[1f1c39e653768] {gc-minor
+[1f1c39e653bb4] {gc-minor-walkroots
+[1f1c39e653de4] gc-minor-walkroots}
+minor collect, total memory used: 9015832
+number of pinned objects: 0
+total size of surviving objects: 96
+time taken: 0.000006
+[1f1c39e656c38] gc-minor}
+[1f1c39e76d694] {gc-minor
+[1f1c39e76d8ec] {gc-minor-walkroots
+[1f1c39e76da40] gc-minor-walkroots}
+minor collect, total memory used: 9016776
+number of pinned objects: 0
+total size of surviving objects: 944
+time taken: 0.000004
+[1f1c39e76fa34] gc-minor}
+[1f1c39e896ed0] {gc-minor
+[1f1c39e8975ec] {gc-minor-walkroots
+[1f1c39e8978d0] gc-minor-walkroots}
+minor collect, total memory used: 9018584
+number of pinned objects: 0
+total size of surviving objects: 1808
+time taken: 0.000017
+[1f1c39e89f878] gc-minor}
+[1f1c39e9b0d70] {gc-minor
+[1f1c39e9b0ff0] {gc-minor-walkroots
+[1f1c39e9b1144] gc-minor-walkroots}
+minor collect, total memory used: 9021256
+number of pinned objects: 0
+total size of surviving objects: 2672
+time taken: 0.000005
+[1f1c39e9b35e8] gc-minor}
+[1f1c39eac3b40] {gc-minor
+[1f1c39eac3dc0] {gc-minor-walkroots
+[1f1c39eac3f14] gc-minor-walkroots}
+minor collect, total memory used: 9024792
+number of pinned objects: 0
+total size of surviving objects: 3536
+time taken: 0.000019
+[1f1c39eacd0b4] gc-minor}
+[1f1c39ebed408] {gc-minor
+[1f1c39ebedb10] {gc-minor-walkroots
+[1f1c39ebeddf4] gc-minor-walkroots}
+minor collect, total memory used: 9029192
+number of pinned objects: 0
+total size of surviving objects: 4400
+time taken: 0.000026
+[1f1c39ebfa158] gc-minor}
+[1f1c39ed09878] {gc-minor
+[1f1c39ed09af8] {gc-minor-walkroots
+[1f1c39ed09c60] gc-minor-walkroots}
+minor collect, total memory used: 9034456
+number of pinned objects: 0
+total size of surviving objects: 5264
+time taken: 0.000013
+[1f1c39ed10088] gc-minor}
+[1f1c39ee1cc10] {gc-minor
+[1f1c39ee1ce68] {gc-minor-walkroots
+[1f1c39ee1cfbc] gc-minor-walkroots}
+minor collect, total memory used: 9040584
+number of pinned objects: 0
+total size of surviving objects: 6128
+time taken: 0.000010
+[1f1c39ee21b70] gc-minor}
+[1f1c39ef3672c] {gc-minor
+[1f1c39ef36df8] {gc-minor-walkroots
+[1f1c39ef3708c] gc-minor-walkroots}
+minor collect, total memory used: 9047576
+number of pinned objects: 0
+total size of surviving objects: 6992
+time taken: 0.000027
+[1f1c39ef43cec] gc-minor}
+[1f1c39f052688] {gc-minor
+[1f1c39f053b3c] {gc-minor-walkroots
+[1f1c39f054064] gc-minor-walkroots}
+minor collect, total memory used: 9055432
+number of pinned objects: 0
+total size of surviving objects: 7856
+time taken: 0.000021
+[1f1c39f05cd7c] gc-minor}
+[1f1c39f16816c] {gc-minor
+[1f1c39f168400] {gc-minor-walkroots
+[1f1c39f168568] gc-minor-walkroots}
+minor collect, total memory used: 9064152
+number of pinned objects: 0
+total size of surviving objects: 8720
+time taken: 0.000013
+[1f1c39f16ecd8] gc-minor}
+[1f1c39f27f460] {gc-minor
+[1f1c39f27fb68] {gc-minor-walkroots
+[1f1c39f27fdd4] gc-minor-walkroots}
+minor collect, total memory used: 9073736
+number of pinned objects: 0
+total size of surviving objects: 9584
+time taken: 0.000028
+[1f1c39f28d4c0] gc-minor}
+[1f1c39f3a3cc4] {gc-minor
+[1f1c39f3a43a4] {gc-minor-walkroots
+[1f1c39f3a45e8] gc-minor-walkroots}
+minor collect, total memory used: 9084184
+number of pinned objects: 0
+total size of surviving objects: 10448
+time taken: 0.000023
+[1f1c39f3af9fc] gc-minor}
+[1f1c39f4bd934] {gc-minor
+[1f1c39f4bdb8c] {gc-minor-walkroots
+[1f1c39f4bdd08] gc-minor-walkroots}
+minor collect, total memory used: 9095496
+number of pinned objects: 0
+total size of surviving objects: 11312
+time taken: 0.000018
+[1f1c39f4c66d8] gc-minor}
+[1f1c39f5ce990] {gc-minor
+[1f1c39f5cebe8] {gc-minor-walkroots
+[1f1c39f5ced28] gc-minor-walkroots}
+minor collect, total memory used: 9107672
+number of pinned objects: 0
+total size of surviving objects: 12176
+time taken: 0.000044
+[1f1c39f5e436c] gc-minor}
+[1f1c39f6f5134] {gc-minor
+[1f1c39f6f5828] {gc-minor-walkroots
+[1f1c39f6f5a80] gc-minor-walkroots}
+minor collect, total memory used: 9120712
+number of pinned objects: 0
+total size of surviving objects: 13040
+time taken: 0.000021
+[1f1c39f6ffbd4] gc-minor}
+[1f1c39f808b0c] {gc-minor
+[1f1c39f808d64] {gc-minor-walkroots
+[1f1c39f808ee0] gc-minor-walkroots}
+minor collect, total memory used: 9134616
+number of pinned objects: 0
+total size of surviving objects: 13904
+time taken: 0.000022
+[1f1c39f8133a4] gc-minor}
+[1f1c39f91a9a0] {gc-minor
+[1f1c39f91abf8] {gc-minor-walkroots
+[1f1c39f91ad38] gc-minor-walkroots}
+minor collect, total memory used: 9149384
+number of pinned objects: 0
+total size of surviving objects: 14768
+time taken: 0.000021
+[1f1c39f924e00] gc-minor}
+[1f1c39fa2eef4] {gc-minor
+[1f1c39fa2f14c] {gc-minor-walkroots
+[1f1c39fa2f2a0] gc-minor-walkroots}
+minor collect, total memory used: 9163632
+number of pinned objects: 0
+total size of surviving objects: 14248
+time taken: 0.000030
+[1f1c39fa3df94] gc-minor}
+[1f1c39fb509cc] {gc-minor
+[1f1c39fb510ac] {gc-minor-walkroots
+[1f1c39fb51354] gc-minor-walkroots}
+minor collect, total memory used: 9177192
+number of pinned objects: 0
+total size of surviving objects: 13560
+time taken: 0.000028
+[1f1c39fb5ecc0] gc-minor}
+[1f1c39fc648f4] {gc-minor
+[1f1c39fc64b4c] {gc-minor-walkroots
+[1f1c39fc64cb4] gc-minor-walkroots}
+minor collect, total memory used: 9190048
+number of pinned objects: 0
+total size of surviving objects: 12856
+time taken: 0.000027
+[1f1c39fc71e28] gc-minor}
+[1f1c39fd76828] {gc-minor
+[1f1c39fd76aa8] {gc-minor-walkroots
+[1f1c39fd76bfc] gc-minor-walkroots}
+minor collect, total memory used: 9202176
+number of pinned objects: 0
+total size of surviving objects: 12128
+time taken: 0.000016
+[1f1c39fd7e848] gc-minor}
+[1f1c39fea6248] {gc-minor
+[1f1c39fea7f58] {gc-minor-walkroots
+[1f1c39fea8610] gc-minor-walkroots}
+minor collect, total memory used: 9213576
+number of pinned objects: 0
+total size of surviving objects: 11400
+time taken: 0.000047
+[1f1c39febd3bc] gc-minor}
+[1f1c39ffc77a8] {gc-minor
+[1f1c39ffc7af0] {gc-minor-walkroots
+[1f1c39ffc7c80] gc-minor-walkroots}
+minor collect, total memory used: 9224248
+number of pinned objects: 0
+total size of surviving objects: 10672
+time taken: 0.000016
+[1f1c39ffcf854] gc-minor}
+[1f1c3a00df8d4] {gc-minor
+[1f1c3a00dfb54] {gc-minor-walkroots
+[1f1c3a00dfca8] gc-minor-walkroots}
+minor collect, total memory used: 9234192
+number of pinned objects: 0
+total size of surviving objects: 9944
+time taken: 0.000016
+[1f1c3a00e79a8] gc-minor}
+[1f1c3a01fbc40] {gc-minor
+[1f1c3a01fbe84] {gc-minor-walkroots
+[1f1c3a01fbfd8] gc-minor-walkroots}
+minor collect, total memory used: 9243408
+number of pinned objects: 0
+total size of surviving objects: 9216
+time taken: 0.000030
+[1f1c3a020a72c] gc-minor}
+[1f1c3a0394a70] {gc-minor
+[1f1c3a0395f24] {gc-minor-walkroots
+[1f1c3a0396820] gc-minor-walkroots}
+minor collect, total memory used: 9251896
+number of pinned objects: 0
+total size of surviving objects: 8488
+time taken: 0.000039
+[1f1c3a03a8250] gc-minor}
+[1f1c3a04f4b90] {gc-minor
+[1f1c3a04f5428] {gc-minor-walkroots
+[1f1c3a04f56f8] gc-minor-walkroots}
+minor collect, total memory used: 9259656
+number of pinned objects: 0
+total size of surviving objects: 7760
+time taken: 0.000025
+[1f1c3a0501318] gc-minor}
+[1f1c3a06172d4] {gc-minor
+[1f1c3a0617ab8] {gc-minor-walkroots
+[1f1c3a0617d60] gc-minor-walkroots}
+minor collect, total memory used: 9266688
+number of pinned objects: 0
+total size of surviving objects: 7032
+time taken: 0.000019
+[1f1c3a0621180] gc-minor}
+[1f1c3a072ba80] {gc-minor
+[1f1c3a072bcd8] {gc-minor-walkroots
+[1f1c3a072be90] gc-minor-walkroots}
+minor collect, total memory used: 9272992
+number of pinned objects: 0
+total size of surviving objects: 6304
+time taken: 0.000011
+[1f1c3a07313a4] gc-minor}
+[1f1c3a083b808] {gc-minor
+[1f1c3a083ba9c] {gc-minor-walkroots
+[1f1c3a083bc04] gc-minor-walkroots}
+minor collect, total memory used: 9278568
+number of pinned objects: 0
+total size of surviving objects: 5576
+time taken: 0.000015
+[1f1c3a08429c8] gc-minor}
+[1f1c3a094e254] {gc-minor
+[1f1c3a094e4ac] {gc-minor-walkroots
+[1f1c3a094e600] gc-minor-walkroots}
+minor collect, total memory used: 9283416
+number of pinned objects: 0
+total size of surviving objects: 4848
+time taken: 0.000009
+[1f1c3a0953038] gc-minor}
+[1f1c3a0a748cc] {gc-minor
+[1f1c3a0a75060] {gc-minor-walkroots
+[1f1c3a0a752f4] gc-minor-walkroots}
+minor collect, total memory used: 9283512
+number of pinned objects: 0
+total size of surviving objects: 96
+time taken: 0.000017
+[1f1c3a0a7d198] gc-minor}
+[1f1c3a0b87cc8] {gc-minor
+[1f1c3a0b87f34] {gc-minor-walkroots
+[1f1c3a0b880c4] gc-minor-walkroots}
+minor collect, total memory used: 9284456
+number of pinned objects: 0
+total size of surviving objects: 944
+time taken: 0.000004
+[1f1c3a0b8a16c] gc-minor}
+[1f1c3a0c9348c] {gc-minor
+[1f1c3a0c936e4] {gc-minor-walkroots
+[1f1c3a0c93824] gc-minor-walkroots}
+minor collect, total memory used: 9286264
+number of pinned objects: 0
+total size of surviving objects: 1808
+time taken: 0.000009
+[1f1c3a0c98090] gc-minor}
+[1f1c3a0da2210] {gc-minor
+[1f1c3a0da2468] {gc-minor-walkroots
+[1f1c3a0da25bc] gc-minor-walkroots}
+minor collect, total memory used: 9288936
+number of pinned objects: 0
+total size of surviving objects: 2672
+time taken: 0.000005
+[1f1c3a0da4934] gc-minor}
+[1f1c3a0ec0728] {gc-minor
+[1f1c3a0ec0df4] {gc-minor-walkroots
+[1f1c3a0ec109c] gc-minor-walkroots}
+minor collect, total memory used: 9292472
+number of pinned objects: 0
+total size of surviving objects: 3536
+time taken: 0.000030
+[1f1c3a0ecf41c] gc-minor}
+[1f1c3a0fdf7f8] {gc-minor
+[1f1c3a0fdfaa0] {gc-minor-walkroots
+[1f1c3a0fdfbf4] gc-minor-walkroots}
+minor collect, total memory used: 9296872
+number of pinned objects: 0
+total size of surviving objects: 4400
+time taken: 0.000006
+[1f1c3a0fe2840] gc-minor}
+[1f1c3a10f131c] {gc-minor
+[1f1c3a10f154c] {gc-minor-walkroots
+[1f1c3a10f168c] gc-minor-walkroots}
+minor collect, total memory used: 9302136
+number of pinned objects: 0
+total size of surviving objects: 5264
+time taken: 0.000015
+[1f1c3a10f84f0] gc-minor}
+[1f1c3a120fdc0] {gc-minor
+[1f1c3a12104b4] {gc-minor-walkroots
+[1f1c3a1210720] gc-minor-walkroots}
+minor collect, total memory used: 9308264
+number of pinned objects: 0
+total size of surviving objects: 6128
+time taken: 0.000014
+[1f1c3a1216e18] gc-minor}
+[1f1c3a13254bc] {gc-minor
+[1f1c3a132573c] {gc-minor-walkroots
+[1f1c3a132587c] gc-minor-walkroots}
+minor collect, total memory used: 9315256
+number of pinned objects: 0
+total size of surviving objects: 6992
+time taken: 0.000015
+[1f1c3a132c794] gc-minor}
+[1f1c3a1434998] {gc-minor
+[1f1c3a1434bc8] {gc-minor-walkroots
+[1f1c3a1434d1c] gc-minor-walkroots}
+minor collect, total memory used: 9323112
+number of pinned objects: 0
+total size of surviving objects: 7856
+time taken: 0.000013
+[1f1c3a143b068] gc-minor}
+[1f1c3a1543474] {gc-minor
+[1f1c3a15436a4] {gc-minor-walkroots
+[1f1c3a15437e4] gc-minor-walkroots}
+minor collect, total memory used: 9331832
+number of pinned objects: 0
+total size of surviving objects: 8720
+time taken: 0.000016
+[1f1c3a154b0e8] gc-minor}
+[1f1c3a165ae0c] {gc-minor
+[1f1c3a165b500] {gc-minor-walkroots
+[1f1c3a165b780] gc-minor-walkroots}
+minor collect, total memory used: 9341416
+number of pinned objects: 0
+total size of surviving objects: 9584
+time taken: 0.000017
+[1f1c3a16639e4] gc-minor}
+[1f1c3a176c14c] {gc-minor
+[1f1c3a176c3cc] {gc-minor-walkroots
+[1f1c3a176c548] gc-minor-walkroots}
+minor collect, total memory used: 9351864
+number of pinned objects: 0
+total size of surviving objects: 10448
+time taken: 0.000021
+[1f1c3a17765c0] gc-minor}
+[1f1c3a1882824] {gc-minor
+[1f1c3a1882f18] {gc-minor-walkroots
+[1f1c3a1883198] gc-minor-walkroots}
+minor collect, total memory used: 9363176
+number of pinned objects: 0
+total size of surviving objects: 11312
+time taken: 0.000019
+[1f1c3a188c61c] gc-minor}
+[1f1c3a19a114c] {gc-minor
+[1f1c3a19a1818] {gc-minor-walkroots
+[1f1c3a19a1a98] gc-minor-walkroots}
+minor collect, total memory used: 9375352
+number of pinned objects: 0
+total size of surviving objects: 12176
+time taken: 0.000028
+[1f1c3a19af170] gc-minor}
+[1f1c3a1aba1c8] {gc-minor
+[1f1c3a1aba420] {gc-minor-walkroots
+[1f1c3a1aba560] gc-minor-walkroots}
+minor collect, total memory used: 9388392
+number of pinned objects: 0
+total size of surviving objects: 13040
+time taken: 0.000019
+[1f1c3a1ac3520] gc-minor}
+[1f1c3a1bcacd4] {gc-minor
+[1f1c3a1bcaf68] {gc-minor-walkroots
+[1f1c3a1bcb0d0] gc-minor-walkroots}
+minor collect, total memory used: 9402296
+number of pinned objects: 0
+total size of surviving objects: 13904
+time taken: 0.000018
+[1f1c3a1bd3c1c] gc-minor}
+[1f1c3a1cdacb4] {gc-minor
+[1f1c3a1cdaf20] {gc-minor-walkroots
+[1f1c3a1cdb088] gc-minor-walkroots}
+minor collect, total memory used: 9417064
+number of pinned objects: 0
+total size of surviving objects: 14768
+time taken: 0.000028
+[1f1c3a1ce8670] gc-minor}
+[1f1c3a1e0d1cc] {gc-minor
+[1f1c3a1e0d8c0] {gc-minor-walkroots
+[1f1c3a1e0db2c] gc-minor-walkroots}
+minor collect, total memory used: 9431312
+number of pinned objects: 0
+total size of surviving objects: 14248
+time taken: 0.000022
+[1f1c3a1e184dc] gc-minor}

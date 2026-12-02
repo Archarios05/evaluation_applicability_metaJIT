@@ -1,0 +1,1520 @@
+=================== CEK
+## CEK-case05-cc.noopt  #1 loop  if
+c:\B4\research\eval_applicability_metaJIT\bench\results\runs\20261130-1436-alloc-lambda-cases-cc\logs\CEK-case05-cc.noopt.log  noopt は L30〜、opt は L895〜
+
+[型ごとの割り当て数]  opt の各セルは 残/noopt
+
+型                    noopt  preamble (99990 周)  loop (9998970 周)
+--------------------  -----  -------------------  -----------------
+EvalState                25                 0/25               0/25
+ArrayP[?]                23                 0/23               0/23
+ContState                20                 0/20               0/20
+ArrayP[1]                16                 0/16               0/16
+AppKont                  15                 0/15               1/15
+ArrayP[0]                 6                  0/6                0/6
+Frame                     3                  0/3                1/3
+ApplyClosureArgsKont      2                  0/2                0/2
+ApplyClosureKont          2                  0/2                0/2
+ArrayP[2]                 2                  0/2                2/2
+EnvRefKont                1                  0/1                0/1
+IfKont                    1                  0/1                0/1
+IntVal                    1                  0/1                1/1
+計                      117                0/117              5/117
+
+[区間ごと]  区間 k = k 番目の debug_merge_point から次まで
+
+区間                noopt                                                              preamble (99990 周)  loop (9998970 周)
+------------------  -----------------------------------------------------------------  -------------------  -----------------------------------
+0 if                EvalState, IfKont                                                  -                    -
+1 app/1             AppKont, ArrayP[0], EvalState                                      -                    -
+2 prim(null?)       AppKont, ArrayP[1], ArrayP[?], ContState, EvalState                -                    -
+3 var(xs)           ArrayP[1], ArrayP[?]×2, ContState×2, EvalState                     -                    -
+4 app/2             AppKont, ArrayP[0], EvalState                                      -                    -
+5 prim(cons)        AppKont, ArrayP[1], ArrayP[?], ContState, EvalState                -                    -
+6 apply-closure/1   ApplyClosureKont, EvalState                                        -                    -
+7 var(f)            ApplyClosureArgsKont, ArrayP[2], ContState, EvalState              -                    -
+8 app/1             AppKont, ArrayP[0], EvalState                                      -                    -
+9 prim(car)         AppKont, ArrayP[1], ArrayP[?], ContState, EvalState                -                    -
+10 var(xs)          ArrayP[1]×2, ArrayP[?]×4, ContState×2, EvalState, Frame            -                    -
+11 apply-closure/1  ApplyClosureKont, EvalState                                        -                    -
+12 env-ref/0        EnvRefKont, EvalState                                              -                    -
+13 var(env)         ApplyClosureArgsKont, ArrayP[2], ContState×2, EvalState            -                    -
+14 var(x)           ArrayP[1], ArrayP[?]×2, ContState, EvalState, Frame                -                    -
+15 app/2            AppKont, ArrayP[0], EvalState                                      -                    -
+16 prim(+)          AppKont, ArrayP[1], ArrayP[?], ContState, EvalState                -                    -
+17 var(x)           AppKont, ArrayP[1], ArrayP[?], ContState, EvalState                -                    -
+18 const(1)         AppKont, ArrayP[1]×2, ArrayP[?]×3, ContState×2, EvalState, IntVal  -                    -
+19 app/2            AppKont, ArrayP[0], EvalState                                      -                    -
+20 global(map)      AppKont, ArrayP[1], ArrayP[?], ContState, EvalState                -                    -
+21 var(f)           AppKont, ArrayP[1], ArrayP[?], ContState, EvalState                -                    -
+22 app/1            AppKont, ArrayP[0], EvalState                                      -                    -
+23 prim(cdr)        AppKont, ArrayP[1], ArrayP[?], ContState, EvalState                -                    -
+24 var(xs)          ArrayP[1]×2, ArrayP[?]×4, ContState×2, EvalState, Frame            -                    -
+25 if               -                                                                  -                    AppKont, ArrayP[2]×2, Frame, IntVal
+
+[opt に残った割り当て]
+
+part  opt        型         区間   対応する noopt (推定)                   最初の使用 (escape 先)
+----  ---------  ---------  -----  --------------------------------------  ------------------------------------------
+loop  L1012 p66  Frame      25 if  L881 p755 区間 24 var(xs) ※区間が違う   L1028 jump (引数 3)
+loop  L1013 p68  ArrayP[2]  25 if  L871 p744 区間 24 var(xs) ※区間が違う   L1022 setfield_gc → p66.inst_vals (引数 1)
+loop  L1016 p71  AppKont    25 if  L763 p635 区間 22 app/1 ※区間が違う     L1028 jump (引数 4)
+loop  L1017 p73  ArrayP[2]  25 if  L762 p634 区間 22 app/1 ※区間が違う     L1027 setfield_gc → p71.inst_vals (引数 1)
+loop  L1019 p76  IntVal     25 if  L635 p529 区間 18 const(1) ※区間が違う  L1021 setarrayitem_gc → p73.[] (引数 2)
+
+注: 型は setfield_gc の descr のクラス名 ({fn=..} は ConstClass を入れたフィールド)。noopt との対応は型・中身・格納関係・区間からの推定 (可変長配列は順序を保って対応させる)。「同点 n」は確定時に同点の候補が n 個あったもの。guard 失敗時にだけ作られる virtual はログに出ない
+
+## CEK-case05-cc.noopt  #2 loop  if
+c:\B4\research\eval_applicability_metaJIT\bench\results\runs\20261130-1436-alloc-lambda-cases-cc\logs\CEK-case05-cc.noopt.log  noopt は L1050〜、opt は L1633〜
+
+[型ごとの割り当て数]  opt の各セルは 残/noopt
+
+型         noopt  preamble (99990 周)  loop (9998930 周)
+---------  -----  -------------------  -----------------
+ArrayP[?]     17                 0/17               0/17
+EvalState     15                 0/15               0/15
+ContState     13                 0/13               0/13
+AppKont       12                 0/12               0/12
+ArrayP[1]     12                 0/12               0/12
+ArrayP[0]      5                  0/5                0/5
+Frame          1                  0/1                0/1
+IfKont         1                  0/1                0/1
+IntVal         1                  0/1                0/1
+計            77                 0/77               0/77
+
+[区間ごと]  区間 k = k 番目の debug_merge_point から次まで
+
+区間           noopt                                                            preamble (99990 周)  loop (9998930 周)
+-------------  ---------------------------------------------------------------  -------------------  -----------------
+0 if           EvalState, IfKont                                                -                    -
+1 app/1        AppKont, ArrayP[0], EvalState                                    -                    -
+2 prim(null?)  AppKont, ArrayP[1], ArrayP[?], ContState, EvalState              -                    -
+3 var(xs)      ArrayP[1], ArrayP[?]×2, ContState×2, EvalState                   -                    -
+4 app/2        AppKont, ArrayP[0], EvalState                                    -                    -
+5 global(sum)  AppKont, ArrayP[1], ArrayP[?], ContState, EvalState              -                    -
+6 app/1        AppKont, ArrayP[0], EvalState                                    -                    -
+7 prim(cdr)    AppKont, ArrayP[1], ArrayP[?], ContState, EvalState              -                    -
+8 var(xs)      AppKont, ArrayP[1]×2, ArrayP[?]×3, ContState×2, EvalState        -                    -
+9 app/2        AppKont, ArrayP[0], EvalState                                    -                    -
+10 prim(+)     AppKont, ArrayP[1], ArrayP[?], ContState, EvalState              -                    -
+11 var(acc)    AppKont, ArrayP[1], ArrayP[?], ContState, EvalState              -                    -
+12 app/1       AppKont, ArrayP[0], EvalState                                    -                    -
+13 prim(car)   AppKont, ArrayP[1], ArrayP[?], ContState, EvalState              -                    -
+14 var(xs)     ArrayP[1]×3, ArrayP[?]×6, ContState×3, EvalState, Frame, IntVal  -                    -
+
+[opt に残った割り当て]
+
+(なし: すべて消えた)
+
+注: 型は setfield_gc の descr のクラス名 ({fn=..} は ConstClass を入れたフィールド)。noopt との対応は型・中身・格納関係・区間からの推定 (可変長配列は順序を保って対応させる)。「同点 n」は確定時に同点の候補が n 個あったもの。guard 失敗時にだけ作られる virtual はログに出ない
+
+## CEK-case05-cc.noopt  #3 bridge  Guard 0x7c861983a608
+c:\B4\research\eval_applicability_metaJIT\bench\results\runs\20261130-1436-alloc-lambda-cases-cc\logs\CEK-case05-cc.noopt.log  noopt は L1750〜、opt は L3174〜
+
+[型ごとの割り当て数]  opt の各セルは 残/noopt
+
+型                noopt  bridge
+----------------  -----  ------
+EvalState            40    0/40
+ArrayP[?]            34    8/34
+ContState            33    0/33
+AppKont              26    4/26
+ArrayP[1]            26    8/26
+ArrayP[0]            11    1/11
+Frame                 5     2/5
+IntVal                4     4/4
+IfKont                3     0/3
+MakeClosure2Kont      2     0/2
+MakeClosureKont       2     0/2
+PairVal               2     2/2
+VectorVal             2     2/2
+ArrayP[2]             1     3/1
+ClosureVal            1     0/1
+MakeEnvKont           1     0/1
+計                  193  34/193
+
+[区間ごと]  区間 k = k 番目の debug_merge_point から次まで
+
+区間                  noopt                                                                                 bridge
+--------------------  ------------------------------------------------------------------------------------  ---------------------------------------------------------------------------------------
+-1 (先頭)             ArrayP[2], ContState, EvalState, Frame, IfKont, IntVal                                -
+0 var(acc)            AppKont, ArrayP[1]×2, ArrayP[?]×3, ContState×2, EvalState, IntVal                     ArrayP[1]×2, ArrayP[?]×3, IntVal×2
+1 const(1000003)      AppKont, ArrayP[1]×2, ArrayP[?]×3, ContState×2, EvalState, IntVal                     ArrayP[1]×2, ArrayP[?]×3, IntVal
+2 var(xs)             ArrayP[1], ArrayP[?]×2, ContState, EvalState, Frame                                   ArrayP[1], ArrayP[?]×2
+3 if                  EvalState, IfKont                                                                     -
+4 app/2               AppKont, ArrayP[0], EvalState                                                         -
+5 prim(=)             AppKont, ArrayP[1], ArrayP[?], ContState, EvalState                                   -
+6 var(r)              AppKont, ArrayP[1], ArrayP[?], ContState, EvalState                                   -
+7 const(0)            ArrayP[1], ArrayP[?]×2, ContState×2, EvalState                                        -
+8 app/3               AppKont, ArrayP[0], EvalState                                                         -
+9 global(drive)       AppKont, ArrayP[1], ArrayP[?], ContState, EvalState                                   -
+10 app/2              AppKont, ArrayP[0], EvalState                                                         -
+11 prim(-)            AppKont, ArrayP[1], ArrayP[?], ContState, EvalState                                   -
+12 var(r)             AppKont, ArrayP[1], ArrayP[?], ContState, EvalState                                   -
+13 const(1)           AppKont, ArrayP[1]×2, ArrayP[?]×3, ContState×2, EvalState, IntVal                     -
+14 app/2              AppKont, ArrayP[0], EvalState                                                         -
+15 prim(remainder)    AppKont, ArrayP[1], ArrayP[?], ContState, EvalState                                   -
+16 app/2              AppKont, ArrayP[0], EvalState                                                         -
+17 prim(+)            AppKont, ArrayP[1], ArrayP[?], ContState, EvalState                                   -
+18 var(acc)           AppKont, ArrayP[1], ArrayP[?], ContState, EvalState                                   -
+19 app/2              AppKont, ArrayP[0], EvalState                                                         -
+20 global(sum)        AppKont, ArrayP[1], ArrayP[?], ContState, EvalState                                   -
+21 app/2              AppKont, ArrayP[0], EvalState                                                         -
+22 global(case05)     AppKont, ArrayP[1], ArrayP[?], ContState, EvalState                                   -
+23 var(xs)            AppKont, ArrayP[1], ArrayP[?], ContState, EvalState                                   -
+24 const(#t)          ArrayP[1], ArrayP[?]×2, ContState, EvalState, Frame                                   -
+25 app/1              AppKont, ArrayP[0], EvalState                                                         -
+26 lambda/1           AppKont, ArrayP[1], ArrayP[?], ClosureVal, ContState, EvalState                       -
+27 if                 EvalState, IfKont                                                                     -
+28 var(flag)          ContState, EvalState                                                                  -
+29 make-closure       EvalState, MakeClosureKont                                                            -
+30 global(case05-c1)  ContState, EvalState, MakeClosure2Kont                                                -
+31 make-env/0         ArrayP[0], ArrayP[1], ArrayP[?]×2, ContState×2, EvalState, Frame, PairVal, VectorVal  -
+32 app/2              AppKont, ArrayP[0], EvalState                                                         -
+33 global(map)        AppKont, ArrayP[1], ArrayP[?], ContState, EvalState                                   -
+34 make-closure       EvalState, MakeClosureKont                                                            -
+35 global(case05-c3)  ContState, EvalState, MakeClosure2Kont                                                -
+36 make-env/1         ArrayP[0], EvalState, MakeEnvKont                                                     -
+37 var(f)             AppKont, ArrayP[1]×2, ArrayP[?]×2, ContState×3, EvalState, PairVal, VectorVal         -
+38 var(xs)            ArrayP[1], ArrayP[?]×2, ContState, EvalState, Frame                                   -
+39 if                 -                                                                                     AppKont×4, ArrayP[0], ArrayP[1]×3, ArrayP[2]×3, Frame×2, IntVal, PairVal×2, VectorVal×2
+
+[opt に残った割り当て]
+
+part    opt          型         区間              対応する noopt (推定)                        最初の使用 (escape 先)
+------  -----------  ---------  ----------------  -------------------------------------------  --------------------------------------------------------------------------
+bridge  L3183 p1243  ArrayP[?]  0 var(acc)        L1787 p30 区間 0 var(acc)                    L3184 call_n ll_arraycopy__arrayPtr_arrayPtr_Signed_Signed_Signed (引数 2)
+bridge  L3185 p1248  ArrayP[1]  0 var(acc)        L1782 p25 区間 0 var(acc)                    L3189 call_n ll_arraycopy__arrayPtr_arrayPtr_Signed_Signed_Signed (引数 1)
+bridge  L3186 p1249  IntVal     0 var(acc)        L1759 p12 区間 -1 (先頭) ※区間が違う         L3188 setarrayitem_gc → p1248.[] (引数 2)
+bridge  L3196 p1261  ArrayP[?]  0 var(acc)        L1798 p47 区間 0 var(acc)                    L3197 call_n ll_arraycopy__arrayPtr_arrayPtr_Signed_Signed_Signed (引数 2)
+bridge  L3250 p1317  ArrayP[?]  0 var(acc)        L1861 p108 区間 0 var(acc)                   L3251 call_n ll_arraycopy__arrayPtr_arrayPtr_Signed_Signed_Signed (引数 2)
+bridge  L3252 p1322  ArrayP[1]  0 var(acc)        L1856 p103 区間 0 var(acc)                   L3256 call_n ll_arraycopy__arrayPtr_arrayPtr_Signed_Signed_Signed (引数 1)
+bridge  L3253 p1323  IntVal     0 var(acc)        L1849 p98 区間 0 var(acc)                    L3255 setarrayitem_gc → p1322.[] (引数 2)
+bridge  L3269 p1338  ArrayP[?]  1 const(1000003)  L1897 p140 区間 1 const(1000003)             L3270 call_n ll_arraycopy__arrayPtr_arrayPtr_Signed_Signed_Signed (引数 2)
+bridge  L3271 p1343  ArrayP[1]  1 const(1000003)  L1892 p134 区間 1 const(1000003)             L3273 call_n ll_arraycopy__arrayPtr_arrayPtr_Signed_Signed_Signed (引数 1)
+bridge  L3277 p1352  ArrayP[?]  1 const(1000003)  L1908 p157 区間 1 const(1000003)             L3278 call_n ll_arraycopy__arrayPtr_arrayPtr_Signed_Signed_Signed (引数 2)
+bridge  L3345 p1423  ArrayP[?]  1 const(1000003)  L1986 p234 区間 1 const(1000003)             L3346 call_n ll_arraycopy__arrayPtr_arrayPtr_Signed_Signed_Signed (引数 2)
+bridge  L3347 p1428  ArrayP[1]  1 const(1000003)  L1981 p229 区間 1 const(1000003)             L3351 call_n ll_arraycopy__arrayPtr_arrayPtr_Signed_Signed_Signed (引数 1)
+bridge  L3348 p1429  IntVal     1 const(1000003)  L1974 p224 区間 1 const(1000003)             L3350 setarrayitem_gc → p1428.[] (引数 2)
+bridge  L3366 p1447  ArrayP[?]  2 var(xs)         L2024 p267 区間 2 var(xs)                    L3367 call_n ll_arraycopy__arrayPtr_arrayPtr_Signed_Signed_Signed (引数 2)
+bridge  L3368 p1452  ArrayP[1]  2 var(xs)         L2019 p262 区間 2 var(xs)                    L3370 call_n ll_arraycopy__arrayPtr_arrayPtr_Signed_Signed_Signed (引数 1)
+bridge  L3374 p1460  ArrayP[?]  2 var(xs)         L2035 p284 区間 2 var(xs)                    L3375 call_n ll_arraycopy__arrayPtr_arrayPtr_Signed_Signed_Signed (引数 2)
+bridge  L3464 p1523  Frame      39 if             L3160 p1230 区間 38 var(xs) ※区間が違う      L3518 jump (引数 0)
+bridge  L3465 p1525  ArrayP[2]  39 if             L3150 p1219 区間 38 var(xs) ※区間が違う      L3516 setfield_gc → p1523.inst_vals (引数 1)
+bridge  L3466 p1526  PairVal    39 if             L2920 p1025 区間 31 make-env/0 ※区間が違う   L3479 setarrayitem_gc → p1525.[] (引数 2)
+bridge  L3468 p1527  VectorVal  39 if             L2913 p1021 区間 31 make-env/0 ※区間が違う   L3478 setfield_gc → p1526.inst_cdr (引数 1)
+bridge  L3469 p1529  ArrayP[1]  39 if             L3095 p1163 区間 37 var(f) ※区間が違う       L3477 setfield_gc → p1527.inst_items (引数 1)
+bridge  L3470 p1530  PairVal    39 if             L3086 p1157 区間 37 var(f) ※区間が違う       L3476 setarrayitem_gc → p1529.[] (引数 2)
+bridge  L3472 p1531  VectorVal  39 if             L3078 p1152 区間 37 var(f) ※区間が違う       L3475 setfield_gc → p1530.inst_cdr (引数 1)
+bridge  L3473 p1533  ArrayP[0]  39 if             L3070 p1141 区間 37 var(f) ※区間が違う       L3474 setfield_gc → p1531.inst_items (引数 1)
+bridge  L3481 p1537  AppKont    39 if             L3004 p1104 区間 33 global(map) ※区間が違う  L3518 jump (引数 1)
+bridge  L3482 p1538  Frame      39 if             L2955 p1064 区間 31 make-env/0 ※区間が違う   L3487 setfield_gc → p1539.inst_env (引数 1)
+bridge  L3485 p1539  AppKont    39 if             L2966 p1069 区間 32 app/2 ※区間が違う        L3514 setfield_gc → p1537.inst_kont (引数 1)
+bridge  L3488 p1541  AppKont    39 if             L2660 p830 区間 20 global(sum) ※区間が違う   L3505 setfield_gc → p1539.inst_kont (引数 1)
+bridge  L3491 p1543  AppKont    39 if             L3114 p1186 区間 37 var(f) ※区間が違う       L3501 setfield_gc → p1541.inst_kont (引数 1)
+bridge  L3495 p1546  ArrayP[2]  39 if             L3100 p1168 区間 37 var(f) ※区間が違う       L3500 setfield_gc → p1543.inst_vals (引数 1)
+bridge  L3497 p1548  IntVal     39 if             L2449 p653 区間 13 const(1) ※区間が違う      L3499 setarrayitem_gc → p1546.[] (引数 2)
+bridge  L3502 p1551  ArrayP[1]  39 if             L3065 p1136 区間 37 var(f) ※区間が違う       L3504 setfield_gc → p1541.inst_vals (引数 1)
+bridge  L3506 p1555  ArrayP[2]  39 if             L2965 p1068 区間 32 app/2 ※区間が違う        L3509 setfield_gc → p1539.inst_vals (引数 1)
+bridge  L3510 p1560  ArrayP[1]  39 if             L3134 p1197 区間 38 var(xs) ※区間が違う      L3512 setfield_gc → p1537.inst_vals (引数 1)
+
+注: 型は setfield_gc の descr のクラス名 ({fn=..} は ConstClass を入れたフィールド)。noopt との対応は型・中身・格納関係・区間からの推定 (可変長配列は順序を保って対応させる)。「同点 n」は確定時に同点の候補が n 個あったもの。guard 失敗時にだけ作られる virtual はログに出ない
+
+## CEK-case05-cc.noopt  #5 loop  const(())
+c:\B4\research\eval_applicability_metaJIT\bench\results\runs\20261130-1436-alloc-lambda-cases-cc\logs\CEK-case05-cc.noopt.log  noopt は L3531〜、opt は L9474〜
+
+[型ごとの割り当て数]  opt の各セルは 残/noopt
+
+型         noopt  loop (99788 周)
+---------  -----  ---------------
+ArrayP[?]    201          201/201
+ArrayP[1]    101          101/101
+ContState    101            0/101
+PairVal      100          100/100
+AppKont        1              0/1
+EvalState      1              0/1
+計           505          402/505
+
+[区間ごと]  区間 k = k 番目の debug_merge_point から次まで
+
+区間         noopt                                                                         loop (99788 周)
+-----------  ----------------------------------------------------------------------------  -----------------------------------------
+0 const(())  AppKont, ArrayP[1]×101, ArrayP[?]×201, ContState×101, EvalState, PairVal×100  ArrayP[1]×101, ArrayP[?]×201, PairVal×100
+
+[opt に残った割り当て]
+
+part  opt           型         区間         対応する noopt (推定)         最初の使用 (escape 先)
+----  ------------  ---------  -----------  ----------------------------  ---------------------------------------------------------------------------
+loop  L9483 p7      ArrayP[?]  0 const(())  L3544 p13 区間 0 const(())    L9484 call_n ll_arraycopy__arrayPtr_arrayPtr_Signed_Signed_Signed (引数 2)
+loop  L9485 p12     ArrayP[1]  0 const(())  L3539 p7 区間 0 const(())     L9487 call_n ll_arraycopy__arrayPtr_arrayPtr_Signed_Signed_Signed (引数 1)
+loop  L9494 p24     ArrayP[?]  0 const(())  L3555 p30 区間 0 const(())    L9495 call_n ll_arraycopy__arrayPtr_arrayPtr_Signed_Signed_Signed (引数 2)
+loop  L9534 p67     ArrayP[?]  0 const(())  L3603 p78 区間 0 const(())    L9535 call_n ll_arraycopy__arrayPtr_arrayPtr_Signed_Signed_Signed (引数 2)
+loop  L9536 p72     ArrayP[1]  0 const(())  L3598 p73 区間 0 const(())    L9541 call_n ll_arraycopy__arrayPtr_arrayPtr_Signed_Signed_Signed (引数 1)
+loop  L9537 p73     PairVal    0 const(())  L3590 p68 区間 0 const(())    L9540 setarrayitem_gc → p72.[] (引数 2)
+loop  L9548 p84     ArrayP[?]  0 const(())  L3614 p95 区間 0 const(())    L9549 call_n ll_arraycopy__arrayPtr_arrayPtr_Signed_Signed_Signed (引数 2)
+loop  L9588 p127    ArrayP[?]  0 const(())  L3662 p143 区間 0 const(())   L9589 call_n ll_arraycopy__arrayPtr_arrayPtr_Signed_Signed_Signed (引数 2)
+loop  L9590 p132    ArrayP[1]  0 const(())  L3657 p138 区間 0 const(())   L9595 call_n ll_arraycopy__arrayPtr_arrayPtr_Signed_Signed_Signed (引数 1)
+loop  L9591 p133    PairVal    0 const(())  L3649 p133 区間 0 const(())   L9594 setarrayitem_gc → p132.[] (引数 2)
+loop  L9602 p144    ArrayP[?]  0 const(())  L3673 p160 区間 0 const(())   L9603 call_n ll_arraycopy__arrayPtr_arrayPtr_Signed_Signed_Signed (引数 2)
+loop  L9642 p187    ArrayP[?]  0 const(())  L3721 p208 区間 0 const(())   L9643 call_n ll_arraycopy__arrayPtr_arrayPtr_Signed_Signed_Signed (引数 2)
+loop  L9644 p192    ArrayP[1]  0 const(())  L3716 p203 区間 0 const(())   L9649 call_n ll_arraycopy__arrayPtr_arrayPtr_Signed_Signed_Signed (引数 1)
+loop  L9645 p193    PairVal    0 const(())  L3708 p198 区間 0 const(())   L9648 setarrayitem_gc → p192.[] (引数 2)
+loop  L9656 p204    ArrayP[?]  0 const(())  L3732 p225 区間 0 const(())   L9657 call_n ll_arraycopy__arrayPtr_arrayPtr_Signed_Signed_Signed (引数 2)
+loop  L9696 p247    ArrayP[?]  0 const(())  L3780 p273 区間 0 const(())   L9697 call_n ll_arraycopy__arrayPtr_arrayPtr_Signed_Signed_Signed (引数 2)
+loop  L9698 p252    ArrayP[1]  0 const(())  L3775 p268 区間 0 const(())   L9703 call_n ll_arraycopy__arrayPtr_arrayPtr_Signed_Signed_Signed (引数 1)
+loop  L9699 p253    PairVal    0 const(())  L3767 p263 区間 0 const(())   L9702 setarrayitem_gc → p252.[] (引数 2)
+loop  L9710 p264    ArrayP[?]  0 const(())  L3791 p290 区間 0 const(())   L9711 call_n ll_arraycopy__arrayPtr_arrayPtr_Signed_Signed_Signed (引数 2)
+loop  L9750 p307    ArrayP[?]  0 const(())  L3839 p338 区間 0 const(())   L9751 call_n ll_arraycopy__arrayPtr_arrayPtr_Signed_Signed_Signed (引数 2)
+loop  L9752 p312    ArrayP[1]  0 const(())  L3834 p333 区間 0 const(())   L9757 call_n ll_arraycopy__arrayPtr_arrayPtr_Signed_Signed_Signed (引数 1)
+loop  L9753 p313    PairVal    0 const(())  L3826 p328 区間 0 const(())   L9756 setarrayitem_gc → p312.[] (引数 2)
+loop  L9764 p324    ArrayP[?]  0 const(())  L3850 p355 区間 0 const(())   L9765 call_n ll_arraycopy__arrayPtr_arrayPtr_Signed_Signed_Signed (引数 2)
+loop  L9804 p367    ArrayP[?]  0 const(())  L3898 p403 区間 0 const(())   L9805 call_n ll_arraycopy__arrayPtr_arrayPtr_Signed_Signed_Signed (引数 2)
+loop  L9806 p372    ArrayP[1]  0 const(())  L3893 p398 区間 0 const(())   L9811 call_n ll_arraycopy__arrayPtr_arrayPtr_Signed_Signed_Signed (引数 1)
+loop  L9807 p373    PairVal    0 const(())  L3885 p393 区間 0 const(())   L9810 setarrayitem_gc → p372.[] (引数 2)
+loop  L9818 p384    ArrayP[?]  0 const(())  L3909 p420 区間 0 const(())   L9819 call_n ll_arraycopy__arrayPtr_arrayPtr_Signed_Signed_Signed (引数 2)
+loop  L9858 p427    ArrayP[?]  0 const(())  L3957 p468 区間 0 const(())   L9859 call_n ll_arraycopy__arrayPtr_arrayPtr_Signed_Signed_Signed (引数 2)
+loop  L9860 p432    ArrayP[1]  0 const(())  L3952 p463 区間 0 const(())   L9865 call_n ll_arraycopy__arrayPtr_arrayPtr_Signed_Signed_Signed (引数 1)
+loop  L9861 p433    PairVal    0 const(())  L3944 p458 区間 0 const(())   L9864 setarrayitem_gc → p432.[] (引数 2)
+loop  L9872 p444    ArrayP[?]  0 const(())  L3968 p485 区間 0 const(())   L9873 call_n ll_arraycopy__arrayPtr_arrayPtr_Signed_Signed_Signed (引数 2)
+loop  L9912 p487    ArrayP[?]  0 const(())  L4016 p533 区間 0 const(())   L9913 call_n ll_arraycopy__arrayPtr_arrayPtr_Signed_Signed_Signed (引数 2)
+loop  L9914 p492    ArrayP[1]  0 const(())  L4011 p528 区間 0 const(())   L9919 call_n ll_arraycopy__arrayPtr_arrayPtr_Signed_Signed_Signed (引数 1)
+loop  L9915 p493    PairVal    0 const(())  L4003 p523 区間 0 const(())   L9918 setarrayitem_gc → p492.[] (引数 2)
+loop  L9926 p504    ArrayP[?]  0 const(())  L4027 p550 区間 0 const(())   L9927 call_n ll_arraycopy__arrayPtr_arrayPtr_Signed_Signed_Signed (引数 2)
+loop  L9966 p547    ArrayP[?]  0 const(())  L4075 p598 区間 0 const(())   L9967 call_n ll_arraycopy__arrayPtr_arrayPtr_Signed_Signed_Signed (引数 2)
+loop  L9968 p552    ArrayP[1]  0 const(())  L4070 p593 区間 0 const(())   L9973 call_n ll_arraycopy__arrayPtr_arrayPtr_Signed_Signed_Signed (引数 1)
+loop  L9969 p553    PairVal    0 const(())  L4062 p588 区間 0 const(())   L9972 setarrayitem_gc → p552.[] (引数 2)
+loop  L9980 p564    ArrayP[?]  0 const(())  L4086 p615 区間 0 const(())   L9981 call_n ll_arraycopy__arrayPtr_arrayPtr_Signed_Signed_Signed (引数 2)
+loop  L10020 p607   ArrayP[?]  0 const(())  L4134 p663 区間 0 const(())   L10021 call_n ll_arraycopy__arrayPtr_arrayPtr_Signed_Signed_Signed (引数 2)
+loop  L10022 p612   ArrayP[1]  0 const(())  L4129 p658 区間 0 const(())   L10027 call_n ll_arraycopy__arrayPtr_arrayPtr_Signed_Signed_Signed (引数 1)
+loop  L10023 p613   PairVal    0 const(())  L4121 p653 区間 0 const(())   L10026 setarrayitem_gc → p612.[] (引数 2)
+loop  L10034 p624   ArrayP[?]  0 const(())  L4145 p680 区間 0 const(())   L10035 call_n ll_arraycopy__arrayPtr_arrayPtr_Signed_Signed_Signed (引数 2)
+loop  L10074 p667   ArrayP[?]  0 const(())  L4193 p728 区間 0 const(())   L10075 call_n ll_arraycopy__arrayPtr_arrayPtr_Signed_Signed_Signed (引数 2)
+loop  L10076 p672   ArrayP[1]  0 const(())  L4188 p723 区間 0 const(())   L10081 call_n ll_arraycopy__arrayPtr_arrayPtr_Signed_Signed_Signed (引数 1)
+loop  L10077 p673   PairVal    0 const(())  L4180 p718 区間 0 const(())   L10080 setarrayitem_gc → p672.[] (引数 2)
+loop  L10088 p684   ArrayP[?]  0 const(())  L4204 p745 区間 0 const(())   L10089 call_n ll_arraycopy__arrayPtr_arrayPtr_Signed_Signed_Signed (引数 2)
+loop  L10128 p727   ArrayP[?]  0 const(())  L4252 p793 区間 0 const(())   L10129 call_n ll_arraycopy__arrayPtr_arrayPtr_Signed_Signed_Signed (引数 2)
+loop  L10130 p732   ArrayP[1]  0 const(())  L4247 p788 区間 0 const(())   L10135 call_n ll_arraycopy__arrayPtr_arrayPtr_Signed_Signed_Signed (引数 1)
+loop  L10131 p733   PairVal    0 const(())  L4239 p783 区間 0 const(())   L10134 setarrayitem_gc → p732.[] (引数 2)
+loop  L10142 p744   ArrayP[?]  0 const(())  L4263 p810 区間 0 const(())   L10143 call_n ll_arraycopy__arrayPtr_arrayPtr_Signed_Signed_Signed (引数 2)
+loop  L10182 p787   ArrayP[?]  0 const(())  L4311 p858 区間 0 const(())   L10183 call_n ll_arraycopy__arrayPtr_arrayPtr_Signed_Signed_Signed (引数 2)
+loop  L10184 p792   ArrayP[1]  0 const(())  L4306 p853 区間 0 const(())   L10189 call_n ll_arraycopy__arrayPtr_arrayPtr_Signed_Signed_Signed (引数 1)
+loop  L10185 p793   PairVal    0 const(())  L4298 p848 区間 0 const(())   L10188 setarrayitem_gc → p792.[] (引数 2)
+loop  L10196 p804   ArrayP[?]  0 const(())  L4322 p875 区間 0 const(())   L10197 call_n ll_arraycopy__arrayPtr_arrayPtr_Signed_Signed_Signed (引数 2)
+loop  L10236 p847   ArrayP[?]  0 const(())  L4370 p923 区間 0 const(())   L10237 call_n ll_arraycopy__arrayPtr_arrayPtr_Signed_Signed_Signed (引数 2)
+loop  L10238 p852   ArrayP[1]  0 const(())  L4365 p918 区間 0 const(())   L10243 call_n ll_arraycopy__arrayPtr_arrayPtr_Signed_Signed_Signed (引数 1)
+loop  L10239 p853   PairVal    0 const(())  L4357 p913 区間 0 const(())   L10242 setarrayitem_gc → p852.[] (引数 2)
+loop  L10250 p864   ArrayP[?]  0 const(())  L4381 p940 区間 0 const(())   L10251 call_n ll_arraycopy__arrayPtr_arrayPtr_Signed_Signed_Signed (引数 2)
+loop  L10290 p907   ArrayP[?]  0 const(())  L4429 p988 区間 0 const(())   L10291 call_n ll_arraycopy__arrayPtr_arrayPtr_Signed_Signed_Signed (引数 2)
+loop  L10292 p912   ArrayP[1]  0 const(())  L4424 p983 区間 0 const(())   L10297 call_n ll_arraycopy__arrayPtr_arrayPtr_Signed_Signed_Signed (引数 1)
+loop  L10293 p913   PairVal    0 const(())  L4416 p978 区間 0 const(())   L10296 setarrayitem_gc → p912.[] (引数 2)
+loop  L10304 p924   ArrayP[?]  0 const(())  L4440 p1005 区間 0 const(())  L10305 call_n ll_arraycopy__arrayPtr_arrayPtr_Signed_Signed_Signed (引数 2)
+loop  L10344 p967   ArrayP[?]  0 const(())  L4488 p1053 区間 0 const(())  L10345 call_n ll_arraycopy__arrayPtr_arrayPtr_Signed_Signed_Signed (引数 2)
+loop  L10346 p972   ArrayP[1]  0 const(())  L4483 p1048 区間 0 const(())  L10351 call_n ll_arraycopy__arrayPtr_arrayPtr_Signed_Signed_Signed (引数 1)
+loop  L10347 p973   PairVal    0 const(())  L4475 p1043 区間 0 const(())  L10350 setarrayitem_gc → p972.[] (引数 2)
+loop  L10358 p984   ArrayP[?]  0 const(())  L4499 p1070 区間 0 const(())  L10359 call_n ll_arraycopy__arrayPtr_arrayPtr_Signed_Signed_Signed (引数 2)
+loop  L10398 p1027  ArrayP[?]  0 const(())  L4547 p1118 区間 0 const(())  L10399 call_n ll_arraycopy__arrayPtr_arrayPtr_Signed_Signed_Signed (引数 2)
+loop  L10400 p1032  ArrayP[1]  0 const(())  L4542 p1113 区間 0 const(())  L10405 call_n ll_arraycopy__arrayPtr_arrayPtr_Signed_Signed_Signed (引数 1)
+loop  L10401 p1033  PairVal    0 const(())  L4534 p1108 区間 0 const(())  L10404 setarrayitem_gc → p1032.[] (引数 2)
+loop  L10412 p1044  ArrayP[?]  0 const(())  L4558 p1135 区間 0 const(())  L10413 call_n ll_arraycopy__arrayPtr_arrayPtr_Signed_Signed_Signed (引数 2)
+loop  L10452 p1087  ArrayP[?]  0 const(())  L4606 p1183 区間 0 const(())  L10453 call_n ll_arraycopy__arrayPtr_arrayPtr_Signed_Signed_Signed (引数 2)
+loop  L10454 p1092  ArrayP[1]  0 const(())  L4601 p1178 区間 0 const(())  L10459 call_n ll_arraycopy__arrayPtr_arrayPtr_Signed_Signed_Signed (引数 1)
+loop  L10455 p1093  PairVal    0 const(())  L4593 p1173 区間 0 const(())  L10458 setarrayitem_gc → p1092.[] (引数 2)
+loop  L10466 p1104  ArrayP[?]  0 const(())  L4617 p1200 区間 0 const(())  L10467 call_n ll_arraycopy__arrayPtr_arrayPtr_Signed_Signed_Signed (引数 2)
+loop  L10506 p1147  ArrayP[?]  0 const(())  L4665 p1248 区間 0 const(())  L10507 call_n ll_arraycopy__arrayPtr_arrayPtr_Signed_Signed_Signed (引数 2)
+loop  L10508 p1152  ArrayP[1]  0 const(())  L4660 p1243 区間 0 const(())  L10513 call_n ll_arraycopy__arrayPtr_arrayPtr_Signed_Signed_Signed (引数 1)
+loop  L10509 p1153  PairVal    0 const(())  L4652 p1238 区間 0 const(())  L10512 setarrayitem_gc → p1152.[] (引数 2)
+loop  L10520 p1164  ArrayP[?]  0 const(())  L4676 p1265 区間 0 const(())  L10521 call_n ll_arraycopy__arrayPtr_arrayPtr_Signed_Signed_Signed (引数 2)
+loop  L10560 p1207  ArrayP[?]  0 const(())  L4724 p1313 区間 0 const(())  L10561 call_n ll_arraycopy__arrayPtr_arrayPtr_Signed_Signed_Signed (引数 2)
+loop  L10562 p1212  ArrayP[1]  0 const(())  L4719 p1308 区間 0 const(())  L10567 call_n ll_arraycopy__arrayPtr_arrayPtr_Signed_Signed_Signed (引数 1)
+loop  L10563 p1213  PairVal    0 const(())  L4711 p1303 区間 0 const(())  L10566 setarrayitem_gc → p1212.[] (引数 2)
+loop  L10574 p1224  ArrayP[?]  0 const(())  L4735 p1330 区間 0 const(())  L10575 call_n ll_arraycopy__arrayPtr_arrayPtr_Signed_Signed_Signed (引数 2)
+loop  L10614 p1267  ArrayP[?]  0 const(())  L4783 p1378 区間 0 const(())  L10615 call_n ll_arraycopy__arrayPtr_arrayPtr_Signed_Signed_Signed (引数 2)
+loop  L10616 p1272  ArrayP[1]  0 const(())  L4778 p1373 区間 0 const(())  L10621 call_n ll_arraycopy__arrayPtr_arrayPtr_Signed_Signed_Signed (引数 1)
+loop  L10617 p1273  PairVal    0 const(())  L4770 p1368 区間 0 const(())  L10620 setarrayitem_gc → p1272.[] (引数 2)
+loop  L10628 p1284  ArrayP[?]  0 const(())  L4794 p1395 区間 0 const(())  L10629 call_n ll_arraycopy__arrayPtr_arrayPtr_Signed_Signed_Signed (引数 2)
+loop  L10668 p1327  ArrayP[?]  0 const(())  L4842 p1443 区間 0 const(())  L10669 call_n ll_arraycopy__arrayPtr_arrayPtr_Signed_Signed_Signed (引数 2)
+loop  L10670 p1332  ArrayP[1]  0 const(())  L4837 p1438 区間 0 const(())  L10675 call_n ll_arraycopy__arrayPtr_arrayPtr_Signed_Signed_Signed (引数 1)
+loop  L10671 p1333  PairVal    0 const(())  L4829 p1433 区間 0 const(())  L10674 setarrayitem_gc → p1332.[] (引数 2)
+loop  L10682 p1344  ArrayP[?]  0 const(())  L4853 p1460 区間 0 const(())  L10683 call_n ll_arraycopy__arrayPtr_arrayPtr_Signed_Signed_Signed (引数 2)
+loop  L10722 p1387  ArrayP[?]  0 const(())  L4901 p1508 区間 0 const(())  L10723 call_n ll_arraycopy__arrayPtr_arrayPtr_Signed_Signed_Signed (引数 2)
+loop  L10724 p1392  ArrayP[1]  0 const(())  L4896 p1503 区間 0 const(())  L10729 call_n ll_arraycopy__arrayPtr_arrayPtr_Signed_Signed_Signed (引数 1)
+loop  L10725 p1393  PairVal    0 const(())  L4888 p1498 区間 0 const(())  L10728 setarrayitem_gc → p1392.[] (引数 2)
+loop  L10736 p1404  ArrayP[?]  0 const(())  L4912 p1525 区間 0 const(())  L10737 call_n ll_arraycopy__arrayPtr_arrayPtr_Signed_Signed_Signed (引数 2)
+loop  L10776 p1447  ArrayP[?]  0 const(())  L4960 p1573 区間 0 const(())  L10777 call_n ll_arraycopy__arrayPtr_arrayPtr_Signed_Signed_Signed (引数 2)
+loop  L10778 p1452  ArrayP[1]  0 const(())  L4955 p1568 区間 0 const(())  L10783 call_n ll_arraycopy__arrayPtr_arrayPtr_Signed_Signed_Signed (引数 1)
+loop  L10779 p1453  PairVal    0 const(())  L4947 p1563 区間 0 const(())  L10782 setarrayitem_gc → p1452.[] (引数 2)
+loop  L10790 p1464  ArrayP[?]  0 const(())  L4971 p1590 区間 0 const(())  L10791 call_n ll_arraycopy__arrayPtr_arrayPtr_Signed_Signed_Signed (引数 2)
+loop  L10830 p1507  ArrayP[?]  0 const(())  L5019 p1638 区間 0 const(())  L10831 call_n ll_arraycopy__arrayPtr_arrayPtr_Signed_Signed_Signed (引数 2)
+loop  L10832 p1512  ArrayP[1]  0 const(())  L5014 p1633 区間 0 const(())  L10837 call_n ll_arraycopy__arrayPtr_arrayPtr_Signed_Signed_Signed (引数 1)
+loop  L10833 p1513  PairVal    0 const(())  L5006 p1628 区間 0 const(())  L10836 setarrayitem_gc → p1512.[] (引数 2)
+loop  L10844 p1524  ArrayP[?]  0 const(())  L5030 p1655 区間 0 const(())  L10845 call_n ll_arraycopy__arrayPtr_arrayPtr_Signed_Signed_Signed (引数 2)
+loop  L10884 p1567  ArrayP[?]  0 const(())  L5078 p1703 区間 0 const(())  L10885 call_n ll_arraycopy__arrayPtr_arrayPtr_Signed_Signed_Signed (引数 2)
+loop  L10886 p1572  ArrayP[1]  0 const(())  L5073 p1698 区間 0 const(())  L10891 call_n ll_arraycopy__arrayPtr_arrayPtr_Signed_Signed_Signed (引数 1)
+loop  L10887 p1573  PairVal    0 const(())  L5065 p1693 区間 0 const(())  L10890 setarrayitem_gc → p1572.[] (引数 2)
+loop  L10898 p1584  ArrayP[?]  0 const(())  L5089 p1720 区間 0 const(())  L10899 call_n ll_arraycopy__arrayPtr_arrayPtr_Signed_Signed_Signed (引数 2)
+loop  L10938 p1627  ArrayP[?]  0 const(())  L5137 p1768 区間 0 const(())  L10939 call_n ll_arraycopy__arrayPtr_arrayPtr_Signed_Signed_Signed (引数 2)
+loop  L10940 p1632  ArrayP[1]  0 const(())  L5132 p1763 区間 0 const(())  L10945 call_n ll_arraycopy__arrayPtr_arrayPtr_Signed_Signed_Signed (引数 1)
+loop  L10941 p1633  PairVal    0 const(())  L5124 p1758 区間 0 const(())  L10944 setarrayitem_gc → p1632.[] (引数 2)
+loop  L10952 p1644  ArrayP[?]  0 const(())  L5148 p1785 区間 0 const(())  L10953 call_n ll_arraycopy__arrayPtr_arrayPtr_Signed_Signed_Signed (引数 2)
+loop  L10992 p1687  ArrayP[?]  0 const(())  L5196 p1833 区間 0 const(())  L10993 call_n ll_arraycopy__arrayPtr_arrayPtr_Signed_Signed_Signed (引数 2)
+loop  L10994 p1692  ArrayP[1]  0 const(())  L5191 p1828 区間 0 const(())  L10999 call_n ll_arraycopy__arrayPtr_arrayPtr_Signed_Signed_Signed (引数 1)
+loop  L10995 p1693  PairVal    0 const(())  L5183 p1823 区間 0 const(())  L10998 setarrayitem_gc → p1692.[] (引数 2)
+loop  L11006 p1704  ArrayP[?]  0 const(())  L5207 p1850 区間 0 const(())  L11007 call_n ll_arraycopy__arrayPtr_arrayPtr_Signed_Signed_Signed (引数 2)
+loop  L11046 p1747  ArrayP[?]  0 const(())  L5255 p1898 区間 0 const(())  L11047 call_n ll_arraycopy__arrayPtr_arrayPtr_Signed_Signed_Signed (引数 2)
+loop  L11048 p1752  ArrayP[1]  0 const(())  L5250 p1893 区間 0 const(())  L11053 call_n ll_arraycopy__arrayPtr_arrayPtr_Signed_Signed_Signed (引数 1)
+loop  L11049 p1753  PairVal    0 const(())  L5242 p1888 区間 0 const(())  L11052 setarrayitem_gc → p1752.[] (引数 2)
+loop  L11060 p1764  ArrayP[?]  0 const(())  L5266 p1915 区間 0 const(())  L11061 call_n ll_arraycopy__arrayPtr_arrayPtr_Signed_Signed_Signed (引数 2)
+loop  L11100 p1807  ArrayP[?]  0 const(())  L5314 p1963 区間 0 const(())  L11101 call_n ll_arraycopy__arrayPtr_arrayPtr_Signed_Signed_Signed (引数 2)
+loop  L11102 p1812  ArrayP[1]  0 const(())  L5309 p1958 区間 0 const(())  L11107 call_n ll_arraycopy__arrayPtr_arrayPtr_Signed_Signed_Signed (引数 1)
+loop  L11103 p1813  PairVal    0 const(())  L5301 p1953 区間 0 const(())  L11106 setarrayitem_gc → p1812.[] (引数 2)
+loop  L11114 p1824  ArrayP[?]  0 const(())  L5325 p1980 区間 0 const(())  L11115 call_n ll_arraycopy__arrayPtr_arrayPtr_Signed_Signed_Signed (引数 2)
+loop  L11154 p1867  ArrayP[?]  0 const(())  L5373 p2028 区間 0 const(())  L11155 call_n ll_arraycopy__arrayPtr_arrayPtr_Signed_Signed_Signed (引数 2)
+loop  L11156 p1872  ArrayP[1]  0 const(())  L5368 p2023 区間 0 const(())  L11161 call_n ll_arraycopy__arrayPtr_arrayPtr_Signed_Signed_Signed (引数 1)
+loop  L11157 p1873  PairVal    0 const(())  L5360 p2018 区間 0 const(())  L11160 setarrayitem_gc → p1872.[] (引数 2)
+loop  L11168 p1884  ArrayP[?]  0 const(())  L5384 p2045 区間 0 const(())  L11169 call_n ll_arraycopy__arrayPtr_arrayPtr_Signed_Signed_Signed (引数 2)
+loop  L11208 p1927  ArrayP[?]  0 const(())  L5432 p2093 区間 0 const(())  L11209 call_n ll_arraycopy__arrayPtr_arrayPtr_Signed_Signed_Signed (引数 2)
+loop  L11210 p1932  ArrayP[1]  0 const(())  L5427 p2088 区間 0 const(())  L11215 call_n ll_arraycopy__arrayPtr_arrayPtr_Signed_Signed_Signed (引数 1)
+loop  L11211 p1933  PairVal    0 const(())  L5419 p2083 区間 0 const(())  L11214 setarrayitem_gc → p1932.[] (引数 2)
+loop  L11222 p1944  ArrayP[?]  0 const(())  L5443 p2110 区間 0 const(())  L11223 call_n ll_arraycopy__arrayPtr_arrayPtr_Signed_Signed_Signed (引数 2)
+loop  L11262 p1987  ArrayP[?]  0 const(())  L5491 p2158 区間 0 const(())  L11263 call_n ll_arraycopy__arrayPtr_arrayPtr_Signed_Signed_Signed (引数 2)
+loop  L11264 p1992  ArrayP[1]  0 const(())  L5486 p2153 区間 0 const(())  L11269 call_n ll_arraycopy__arrayPtr_arrayPtr_Signed_Signed_Signed (引数 1)
+loop  L11265 p1993  PairVal    0 const(())  L5478 p2148 区間 0 const(())  L11268 setarrayitem_gc → p1992.[] (引数 2)
+loop  L11276 p2004  ArrayP[?]  0 const(())  L5502 p2175 区間 0 const(())  L11277 call_n ll_arraycopy__arrayPtr_arrayPtr_Signed_Signed_Signed (引数 2)
+loop  L11316 p2047  ArrayP[?]  0 const(())  L5550 p2223 区間 0 const(())  L11317 call_n ll_arraycopy__arrayPtr_arrayPtr_Signed_Signed_Signed (引数 2)
+loop  L11318 p2052  ArrayP[1]  0 const(())  L5545 p2218 区間 0 const(())  L11323 call_n ll_arraycopy__arrayPtr_arrayPtr_Signed_Signed_Signed (引数 1)
+loop  L11319 p2053  PairVal    0 const(())  L5537 p2213 区間 0 const(())  L11322 setarrayitem_gc → p2052.[] (引数 2)
+loop  L11330 p2064  ArrayP[?]  0 const(())  L5561 p2240 区間 0 const(())  L11331 call_n ll_arraycopy__arrayPtr_arrayPtr_Signed_Signed_Signed (引数 2)
+loop  L11370 p2107  ArrayP[?]  0 const(())  L5609 p2288 区間 0 const(())  L11371 call_n ll_arraycopy__arrayPtr_arrayPtr_Signed_Signed_Signed (引数 2)
+loop  L11372 p2112  ArrayP[1]  0 const(())  L5604 p2283 区間 0 const(())  L11377 call_n ll_arraycopy__arrayPtr_arrayPtr_Signed_Signed_Signed (引数 1)
+loop  L11373 p2113  PairVal    0 const(())  L5596 p2278 区間 0 const(())  L11376 setarrayitem_gc → p2112.[] (引数 2)
+loop  L11384 p2124  ArrayP[?]  0 const(())  L5620 p2305 区間 0 const(())  L11385 call_n ll_arraycopy__arrayPtr_arrayPtr_Signed_Signed_Signed (引数 2)
+loop  L11424 p2167  ArrayP[?]  0 const(())  L5668 p2353 区間 0 const(())  L11425 call_n ll_arraycopy__arrayPtr_arrayPtr_Signed_Signed_Signed (引数 2)
+loop  L11426 p2172  ArrayP[1]  0 const(())  L5663 p2348 区間 0 const(())  L11431 call_n ll_arraycopy__arrayPtr_arrayPtr_Signed_Signed_Signed (引数 1)
+loop  L11427 p2173  PairVal    0 const(())  L5655 p2343 区間 0 const(())  L11430 setarrayitem_gc → p2172.[] (引数 2)
+loop  L11438 p2184  ArrayP[?]  0 const(())  L5679 p2370 区間 0 const(())  L11439 call_n ll_arraycopy__arrayPtr_arrayPtr_Signed_Signed_Signed (引数 2)
+loop  L11478 p2227  ArrayP[?]  0 const(())  L5727 p2418 区間 0 const(())  L11479 call_n ll_arraycopy__arrayPtr_arrayPtr_Signed_Signed_Signed (引数 2)
+loop  L11480 p2232  ArrayP[1]  0 const(())  L5722 p2413 区間 0 const(())  L11485 call_n ll_arraycopy__arrayPtr_arrayPtr_Signed_Signed_Signed (引数 1)
+loop  L11481 p2233  PairVal    0 const(())  L5714 p2408 区間 0 const(())  L11484 setarrayitem_gc → p2232.[] (引数 2)
+loop  L11492 p2244  ArrayP[?]  0 const(())  L5738 p2435 区間 0 const(())  L11493 call_n ll_arraycopy__arrayPtr_arrayPtr_Signed_Signed_Signed (引数 2)
+loop  L11532 p2287  ArrayP[?]  0 const(())  L5786 p2483 区間 0 const(())  L11533 call_n ll_arraycopy__arrayPtr_arrayPtr_Signed_Signed_Signed (引数 2)
+loop  L11534 p2292  ArrayP[1]  0 const(())  L5781 p2478 区間 0 const(())  L11539 call_n ll_arraycopy__arrayPtr_arrayPtr_Signed_Signed_Signed (引数 1)
+loop  L11535 p2293  PairVal    0 const(())  L5773 p2473 区間 0 const(())  L11538 setarrayitem_gc → p2292.[] (引数 2)
+loop  L11546 p2304  ArrayP[?]  0 const(())  L5797 p2500 区間 0 const(())  L11547 call_n ll_arraycopy__arrayPtr_arrayPtr_Signed_Signed_Signed (引数 2)
+loop  L11586 p2347  ArrayP[?]  0 const(())  L5845 p2548 区間 0 const(())  L11587 call_n ll_arraycopy__arrayPtr_arrayPtr_Signed_Signed_Signed (引数 2)
+loop  L11588 p2352  ArrayP[1]  0 const(())  L5840 p2543 区間 0 const(())  L11593 call_n ll_arraycopy__arrayPtr_arrayPtr_Signed_Signed_Signed (引数 1)
+loop  L11589 p2353  PairVal    0 const(())  L5832 p2538 区間 0 const(())  L11592 setarrayitem_gc → p2352.[] (引数 2)
+loop  L11600 p2364  ArrayP[?]  0 const(())  L5856 p2565 区間 0 const(())  L11601 call_n ll_arraycopy__arrayPtr_arrayPtr_Signed_Signed_Signed (引数 2)
+loop  L11640 p2407  ArrayP[?]  0 const(())  L5904 p2613 区間 0 const(())  L11641 call_n ll_arraycopy__arrayPtr_arrayPtr_Signed_Signed_Signed (引数 2)
+loop  L11642 p2412  ArrayP[1]  0 const(())  L5899 p2608 区間 0 const(())  L11647 call_n ll_arraycopy__arrayPtr_arrayPtr_Signed_Signed_Signed (引数 1)
+loop  L11643 p2413  PairVal    0 const(())  L5891 p2603 区間 0 const(())  L11646 setarrayitem_gc → p2412.[] (引数 2)
+loop  L11654 p2424  ArrayP[?]  0 const(())  L5915 p2630 区間 0 const(())  L11655 call_n ll_arraycopy__arrayPtr_arrayPtr_Signed_Signed_Signed (引数 2)
+loop  L11694 p2467  ArrayP[?]  0 const(())  L5963 p2678 区間 0 const(())  L11695 call_n ll_arraycopy__arrayPtr_arrayPtr_Signed_Signed_Signed (引数 2)
+loop  L11696 p2472  ArrayP[1]  0 const(())  L5958 p2673 区間 0 const(())  L11701 call_n ll_arraycopy__arrayPtr_arrayPtr_Signed_Signed_Signed (引数 1)
+loop  L11697 p2473  PairVal    0 const(())  L5950 p2668 区間 0 const(())  L11700 setarrayitem_gc → p2472.[] (引数 2)
+loop  L11708 p2484  ArrayP[?]  0 const(())  L5974 p2695 区間 0 const(())  L11709 call_n ll_arraycopy__arrayPtr_arrayPtr_Signed_Signed_Signed (引数 2)
+loop  L11748 p2527  ArrayP[?]  0 const(())  L6022 p2743 区間 0 const(())  L11749 call_n ll_arraycopy__arrayPtr_arrayPtr_Signed_Signed_Signed (引数 2)
+loop  L11750 p2532  ArrayP[1]  0 const(())  L6017 p2738 区間 0 const(())  L11755 call_n ll_arraycopy__arrayPtr_arrayPtr_Signed_Signed_Signed (引数 1)
+loop  L11751 p2533  PairVal    0 const(())  L6009 p2733 区間 0 const(())  L11754 setarrayitem_gc → p2532.[] (引数 2)
+loop  L11762 p2544  ArrayP[?]  0 const(())  L6033 p2760 区間 0 const(())  L11763 call_n ll_arraycopy__arrayPtr_arrayPtr_Signed_Signed_Signed (引数 2)
+loop  L11802 p2587  ArrayP[?]  0 const(())  L6081 p2808 区間 0 const(())  L11803 call_n ll_arraycopy__arrayPtr_arrayPtr_Signed_Signed_Signed (引数 2)
+loop  L11804 p2592  ArrayP[1]  0 const(())  L6076 p2803 区間 0 const(())  L11809 call_n ll_arraycopy__arrayPtr_arrayPtr_Signed_Signed_Signed (引数 1)
+loop  L11805 p2593  PairVal    0 const(())  L6068 p2798 区間 0 const(())  L11808 setarrayitem_gc → p2592.[] (引数 2)
+loop  L11816 p2604  ArrayP[?]  0 const(())  L6092 p2825 区間 0 const(())  L11817 call_n ll_arraycopy__arrayPtr_arrayPtr_Signed_Signed_Signed (引数 2)
+loop  L11856 p2647  ArrayP[?]  0 const(())  L6140 p2873 区間 0 const(())  L11857 call_n ll_arraycopy__arrayPtr_arrayPtr_Signed_Signed_Signed (引数 2)
+loop  L11858 p2652  ArrayP[1]  0 const(())  L6135 p2868 区間 0 const(())  L11863 call_n ll_arraycopy__arrayPtr_arrayPtr_Signed_Signed_Signed (引数 1)
+loop  L11859 p2653  PairVal    0 const(())  L6127 p2863 区間 0 const(())  L11862 setarrayitem_gc → p2652.[] (引数 2)
+loop  L11870 p2664  ArrayP[?]  0 const(())  L6151 p2890 区間 0 const(())  L11871 call_n ll_arraycopy__arrayPtr_arrayPtr_Signed_Signed_Signed (引数 2)
+loop  L11910 p2707  ArrayP[?]  0 const(())  L6199 p2938 区間 0 const(())  L11911 call_n ll_arraycopy__arrayPtr_arrayPtr_Signed_Signed_Signed (引数 2)
+loop  L11912 p2712  ArrayP[1]  0 const(())  L6194 p2933 区間 0 const(())  L11917 call_n ll_arraycopy__arrayPtr_arrayPtr_Signed_Signed_Signed (引数 1)
+loop  L11913 p2713  PairVal    0 const(())  L6186 p2928 区間 0 const(())  L11916 setarrayitem_gc → p2712.[] (引数 2)
+loop  L11924 p2724  ArrayP[?]  0 const(())  L6210 p2955 区間 0 const(())  L11925 call_n ll_arraycopy__arrayPtr_arrayPtr_Signed_Signed_Signed (引数 2)
+loop  L11964 p2767  ArrayP[?]  0 const(())  L6258 p3003 区間 0 const(())  L11965 call_n ll_arraycopy__arrayPtr_arrayPtr_Signed_Signed_Signed (引数 2)
+loop  L11966 p2772  ArrayP[1]  0 const(())  L6253 p2998 区間 0 const(())  L11971 call_n ll_arraycopy__arrayPtr_arrayPtr_Signed_Signed_Signed (引数 1)
+loop  L11967 p2773  PairVal    0 const(())  L6245 p2993 区間 0 const(())  L11970 setarrayitem_gc → p2772.[] (引数 2)
+loop  L11978 p2784  ArrayP[?]  0 const(())  L6269 p3020 区間 0 const(())  L11979 call_n ll_arraycopy__arrayPtr_arrayPtr_Signed_Signed_Signed (引数 2)
+loop  L12018 p2827  ArrayP[?]  0 const(())  L6317 p3068 区間 0 const(())  L12019 call_n ll_arraycopy__arrayPtr_arrayPtr_Signed_Signed_Signed (引数 2)
+loop  L12020 p2832  ArrayP[1]  0 const(())  L6312 p3063 区間 0 const(())  L12025 call_n ll_arraycopy__arrayPtr_arrayPtr_Signed_Signed_Signed (引数 1)
+loop  L12021 p2833  PairVal    0 const(())  L6304 p3058 区間 0 const(())  L12024 setarrayitem_gc → p2832.[] (引数 2)
+loop  L12032 p2844  ArrayP[?]  0 const(())  L6328 p3085 区間 0 const(())  L12033 call_n ll_arraycopy__arrayPtr_arrayPtr_Signed_Signed_Signed (引数 2)
+loop  L12072 p2887  ArrayP[?]  0 const(())  L6376 p3133 区間 0 const(())  L12073 call_n ll_arraycopy__arrayPtr_arrayPtr_Signed_Signed_Signed (引数 2)
+loop  L12074 p2892  ArrayP[1]  0 const(())  L6371 p3128 区間 0 const(())  L12079 call_n ll_arraycopy__arrayPtr_arrayPtr_Signed_Signed_Signed (引数 1)
+loop  L12075 p2893  PairVal    0 const(())  L6363 p3123 区間 0 const(())  L12078 setarrayitem_gc → p2892.[] (引数 2)
+loop  L12086 p2904  ArrayP[?]  0 const(())  L6387 p3150 区間 0 const(())  L12087 call_n ll_arraycopy__arrayPtr_arrayPtr_Signed_Signed_Signed (引数 2)
+loop  L12126 p2947  ArrayP[?]  0 const(())  L6435 p3198 区間 0 const(())  L12127 call_n ll_arraycopy__arrayPtr_arrayPtr_Signed_Signed_Signed (引数 2)
+loop  L12128 p2952  ArrayP[1]  0 const(())  L6430 p3193 区間 0 const(())  L12133 call_n ll_arraycopy__arrayPtr_arrayPtr_Signed_Signed_Signed (引数 1)
+loop  L12129 p2953  PairVal    0 const(())  L6422 p3188 区間 0 const(())  L12132 setarrayitem_gc → p2952.[] (引数 2)
+loop  L12140 p2964  ArrayP[?]  0 const(())  L6446 p3215 区間 0 const(())  L12141 call_n ll_arraycopy__arrayPtr_arrayPtr_Signed_Signed_Signed (引数 2)
+loop  L12180 p3007  ArrayP[?]  0 const(())  L6494 p3263 区間 0 const(())  L12181 call_n ll_arraycopy__arrayPtr_arrayPtr_Signed_Signed_Signed (引数 2)
+loop  L12182 p3012  ArrayP[1]  0 const(())  L6489 p3258 区間 0 const(())  L12187 call_n ll_arraycopy__arrayPtr_arrayPtr_Signed_Signed_Signed (引数 1)
+loop  L12183 p3013  PairVal    0 const(())  L6481 p3253 区間 0 const(())  L12186 setarrayitem_gc → p3012.[] (引数 2)
+loop  L12194 p3024  ArrayP[?]  0 const(())  L6505 p3280 区間 0 const(())  L12195 call_n ll_arraycopy__arrayPtr_arrayPtr_Signed_Signed_Signed (引数 2)
+loop  L12234 p3067  ArrayP[?]  0 const(())  L6553 p3328 区間 0 const(())  L12235 call_n ll_arraycopy__arrayPtr_arrayPtr_Signed_Signed_Signed (引数 2)
+loop  L12236 p3072  ArrayP[1]  0 const(())  L6548 p3323 区間 0 const(())  L12241 call_n ll_arraycopy__arrayPtr_arrayPtr_Signed_Signed_Signed (引数 1)
+loop  L12237 p3073  PairVal    0 const(())  L6540 p3318 区間 0 const(())  L12240 setarrayitem_gc → p3072.[] (引数 2)
+loop  L12248 p3084  ArrayP[?]  0 const(())  L6564 p3345 区間 0 const(())  L12249 call_n ll_arraycopy__arrayPtr_arrayPtr_Signed_Signed_Signed (引数 2)
+loop  L12288 p3127  ArrayP[?]  0 const(())  L6612 p3393 区間 0 const(())  L12289 call_n ll_arraycopy__arrayPtr_arrayPtr_Signed_Signed_Signed (引数 2)
+loop  L12290 p3132  ArrayP[1]  0 const(())  L6607 p3388 区間 0 const(())  L12295 call_n ll_arraycopy__arrayPtr_arrayPtr_Signed_Signed_Signed (引数 1)
+loop  L12291 p3133  PairVal    0 const(())  L6599 p3383 区間 0 const(())  L12294 setarrayitem_gc → p3132.[] (引数 2)
+loop  L12302 p3144  ArrayP[?]  0 const(())  L6623 p3410 区間 0 const(())  L12303 call_n ll_arraycopy__arrayPtr_arrayPtr_Signed_Signed_Signed (引数 2)
+loop  L12342 p3187  ArrayP[?]  0 const(())  L6671 p3458 区間 0 const(())  L12343 call_n ll_arraycopy__arrayPtr_arrayPtr_Signed_Signed_Signed (引数 2)
+loop  L12344 p3192  ArrayP[1]  0 const(())  L6666 p3453 区間 0 const(())  L12349 call_n ll_arraycopy__arrayPtr_arrayPtr_Signed_Signed_Signed (引数 1)
+loop  L12345 p3193  PairVal    0 const(())  L6658 p3448 区間 0 const(())  L12348 setarrayitem_gc → p3192.[] (引数 2)
+loop  L12356 p3204  ArrayP[?]  0 const(())  L6682 p3475 区間 0 const(())  L12357 call_n ll_arraycopy__arrayPtr_arrayPtr_Signed_Signed_Signed (引数 2)
+loop  L12396 p3247  ArrayP[?]  0 const(())  L6730 p3523 区間 0 const(())  L12397 call_n ll_arraycopy__arrayPtr_arrayPtr_Signed_Signed_Signed (引数 2)
+loop  L12398 p3252  ArrayP[1]  0 const(())  L6725 p3518 区間 0 const(())  L12403 call_n ll_arraycopy__arrayPtr_arrayPtr_Signed_Signed_Signed (引数 1)
+loop  L12399 p3253  PairVal    0 const(())  L6717 p3513 区間 0 const(())  L12402 setarrayitem_gc → p3252.[] (引数 2)
+loop  L12410 p3264  ArrayP[?]  0 const(())  L6741 p3540 区間 0 const(())  L12411 call_n ll_arraycopy__arrayPtr_arrayPtr_Signed_Signed_Signed (引数 2)
+loop  L12450 p3307  ArrayP[?]  0 const(())  L6789 p3588 区間 0 const(())  L12451 call_n ll_arraycopy__arrayPtr_arrayPtr_Signed_Signed_Signed (引数 2)
+loop  L12452 p3312  ArrayP[1]  0 const(())  L6784 p3583 区間 0 const(())  L12457 call_n ll_arraycopy__arrayPtr_arrayPtr_Signed_Signed_Signed (引数 1)
+loop  L12453 p3313  PairVal    0 const(())  L6776 p3578 区間 0 const(())  L12456 setarrayitem_gc → p3312.[] (引数 2)
+loop  L12464 p3324  ArrayP[?]  0 const(())  L6800 p3605 区間 0 const(())  L12465 call_n ll_arraycopy__arrayPtr_arrayPtr_Signed_Signed_Signed (引数 2)
+loop  L12504 p3367  ArrayP[?]  0 const(())  L6848 p3653 区間 0 const(())  L12505 call_n ll_arraycopy__arrayPtr_arrayPtr_Signed_Signed_Signed (引数 2)
+loop  L12506 p3372  ArrayP[1]  0 const(())  L6843 p3648 区間 0 const(())  L12511 call_n ll_arraycopy__arrayPtr_arrayPtr_Signed_Signed_Signed (引数 1)
+loop  L12507 p3373  PairVal    0 const(())  L6835 p3643 区間 0 const(())  L12510 setarrayitem_gc → p3372.[] (引数 2)
+loop  L12518 p3384  ArrayP[?]  0 const(())  L6859 p3670 区間 0 const(())  L12519 call_n ll_arraycopy__arrayPtr_arrayPtr_Signed_Signed_Signed (引数 2)
+loop  L12558 p3427  ArrayP[?]  0 const(())  L6907 p3718 区間 0 const(())  L12559 call_n ll_arraycopy__arrayPtr_arrayPtr_Signed_Signed_Signed (引数 2)
+loop  L12560 p3432  ArrayP[1]  0 const(())  L6902 p3713 区間 0 const(())  L12565 call_n ll_arraycopy__arrayPtr_arrayPtr_Signed_Signed_Signed (引数 1)
+loop  L12561 p3433  PairVal    0 const(())  L6894 p3708 区間 0 const(())  L12564 setarrayitem_gc → p3432.[] (引数 2)
+loop  L12572 p3444  ArrayP[?]  0 const(())  L6918 p3735 区間 0 const(())  L12573 call_n ll_arraycopy__arrayPtr_arrayPtr_Signed_Signed_Signed (引数 2)
+loop  L12612 p3487  ArrayP[?]  0 const(())  L6966 p3783 区間 0 const(())  L12613 call_n ll_arraycopy__arrayPtr_arrayPtr_Signed_Signed_Signed (引数 2)
+loop  L12614 p3492  ArrayP[1]  0 const(())  L6961 p3778 区間 0 const(())  L12619 call_n ll_arraycopy__arrayPtr_arrayPtr_Signed_Signed_Signed (引数 1)
+loop  L12615 p3493  PairVal    0 const(())  L6953 p3773 区間 0 const(())  L12618 setarrayitem_gc → p3492.[] (引数 2)
+loop  L12626 p3504  ArrayP[?]  0 const(())  L6977 p3800 区間 0 const(())  L12627 call_n ll_arraycopy__arrayPtr_arrayPtr_Signed_Signed_Signed (引数 2)
+loop  L12666 p3547  ArrayP[?]  0 const(())  L7025 p3848 区間 0 const(())  L12667 call_n ll_arraycopy__arrayPtr_arrayPtr_Signed_Signed_Signed (引数 2)
+loop  L12668 p3552  ArrayP[1]  0 const(())  L7020 p3843 区間 0 const(())  L12673 call_n ll_arraycopy__arrayPtr_arrayPtr_Signed_Signed_Signed (引数 1)
+loop  L12669 p3553  PairVal    0 const(())  L7012 p3838 区間 0 const(())  L12672 setarrayitem_gc → p3552.[] (引数 2)
+loop  L12680 p3564  ArrayP[?]  0 const(())  L7036 p3865 区間 0 const(())  L12681 call_n ll_arraycopy__arrayPtr_arrayPtr_Signed_Signed_Signed (引数 2)
+loop  L12720 p3607  ArrayP[?]  0 const(())  L7084 p3913 区間 0 const(())  L12721 call_n ll_arraycopy__arrayPtr_arrayPtr_Signed_Signed_Signed (引数 2)
+loop  L12722 p3612  ArrayP[1]  0 const(())  L7079 p3908 区間 0 const(())  L12727 call_n ll_arraycopy__arrayPtr_arrayPtr_Signed_Signed_Signed (引数 1)
+loop  L12723 p3613  PairVal    0 const(())  L7071 p3903 区間 0 const(())  L12726 setarrayitem_gc → p3612.[] (引数 2)
+loop  L12734 p3624  ArrayP[?]  0 const(())  L7095 p3930 区間 0 const(())  L12735 call_n ll_arraycopy__arrayPtr_arrayPtr_Signed_Signed_Signed (引数 2)
+loop  L12774 p3667  ArrayP[?]  0 const(())  L7143 p3978 区間 0 const(())  L12775 call_n ll_arraycopy__arrayPtr_arrayPtr_Signed_Signed_Signed (引数 2)
+loop  L12776 p3672  ArrayP[1]  0 const(())  L7138 p3973 区間 0 const(())  L12781 call_n ll_arraycopy__arrayPtr_arrayPtr_Signed_Signed_Signed (引数 1)
+loop  L12777 p3673  PairVal    0 const(())  L7130 p3968 区間 0 const(())  L12780 setarrayitem_gc → p3672.[] (引数 2)
+loop  L12788 p3684  ArrayP[?]  0 const(())  L7154 p3995 区間 0 const(())  L12789 call_n ll_arraycopy__arrayPtr_arrayPtr_Signed_Signed_Signed (引数 2)
+loop  L12828 p3727  ArrayP[?]  0 const(())  L7202 p4043 区間 0 const(())  L12829 call_n ll_arraycopy__arrayPtr_arrayPtr_Signed_Signed_Signed (引数 2)
+loop  L12830 p3732  ArrayP[1]  0 const(())  L7197 p4038 区間 0 const(())  L12835 call_n ll_arraycopy__arrayPtr_arrayPtr_Signed_Signed_Signed (引数 1)
+loop  L12831 p3733  PairVal    0 const(())  L7189 p4033 区間 0 const(())  L12834 setarrayitem_gc → p3732.[] (引数 2)
+loop  L12842 p3744  ArrayP[?]  0 const(())  L7213 p4060 区間 0 const(())  L12843 call_n ll_arraycopy__arrayPtr_arrayPtr_Signed_Signed_Signed (引数 2)
+loop  L12882 p3787  ArrayP[?]  0 const(())  L7261 p4108 区間 0 const(())  L12883 call_n ll_arraycopy__arrayPtr_arrayPtr_Signed_Signed_Signed (引数 2)
+loop  L12884 p3792  ArrayP[1]  0 const(())  L7256 p4103 区間 0 const(())  L12889 call_n ll_arraycopy__arrayPtr_arrayPtr_Signed_Signed_Signed (引数 1)
+loop  L12885 p3793  PairVal    0 const(())  L7248 p4098 区間 0 const(())  L12888 setarrayitem_gc → p3792.[] (引数 2)
+loop  L12896 p3804  ArrayP[?]  0 const(())  L7272 p4125 区間 0 const(())  L12897 call_n ll_arraycopy__arrayPtr_arrayPtr_Signed_Signed_Signed (引数 2)
+loop  L12936 p3847  ArrayP[?]  0 const(())  L7320 p4173 区間 0 const(())  L12937 call_n ll_arraycopy__arrayPtr_arrayPtr_Signed_Signed_Signed (引数 2)
+loop  L12938 p3852  ArrayP[1]  0 const(())  L7315 p4168 区間 0 const(())  L12943 call_n ll_arraycopy__arrayPtr_arrayPtr_Signed_Signed_Signed (引数 1)
+loop  L12939 p3853  PairVal    0 const(())  L7307 p4163 区間 0 const(())  L12942 setarrayitem_gc → p3852.[] (引数 2)
+loop  L12950 p3864  ArrayP[?]  0 const(())  L7331 p4190 区間 0 const(())  L12951 call_n ll_arraycopy__arrayPtr_arrayPtr_Signed_Signed_Signed (引数 2)
+loop  L12990 p3907  ArrayP[?]  0 const(())  L7379 p4238 区間 0 const(())  L12991 call_n ll_arraycopy__arrayPtr_arrayPtr_Signed_Signed_Signed (引数 2)
+loop  L12992 p3912  ArrayP[1]  0 const(())  L7374 p4233 区間 0 const(())  L12997 call_n ll_arraycopy__arrayPtr_arrayPtr_Signed_Signed_Signed (引数 1)
+loop  L12993 p3913  PairVal    0 const(())  L7366 p4228 区間 0 const(())  L12996 setarrayitem_gc → p3912.[] (引数 2)
+loop  L13004 p3924  ArrayP[?]  0 const(())  L7390 p4255 区間 0 const(())  L13005 call_n ll_arraycopy__arrayPtr_arrayPtr_Signed_Signed_Signed (引数 2)
+loop  L13044 p3967  ArrayP[?]  0 const(())  L7438 p4303 区間 0 const(())  L13045 call_n ll_arraycopy__arrayPtr_arrayPtr_Signed_Signed_Signed (引数 2)
+loop  L13046 p3972  ArrayP[1]  0 const(())  L7433 p4298 区間 0 const(())  L13051 call_n ll_arraycopy__arrayPtr_arrayPtr_Signed_Signed_Signed (引数 1)
+loop  L13047 p3973  PairVal    0 const(())  L7425 p4293 区間 0 const(())  L13050 setarrayitem_gc → p3972.[] (引数 2)
+loop  L13058 p3984  ArrayP[?]  0 const(())  L7449 p4320 区間 0 const(())  L13059 call_n ll_arraycopy__arrayPtr_arrayPtr_Signed_Signed_Signed (引数 2)
+loop  L13098 p4027  ArrayP[?]  0 const(())  L7497 p4368 区間 0 const(())  L13099 call_n ll_arraycopy__arrayPtr_arrayPtr_Signed_Signed_Signed (引数 2)
+loop  L13100 p4032  ArrayP[1]  0 const(())  L7492 p4363 区間 0 const(())  L13105 call_n ll_arraycopy__arrayPtr_arrayPtr_Signed_Signed_Signed (引数 1)
+loop  L13101 p4033  PairVal    0 const(())  L7484 p4358 区間 0 const(())  L13104 setarrayitem_gc → p4032.[] (引数 2)
+loop  L13112 p4044  ArrayP[?]  0 const(())  L7508 p4385 区間 0 const(())  L13113 call_n ll_arraycopy__arrayPtr_arrayPtr_Signed_Signed_Signed (引数 2)
+loop  L13152 p4087  ArrayP[?]  0 const(())  L7556 p4433 区間 0 const(())  L13153 call_n ll_arraycopy__arrayPtr_arrayPtr_Signed_Signed_Signed (引数 2)
+loop  L13154 p4092  ArrayP[1]  0 const(())  L7551 p4428 区間 0 const(())  L13159 call_n ll_arraycopy__arrayPtr_arrayPtr_Signed_Signed_Signed (引数 1)
+loop  L13155 p4093  PairVal    0 const(())  L7543 p4423 区間 0 const(())  L13158 setarrayitem_gc → p4092.[] (引数 2)
+loop  L13166 p4104  ArrayP[?]  0 const(())  L7567 p4450 区間 0 const(())  L13167 call_n ll_arraycopy__arrayPtr_arrayPtr_Signed_Signed_Signed (引数 2)
+loop  L13206 p4147  ArrayP[?]  0 const(())  L7615 p4498 区間 0 const(())  L13207 call_n ll_arraycopy__arrayPtr_arrayPtr_Signed_Signed_Signed (引数 2)
+loop  L13208 p4152  ArrayP[1]  0 const(())  L7610 p4493 区間 0 const(())  L13213 call_n ll_arraycopy__arrayPtr_arrayPtr_Signed_Signed_Signed (引数 1)
+loop  L13209 p4153  PairVal    0 const(())  L7602 p4488 区間 0 const(())  L13212 setarrayitem_gc → p4152.[] (引数 2)
+loop  L13220 p4164  ArrayP[?]  0 const(())  L7626 p4515 区間 0 const(())  L13221 call_n ll_arraycopy__arrayPtr_arrayPtr_Signed_Signed_Signed (引数 2)
+loop  L13260 p4207  ArrayP[?]  0 const(())  L7674 p4563 区間 0 const(())  L13261 call_n ll_arraycopy__arrayPtr_arrayPtr_Signed_Signed_Signed (引数 2)
+loop  L13262 p4212  ArrayP[1]  0 const(())  L7669 p4558 区間 0 const(())  L13267 call_n ll_arraycopy__arrayPtr_arrayPtr_Signed_Signed_Signed (引数 1)
+loop  L13263 p4213  PairVal    0 const(())  L7661 p4553 区間 0 const(())  L13266 setarrayitem_gc → p4212.[] (引数 2)
+loop  L13274 p4224  ArrayP[?]  0 const(())  L7685 p4580 区間 0 const(())  L13275 call_n ll_arraycopy__arrayPtr_arrayPtr_Signed_Signed_Signed (引数 2)
+loop  L13314 p4267  ArrayP[?]  0 const(())  L7733 p4628 区間 0 const(())  L13315 call_n ll_arraycopy__arrayPtr_arrayPtr_Signed_Signed_Signed (引数 2)
+loop  L13316 p4272  ArrayP[1]  0 const(())  L7728 p4623 区間 0 const(())  L13321 call_n ll_arraycopy__arrayPtr_arrayPtr_Signed_Signed_Signed (引数 1)
+loop  L13317 p4273  PairVal    0 const(())  L7720 p4618 区間 0 const(())  L13320 setarrayitem_gc → p4272.[] (引数 2)
+loop  L13328 p4284  ArrayP[?]  0 const(())  L7744 p4645 区間 0 const(())  L13329 call_n ll_arraycopy__arrayPtr_arrayPtr_Signed_Signed_Signed (引数 2)
+loop  L13368 p4327  ArrayP[?]  0 const(())  L7792 p4693 区間 0 const(())  L13369 call_n ll_arraycopy__arrayPtr_arrayPtr_Signed_Signed_Signed (引数 2)
+loop  L13370 p4332  ArrayP[1]  0 const(())  L7787 p4688 区間 0 const(())  L13375 call_n ll_arraycopy__arrayPtr_arrayPtr_Signed_Signed_Signed (引数 1)
+loop  L13371 p4333  PairVal    0 const(())  L7779 p4683 区間 0 const(())  L13374 setarrayitem_gc → p4332.[] (引数 2)
+loop  L13382 p4344  ArrayP[?]  0 const(())  L7803 p4710 区間 0 const(())  L13383 call_n ll_arraycopy__arrayPtr_arrayPtr_Signed_Signed_Signed (引数 2)
+loop  L13422 p4387  ArrayP[?]  0 const(())  L7851 p4758 区間 0 const(())  L13423 call_n ll_arraycopy__arrayPtr_arrayPtr_Signed_Signed_Signed (引数 2)
+loop  L13424 p4392  ArrayP[1]  0 const(())  L7846 p4753 区間 0 const(())  L13429 call_n ll_arraycopy__arrayPtr_arrayPtr_Signed_Signed_Signed (引数 1)
+loop  L13425 p4393  PairVal    0 const(())  L7838 p4748 区間 0 const(())  L13428 setarrayitem_gc → p4392.[] (引数 2)
+loop  L13436 p4404  ArrayP[?]  0 const(())  L7862 p4775 区間 0 const(())  L13437 call_n ll_arraycopy__arrayPtr_arrayPtr_Signed_Signed_Signed (引数 2)
+loop  L13476 p4447  ArrayP[?]  0 const(())  L7910 p4823 区間 0 const(())  L13477 call_n ll_arraycopy__arrayPtr_arrayPtr_Signed_Signed_Signed (引数 2)
+loop  L13478 p4452  ArrayP[1]  0 const(())  L7905 p4818 区間 0 const(())  L13483 call_n ll_arraycopy__arrayPtr_arrayPtr_Signed_Signed_Signed (引数 1)
+loop  L13479 p4453  PairVal    0 const(())  L7897 p4813 区間 0 const(())  L13482 setarrayitem_gc → p4452.[] (引数 2)
+loop  L13490 p4464  ArrayP[?]  0 const(())  L7921 p4840 区間 0 const(())  L13491 call_n ll_arraycopy__arrayPtr_arrayPtr_Signed_Signed_Signed (引数 2)
+loop  L13530 p4507  ArrayP[?]  0 const(())  L7969 p4888 区間 0 const(())  L13531 call_n ll_arraycopy__arrayPtr_arrayPtr_Signed_Signed_Signed (引数 2)
+loop  L13532 p4512  ArrayP[1]  0 const(())  L7964 p4883 区間 0 const(())  L13537 call_n ll_arraycopy__arrayPtr_arrayPtr_Signed_Signed_Signed (引数 1)
+loop  L13533 p4513  PairVal    0 const(())  L7956 p4878 区間 0 const(())  L13536 setarrayitem_gc → p4512.[] (引数 2)
+loop  L13544 p4524  ArrayP[?]  0 const(())  L7980 p4905 区間 0 const(())  L13545 call_n ll_arraycopy__arrayPtr_arrayPtr_Signed_Signed_Signed (引数 2)
+loop  L13584 p4567  ArrayP[?]  0 const(())  L8028 p4953 区間 0 const(())  L13585 call_n ll_arraycopy__arrayPtr_arrayPtr_Signed_Signed_Signed (引数 2)
+loop  L13586 p4572  ArrayP[1]  0 const(())  L8023 p4948 区間 0 const(())  L13591 call_n ll_arraycopy__arrayPtr_arrayPtr_Signed_Signed_Signed (引数 1)
+loop  L13587 p4573  PairVal    0 const(())  L8015 p4943 区間 0 const(())  L13590 setarrayitem_gc → p4572.[] (引数 2)
+loop  L13598 p4584  ArrayP[?]  0 const(())  L8039 p4970 区間 0 const(())  L13599 call_n ll_arraycopy__arrayPtr_arrayPtr_Signed_Signed_Signed (引数 2)
+loop  L13638 p4627  ArrayP[?]  0 const(())  L8087 p5018 区間 0 const(())  L13639 call_n ll_arraycopy__arrayPtr_arrayPtr_Signed_Signed_Signed (引数 2)
+loop  L13640 p4632  ArrayP[1]  0 const(())  L8082 p5013 区間 0 const(())  L13645 call_n ll_arraycopy__arrayPtr_arrayPtr_Signed_Signed_Signed (引数 1)
+loop  L13641 p4633  PairVal    0 const(())  L8074 p5008 区間 0 const(())  L13644 setarrayitem_gc → p4632.[] (引数 2)
+loop  L13652 p4644  ArrayP[?]  0 const(())  L8098 p5035 区間 0 const(())  L13653 call_n ll_arraycopy__arrayPtr_arrayPtr_Signed_Signed_Signed (引数 2)
+loop  L13692 p4687  ArrayP[?]  0 const(())  L8146 p5083 区間 0 const(())  L13693 call_n ll_arraycopy__arrayPtr_arrayPtr_Signed_Signed_Signed (引数 2)
+loop  L13694 p4692  ArrayP[1]  0 const(())  L8141 p5078 区間 0 const(())  L13699 call_n ll_arraycopy__arrayPtr_arrayPtr_Signed_Signed_Signed (引数 1)
+loop  L13695 p4693  PairVal    0 const(())  L8133 p5073 区間 0 const(())  L13698 setarrayitem_gc → p4692.[] (引数 2)
+loop  L13706 p4704  ArrayP[?]  0 const(())  L8157 p5100 区間 0 const(())  L13707 call_n ll_arraycopy__arrayPtr_arrayPtr_Signed_Signed_Signed (引数 2)
+loop  L13746 p4747  ArrayP[?]  0 const(())  L8205 p5148 区間 0 const(())  L13747 call_n ll_arraycopy__arrayPtr_arrayPtr_Signed_Signed_Signed (引数 2)
+loop  L13748 p4752  ArrayP[1]  0 const(())  L8200 p5143 区間 0 const(())  L13753 call_n ll_arraycopy__arrayPtr_arrayPtr_Signed_Signed_Signed (引数 1)
+loop  L13749 p4753  PairVal    0 const(())  L8192 p5138 区間 0 const(())  L13752 setarrayitem_gc → p4752.[] (引数 2)
+loop  L13760 p4764  ArrayP[?]  0 const(())  L8216 p5165 区間 0 const(())  L13761 call_n ll_arraycopy__arrayPtr_arrayPtr_Signed_Signed_Signed (引数 2)
+loop  L13800 p4807  ArrayP[?]  0 const(())  L8264 p5213 区間 0 const(())  L13801 call_n ll_arraycopy__arrayPtr_arrayPtr_Signed_Signed_Signed (引数 2)
+loop  L13802 p4812  ArrayP[1]  0 const(())  L8259 p5208 区間 0 const(())  L13807 call_n ll_arraycopy__arrayPtr_arrayPtr_Signed_Signed_Signed (引数 1)
+loop  L13803 p4813  PairVal    0 const(())  L8251 p5203 区間 0 const(())  L13806 setarrayitem_gc → p4812.[] (引数 2)
+loop  L13814 p4824  ArrayP[?]  0 const(())  L8275 p5230 区間 0 const(())  L13815 call_n ll_arraycopy__arrayPtr_arrayPtr_Signed_Signed_Signed (引数 2)
+loop  L13854 p4867  ArrayP[?]  0 const(())  L8323 p5278 区間 0 const(())  L13855 call_n ll_arraycopy__arrayPtr_arrayPtr_Signed_Signed_Signed (引数 2)
+loop  L13856 p4872  ArrayP[1]  0 const(())  L8318 p5273 区間 0 const(())  L13861 call_n ll_arraycopy__arrayPtr_arrayPtr_Signed_Signed_Signed (引数 1)
+loop  L13857 p4873  PairVal    0 const(())  L8310 p5268 区間 0 const(())  L13860 setarrayitem_gc → p4872.[] (引数 2)
+loop  L13868 p4884  ArrayP[?]  0 const(())  L8334 p5295 区間 0 const(())  L13869 call_n ll_arraycopy__arrayPtr_arrayPtr_Signed_Signed_Signed (引数 2)
+loop  L13908 p4927  ArrayP[?]  0 const(())  L8382 p5343 区間 0 const(())  L13909 call_n ll_arraycopy__arrayPtr_arrayPtr_Signed_Signed_Signed (引数 2)
+loop  L13910 p4932  ArrayP[1]  0 const(())  L8377 p5338 区間 0 const(())  L13915 call_n ll_arraycopy__arrayPtr_arrayPtr_Signed_Signed_Signed (引数 1)
+loop  L13911 p4933  PairVal    0 const(())  L8369 p5333 区間 0 const(())  L13914 setarrayitem_gc → p4932.[] (引数 2)
+loop  L13922 p4944  ArrayP[?]  0 const(())  L8393 p5360 区間 0 const(())  L13923 call_n ll_arraycopy__arrayPtr_arrayPtr_Signed_Signed_Signed (引数 2)
+loop  L13962 p4987  ArrayP[?]  0 const(())  L8441 p5408 区間 0 const(())  L13963 call_n ll_arraycopy__arrayPtr_arrayPtr_Signed_Signed_Signed (引数 2)
+loop  L13964 p4992  ArrayP[1]  0 const(())  L8436 p5403 区間 0 const(())  L13969 call_n ll_arraycopy__arrayPtr_arrayPtr_Signed_Signed_Signed (引数 1)
+loop  L13965 p4993  PairVal    0 const(())  L8428 p5398 区間 0 const(())  L13968 setarrayitem_gc → p4992.[] (引数 2)
+loop  L13976 p5004  ArrayP[?]  0 const(())  L8452 p5425 区間 0 const(())  L13977 call_n ll_arraycopy__arrayPtr_arrayPtr_Signed_Signed_Signed (引数 2)
+loop  L14016 p5047  ArrayP[?]  0 const(())  L8500 p5473 区間 0 const(())  L14017 call_n ll_arraycopy__arrayPtr_arrayPtr_Signed_Signed_Signed (引数 2)
+loop  L14018 p5052  ArrayP[1]  0 const(())  L8495 p5468 区間 0 const(())  L14023 call_n ll_arraycopy__arrayPtr_arrayPtr_Signed_Signed_Signed (引数 1)
+loop  L14019 p5053  PairVal    0 const(())  L8487 p5463 区間 0 const(())  L14022 setarrayitem_gc → p5052.[] (引数 2)
+loop  L14030 p5064  ArrayP[?]  0 const(())  L8511 p5490 区間 0 const(())  L14031 call_n ll_arraycopy__arrayPtr_arrayPtr_Signed_Signed_Signed (引数 2)
+loop  L14070 p5107  ArrayP[?]  0 const(())  L8559 p5538 区間 0 const(())  L14071 call_n ll_arraycopy__arrayPtr_arrayPtr_Signed_Signed_Signed (引数 2)
+loop  L14072 p5112  ArrayP[1]  0 const(())  L8554 p5533 区間 0 const(())  L14077 call_n ll_arraycopy__arrayPtr_arrayPtr_Signed_Signed_Signed (引数 1)
+loop  L14073 p5113  PairVal    0 const(())  L8546 p5528 区間 0 const(())  L14076 setarrayitem_gc → p5112.[] (引数 2)
+loop  L14084 p5124  ArrayP[?]  0 const(())  L8570 p5555 区間 0 const(())  L14085 call_n ll_arraycopy__arrayPtr_arrayPtr_Signed_Signed_Signed (引数 2)
+loop  L14124 p5167  ArrayP[?]  0 const(())  L8618 p5603 区間 0 const(())  L14125 call_n ll_arraycopy__arrayPtr_arrayPtr_Signed_Signed_Signed (引数 2)
+loop  L14126 p5172  ArrayP[1]  0 const(())  L8613 p5598 区間 0 const(())  L14131 call_n ll_arraycopy__arrayPtr_arrayPtr_Signed_Signed_Signed (引数 1)
+loop  L14127 p5173  PairVal    0 const(())  L8605 p5593 区間 0 const(())  L14130 setarrayitem_gc → p5172.[] (引数 2)
+loop  L14138 p5184  ArrayP[?]  0 const(())  L8629 p5620 区間 0 const(())  L14139 call_n ll_arraycopy__arrayPtr_arrayPtr_Signed_Signed_Signed (引数 2)
+loop  L14178 p5227  ArrayP[?]  0 const(())  L8677 p5668 区間 0 const(())  L14179 call_n ll_arraycopy__arrayPtr_arrayPtr_Signed_Signed_Signed (引数 2)
+loop  L14180 p5232  ArrayP[1]  0 const(())  L8672 p5663 区間 0 const(())  L14185 call_n ll_arraycopy__arrayPtr_arrayPtr_Signed_Signed_Signed (引数 1)
+loop  L14181 p5233  PairVal    0 const(())  L8664 p5658 区間 0 const(())  L14184 setarrayitem_gc → p5232.[] (引数 2)
+loop  L14192 p5244  ArrayP[?]  0 const(())  L8688 p5685 区間 0 const(())  L14193 call_n ll_arraycopy__arrayPtr_arrayPtr_Signed_Signed_Signed (引数 2)
+loop  L14232 p5287  ArrayP[?]  0 const(())  L8736 p5733 区間 0 const(())  L14233 call_n ll_arraycopy__arrayPtr_arrayPtr_Signed_Signed_Signed (引数 2)
+loop  L14234 p5292  ArrayP[1]  0 const(())  L8731 p5728 区間 0 const(())  L14239 call_n ll_arraycopy__arrayPtr_arrayPtr_Signed_Signed_Signed (引数 1)
+loop  L14235 p5293  PairVal    0 const(())  L8723 p5723 区間 0 const(())  L14238 setarrayitem_gc → p5292.[] (引数 2)
+loop  L14246 p5304  ArrayP[?]  0 const(())  L8747 p5750 区間 0 const(())  L14247 call_n ll_arraycopy__arrayPtr_arrayPtr_Signed_Signed_Signed (引数 2)
+loop  L14286 p5347  ArrayP[?]  0 const(())  L8795 p5798 区間 0 const(())  L14287 call_n ll_arraycopy__arrayPtr_arrayPtr_Signed_Signed_Signed (引数 2)
+loop  L14288 p5352  ArrayP[1]  0 const(())  L8790 p5793 区間 0 const(())  L14293 call_n ll_arraycopy__arrayPtr_arrayPtr_Signed_Signed_Signed (引数 1)
+loop  L14289 p5353  PairVal    0 const(())  L8782 p5788 区間 0 const(())  L14292 setarrayitem_gc → p5352.[] (引数 2)
+loop  L14300 p5364  ArrayP[?]  0 const(())  L8806 p5815 区間 0 const(())  L14301 call_n ll_arraycopy__arrayPtr_arrayPtr_Signed_Signed_Signed (引数 2)
+loop  L14340 p5407  ArrayP[?]  0 const(())  L8854 p5863 区間 0 const(())  L14341 call_n ll_arraycopy__arrayPtr_arrayPtr_Signed_Signed_Signed (引数 2)
+loop  L14342 p5412  ArrayP[1]  0 const(())  L8849 p5858 区間 0 const(())  L14347 call_n ll_arraycopy__arrayPtr_arrayPtr_Signed_Signed_Signed (引数 1)
+loop  L14343 p5413  PairVal    0 const(())  L8841 p5853 区間 0 const(())  L14346 setarrayitem_gc → p5412.[] (引数 2)
+loop  L14354 p5424  ArrayP[?]  0 const(())  L8865 p5880 区間 0 const(())  L14355 call_n ll_arraycopy__arrayPtr_arrayPtr_Signed_Signed_Signed (引数 2)
+loop  L14394 p5467  ArrayP[?]  0 const(())  L8913 p5928 区間 0 const(())  L14395 call_n ll_arraycopy__arrayPtr_arrayPtr_Signed_Signed_Signed (引数 2)
+loop  L14396 p5472  ArrayP[1]  0 const(())  L8908 p5923 区間 0 const(())  L14401 call_n ll_arraycopy__arrayPtr_arrayPtr_Signed_Signed_Signed (引数 1)
+loop  L14397 p5473  PairVal    0 const(())  L8900 p5918 区間 0 const(())  L14400 setarrayitem_gc → p5472.[] (引数 2)
+loop  L14408 p5484  ArrayP[?]  0 const(())  L8924 p5945 区間 0 const(())  L14409 call_n ll_arraycopy__arrayPtr_arrayPtr_Signed_Signed_Signed (引数 2)
+loop  L14448 p5527  ArrayP[?]  0 const(())  L8972 p5993 区間 0 const(())  L14449 call_n ll_arraycopy__arrayPtr_arrayPtr_Signed_Signed_Signed (引数 2)
+loop  L14450 p5532  ArrayP[1]  0 const(())  L8967 p5988 区間 0 const(())  L14455 call_n ll_arraycopy__arrayPtr_arrayPtr_Signed_Signed_Signed (引数 1)
+loop  L14451 p5533  PairVal    0 const(())  L8959 p5983 区間 0 const(())  L14454 setarrayitem_gc → p5532.[] (引数 2)
+loop  L14462 p5544  ArrayP[?]  0 const(())  L8983 p6010 区間 0 const(())  L14463 call_n ll_arraycopy__arrayPtr_arrayPtr_Signed_Signed_Signed (引数 2)
+loop  L14502 p5587  ArrayP[?]  0 const(())  L9031 p6058 区間 0 const(())  L14503 call_n ll_arraycopy__arrayPtr_arrayPtr_Signed_Signed_Signed (引数 2)
+loop  L14504 p5592  ArrayP[1]  0 const(())  L9026 p6053 区間 0 const(())  L14509 call_n ll_arraycopy__arrayPtr_arrayPtr_Signed_Signed_Signed (引数 1)
+loop  L14505 p5593  PairVal    0 const(())  L9018 p6048 区間 0 const(())  L14508 setarrayitem_gc → p5592.[] (引数 2)
+loop  L14516 p5604  ArrayP[?]  0 const(())  L9042 p6075 区間 0 const(())  L14517 call_n ll_arraycopy__arrayPtr_arrayPtr_Signed_Signed_Signed (引数 2)
+loop  L14556 p5647  ArrayP[?]  0 const(())  L9090 p6123 区間 0 const(())  L14557 call_n ll_arraycopy__arrayPtr_arrayPtr_Signed_Signed_Signed (引数 2)
+loop  L14558 p5652  ArrayP[1]  0 const(())  L9085 p6118 区間 0 const(())  L14563 call_n ll_arraycopy__arrayPtr_arrayPtr_Signed_Signed_Signed (引数 1)
+loop  L14559 p5653  PairVal    0 const(())  L9077 p6113 区間 0 const(())  L14562 setarrayitem_gc → p5652.[] (引数 2)
+loop  L14570 p5664  ArrayP[?]  0 const(())  L9101 p6140 区間 0 const(())  L14571 call_n ll_arraycopy__arrayPtr_arrayPtr_Signed_Signed_Signed (引数 2)
+loop  L14610 p5707  ArrayP[?]  0 const(())  L9149 p6188 区間 0 const(())  L14611 call_n ll_arraycopy__arrayPtr_arrayPtr_Signed_Signed_Signed (引数 2)
+loop  L14612 p5712  ArrayP[1]  0 const(())  L9144 p6183 区間 0 const(())  L14617 call_n ll_arraycopy__arrayPtr_arrayPtr_Signed_Signed_Signed (引数 1)
+loop  L14613 p5713  PairVal    0 const(())  L9136 p6178 区間 0 const(())  L14616 setarrayitem_gc → p5712.[] (引数 2)
+loop  L14624 p5724  ArrayP[?]  0 const(())  L9160 p6205 区間 0 const(())  L14625 call_n ll_arraycopy__arrayPtr_arrayPtr_Signed_Signed_Signed (引数 2)
+loop  L14664 p5767  ArrayP[?]  0 const(())  L9208 p6253 区間 0 const(())  L14665 call_n ll_arraycopy__arrayPtr_arrayPtr_Signed_Signed_Signed (引数 2)
+loop  L14666 p5772  ArrayP[1]  0 const(())  L9203 p6248 区間 0 const(())  L14671 call_n ll_arraycopy__arrayPtr_arrayPtr_Signed_Signed_Signed (引数 1)
+loop  L14667 p5773  PairVal    0 const(())  L9195 p6243 区間 0 const(())  L14670 setarrayitem_gc → p5772.[] (引数 2)
+loop  L14678 p5784  ArrayP[?]  0 const(())  L9219 p6270 区間 0 const(())  L14679 call_n ll_arraycopy__arrayPtr_arrayPtr_Signed_Signed_Signed (引数 2)
+loop  L14718 p5827  ArrayP[?]  0 const(())  L9267 p6318 区間 0 const(())  L14719 call_n ll_arraycopy__arrayPtr_arrayPtr_Signed_Signed_Signed (引数 2)
+loop  L14720 p5832  ArrayP[1]  0 const(())  L9262 p6313 区間 0 const(())  L14725 call_n ll_arraycopy__arrayPtr_arrayPtr_Signed_Signed_Signed (引数 1)
+loop  L14721 p5833  PairVal    0 const(())  L9254 p6308 区間 0 const(())  L14724 setarrayitem_gc → p5832.[] (引数 2)
+loop  L14732 p5844  ArrayP[?]  0 const(())  L9278 p6335 区間 0 const(())  L14733 call_n ll_arraycopy__arrayPtr_arrayPtr_Signed_Signed_Signed (引数 2)
+loop  L14772 p5887  ArrayP[?]  0 const(())  L9326 p6383 区間 0 const(())  L14773 call_n ll_arraycopy__arrayPtr_arrayPtr_Signed_Signed_Signed (引数 2)
+loop  L14774 p5892  ArrayP[1]  0 const(())  L9321 p6378 区間 0 const(())  L14779 call_n ll_arraycopy__arrayPtr_arrayPtr_Signed_Signed_Signed (引数 1)
+loop  L14775 p5893  PairVal    0 const(())  L9313 p6373 区間 0 const(())  L14778 setarrayitem_gc → p5892.[] (引数 2)
+loop  L14786 p5904  ArrayP[?]  0 const(())  L9337 p6400 区間 0 const(())  L14787 call_n ll_arraycopy__arrayPtr_arrayPtr_Signed_Signed_Signed (引数 2)
+loop  L14826 p5947  ArrayP[?]  0 const(())  L9385 p6448 区間 0 const(())  L14827 call_n ll_arraycopy__arrayPtr_arrayPtr_Signed_Signed_Signed (引数 2)
+loop  L14828 p5952  ArrayP[1]  0 const(())  L9380 p6443 区間 0 const(())  L14833 call_n ll_arraycopy__arrayPtr_arrayPtr_Signed_Signed_Signed (引数 1)
+loop  L14829 p5953  PairVal    0 const(())  L9372 p6438 区間 0 const(())  L14832 setarrayitem_gc → p5952.[] (引数 2)
+loop  L14840 p5964  ArrayP[?]  0 const(())  L9396 p6465 区間 0 const(())  L14841 call_n ll_arraycopy__arrayPtr_arrayPtr_Signed_Signed_Signed (引数 2)
+loop  L14880 p6007  ArrayP[?]  0 const(())  L9444 p6513 区間 0 const(())  L14881 call_n ll_arraycopy__arrayPtr_arrayPtr_Signed_Signed_Signed (引数 2)
+loop  L14882 p6012  ArrayP[1]  0 const(())  L9439 p6508 区間 0 const(())  L14887 call_n ll_arraycopy__arrayPtr_arrayPtr_Signed_Signed_Signed (引数 1)
+loop  L14883 p6013  PairVal    0 const(())  L9431 p6503 区間 0 const(())  L14886 setarrayitem_gc → p6012.[] (引数 2)
+
+注: 型は setfield_gc の descr のクラス名 ({fn=..} は ConstClass を入れたフィールド)。noopt との対応は型・中身・格納関係・区間からの推定 (可変長配列は順序を保って対応させる)。「同点 n」は確定時に同点の候補が n 個あったもの。guard 失敗時にだけ作られる virtual はログに出ない
+
+## CEK-case05-cc.noopt  #6 bridge  Guard 0x7c861983a2f0
+c:\B4\research\eval_applicability_metaJIT\bench\results\runs\20261130-1436-alloc-lambda-cases-cc\logs\CEK-case05-cc.noopt.log  noopt は L14907〜、opt は L14944〜
+
+[型ごとの割り当て数]  opt の各セルは 残/noopt
+
+型         noopt  bridge
+---------  -----  ------
+ArrayP[2]      2     2/2
+AppKont        1     1/1
+ContState      1     0/1
+EvalState      1     0/1
+Frame          1     1/1
+IfKont         1     0/1
+IntVal         1     1/1
+計             8     5/8
+
+[区間ごと]  区間 k = k 番目の debug_merge_point から次まで
+
+区間         noopt                                                              bridge
+-----------  -----------------------------------------------------------------  -----------------------------------
+-1 (先頭)    AppKont, ArrayP[2]×2, ContState, EvalState, Frame, IfKont, IntVal  -
+0 const(())  -                                                                  AppKont, ArrayP[2]×2, Frame, IntVal
+
+[opt に残った割り当て]
+
+part    opt         型         区間         対応する noopt (推定)                  最初の使用 (escape 先)
+------  ----------  ---------  -----------  -------------------------------------  -------------------------------------------
+bridge  L14948 p34  Frame      0 const(())  L14912 p10 区間 -1 (先頭) ※区間が違う  L14964 jump (引数 0)
+bridge  L14949 p36  ArrayP[2]  0 const(())  L14914 p12 区間 -1 (先頭) ※区間が違う  L14959 setfield_gc → p34.inst_vals (引数 1)
+bridge  L14952 p39  AppKont    0 const(())  L14919 p15 区間 -1 (先頭) ※区間が違う  L14964 jump (引数 1)
+bridge  L14953 p41  ArrayP[2]  0 const(())  L14923 p18 区間 -1 (先頭) ※区間が違う  L14963 setfield_gc → p39.inst_vals (引数 1)
+bridge  L14955 p44  IntVal     0 const(())  L14925 p21 区間 -1 (先頭) ※区間が違う  L14957 setarrayitem_gc → p41.[] (引数 2)
+
+注: 型は setfield_gc の descr のクラス名 ({fn=..} は ConstClass を入れたフィールド)。noopt との対応は型・中身・格納関係・区間からの推定 (可変長配列は順序を保って対応させる)。「同点 n」は確定時に同点の候補が n 個あったもの。guard 失敗時にだけ作られる virtual はログに出ない
+
+## CEK-case05-cc.noopt  #7 bridge  Guard 0x7c8619620848
+c:\B4\research\eval_applicability_metaJIT\bench\results\runs\20261130-1436-alloc-lambda-cases-cc\logs\CEK-case05-cc.noopt.log  noopt は L14971〜、opt は L15019〜
+
+[型ごとの割り当て数]  opt の各セルは 残/noopt
+
+型         noopt  bridge
+---------  -----  ------
+ArrayP[?]      2     2/2
+AppKont        1     0/1
+ArrayP[1]      1     1/1
+ContState      1     0/1
+EvalState      1     0/1
+Frame          1     1/1
+計             7     4/7
+
+[区間ごと]  区間 k = k 番目の debug_merge_point から次まで
+
+区間       noopt                                                         bridge
+---------  ------------------------------------------------------------  ----------------------
+-1 (先頭)  AppKont, ArrayP[1], ArrayP[?]×2, ContState, EvalState, Frame  ArrayP[1], ArrayP[?]×2
+0 if       -                                                             Frame
+
+[opt に残った割り当て]
+
+part    opt         型         区間       対応する noopt (推定)                  最初の使用 (escape 先)
+------  ----------  ---------  ---------  -------------------------------------  ---------------------------------------------------------------------------
+bridge  L15024 p50  ArrayP[?]  -1 (先頭)  L14986 p14 区間 -1 (先頭)              L15025 call_n ll_arraycopy__arrayPtr_arrayPtr_Signed_Signed_Signed (引数 2)
+bridge  L15026 p55  ArrayP[1]  -1 (先頭)  L14981 p8 区間 -1 (先頭)               L15028 call_n ll_arraycopy__arrayPtr_arrayPtr_Signed_Signed_Signed (引数 1)
+bridge  L15034 p66  ArrayP[?]  -1 (先頭)  L14996 p30 区間 -1 (先頭)              L15035 call_n ll_arraycopy__arrayPtr_arrayPtr_Signed_Signed_Signed (引数 2)
+bridge  L15045 p78  Frame      0 if       L15005 p40 区間 -1 (先頭) ※区間が違う  L15048 jump (引数 0)
+
+注: 型は setfield_gc の descr のクラス名 ({fn=..} は ConstClass を入れたフィールド)。noopt との対応は型・中身・格納関係・区間からの推定 (可変長配列は順序を保って対応させる)。「同点 n」は確定時に同点の候補が n 個あったもの。guard 失敗時にだけ作られる virtual はログに出ない
+=================== CPS
+## CPS-case05-cc.noopt  #1 loop  if
+c:\B4\research\eval_applicability_metaJIT\bench\results\runs\20261130-1436-alloc-lambda-cases-cc\logs\CPS-case05-cc.noopt.log  noopt は L8〜、opt は L409〜
+
+[型ごとの割り当て数]  opt の各セルは 残/noopt
+
+型                                         noopt  preamble (99990 周)  loop (9998970 周)
+-----------------------------------------  -----  -------------------  -----------------
+ArrayP[1]                                     25                 0/25               0/25
+AppCont{fn=app_k}                             15                 0/15               1/15
+ArrayP[2]                                     11                 0/11               2/11
+ArrayP[0]                                      8                  0/8                0/8
+ArrayP[3]                                      4                  0/4                0/4
+ApplyProcBounce                                3                  0/3                0/3
+Frame                                          3                  0/3                1/3
+ApplyClosureCont{fn=apply_closure_args_k}      2                  0/2                0/2
+ApplyClosureCont{fn=apply_closure_k}           2                  0/2                0/2
+ArrayP[?]                                      1                  0/1                0/1
+EnvRefCont{fn=env_ref_k}                       1                  0/1                0/1
+IfCont{fn=if_k}                                1                  0/1                0/1
+IntVal                                         1                  0/1                1/1
+計                                            77                 0/77               5/77
+
+[区間ごと]  区間 k = k 番目の debug_merge_point から次まで
+
+区間               noopt                                                                                                                                                                                             preamble (99990 周)  loop (9998970 周)
+-----------------  ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------  -------------------  ---------------------------------------------
+0 if               AppCont{fn=app_k}×6, ApplyClosureCont{fn=apply_closure_args_k}, ApplyClosureCont{fn=apply_closure_k}, ApplyProcBounce, ArrayP[0]×4, ArrayP[1]×11, ArrayP[2]×4, ArrayP[3], Frame, IfCont{fn=if_k}  -                    -
+1 apply-closure/1  ApplyClosureCont{fn=apply_closure_args_k}, ApplyClosureCont{fn=apply_closure_k}, ApplyProcBounce, ArrayP[0], ArrayP[1], ArrayP[2]×2, ArrayP[3], EnvRefCont{fn=env_ref_k}, Frame                   -                    -
+2 app/2            AppCont{fn=app_k}×9, ApplyProcBounce, ArrayP[0]×3, ArrayP[1]×13, ArrayP[2]×5, ArrayP[3]×2, ArrayP[?], Frame, IntVal                                                                               -                    -
+3 if               -                                                                                                                                                                                                 -                    AppCont{fn=app_k}, ArrayP[2]×2, Frame, IntVal
+
+[opt に残った割り当て]
+
+part  opt       型                 区間  対応する noopt (推定)               最初の使用 (escape 先)
+----  --------  -----------------  ----  ----------------------------------  -----------------------------------------
+loop  L482 p67  AppCont{fn=app_k}  3 if  L47 p54 区間 0 if ※区間が違う       L499 jump (引数 3)
+loop  L483 p69  ArrayP[2]          3 if  L46 p53 区間 0 if ※区間が違う       L497 setfield_gc → p67.inst_vals (引数 1)
+loop  L485 p72  IntVal             3 if  L239 p289 区間 2 app/2 ※区間が違う  L487 setarrayitem_gc → p69.[] (引数 2)
+loop  L488 p74  Frame              3 if  L395 p477 区間 2 app/2 ※区間が違う  L499 jump (引数 4)
+loop  L489 p76  ArrayP[2]          3 if  L386 p465 区間 2 app/2 ※区間が違う  L492 setfield_gc → p74.inst_vals (引数 1)
+
+注: 型は setfield_gc の descr のクラス名 ({fn=..} は ConstClass を入れたフィールド)。noopt との対応は型・中身・格納関係・区間からの推定 (可変長配列は順序を保って対応させる)。「同点 n」は確定時に同点の候補が n 個あったもの。guard 失敗時にだけ作られる virtual はログに出ない
+
+## CPS-case05-cc.noopt  #2 loop  if
+c:\B4\research\eval_applicability_metaJIT\bench\results\runs\20261130-1436-alloc-lambda-cases-cc\logs\CPS-case05-cc.noopt.log  noopt は L507〜、opt は L710〜
+
+[型ごとの割り当て数]  opt の各セルは 残/noopt
+
+型                 noopt  preamble (99990 周)  loop (9998930 周)
+-----------------  -----  -------------------  -----------------
+ArrayP[1]             20                 0/20               0/20
+AppCont{fn=app_k}     12                 0/12               0/12
+ArrayP[2]              7                  0/7                0/7
+ArrayP[0]              5                  0/5                0/5
+ArrayP[3]              2                  0/2                0/2
+ApplyProcBounce        1                  0/1                0/1
+Frame                  1                  0/1                0/1
+IfCont{fn=if_k}        1                  0/1                0/1
+IntVal                 1                  0/1                0/1
+計                    50                 0/50               0/50
+
+[区間ごと]  区間 k = k 番目の debug_merge_point から次まで
+
+区間  noopt                                                                                                                       preamble (99990 周)  loop (9998930 周)
+----  --------------------------------------------------------------------------------------------------------------------------  -------------------  -----------------
+0 if  AppCont{fn=app_k}×12, ApplyProcBounce, ArrayP[0]×5, ArrayP[1]×20, ArrayP[2]×7, ArrayP[3]×2, Frame, IfCont{fn=if_k}, IntVal  -                    -
+
+[opt に残った割り当て]
+
+(なし: すべて消えた)
+
+注: 型は setfield_gc の descr のクラス名 ({fn=..} は ConstClass を入れたフィールド)。noopt との対応は型・中身・格納関係・区間からの推定 (可変長配列は順序を保って対応させる)。「同点 n」は確定時に同点の候補が n 個あったもの。guard 失敗時にだけ作られる virtual はログに出ない
+
+## CPS-case05-cc.noopt  #3 bridge  Guard 0x785978828578
+c:\B4\research\eval_applicability_metaJIT\bench\results\runs\20261130-1436-alloc-lambda-cases-cc\logs\CPS-case05-cc.noopt.log  noopt は L763〜、opt は L1439〜
+
+[型ごとの割り当て数]  opt の各セルは 残/noopt
+
+型                                    noopt  bridge
+------------------------------------  -----  ------
+ArrayP[1]                                37    8/37
+AppCont{fn=app_k}                        26    4/26
+ArrayP[2]                                12    3/12
+ArrayP[0]                                11    1/11
+ArrayP[?]                                 8     8/8
+Frame                                     5     2/5
+ApplyProcBounce                           4     0/4
+ArrayP[3]                                 4     0/4
+IntVal                                    4     4/4
+IfCont{fn=if_k}                           3     0/3
+MakeClosure2Cont{fn=make_closure2_k}      2     0/2
+MakeClosureCont{fn=make_closure_k}        2     0/2
+PairVal                                   2     2/2
+VectorVal                                 2     2/2
+ClosureVal                                1     0/1
+MakeEnvCont{fn=make_env_k}                1     0/1
+計                                      124  34/124
+
+[区間ごと]  区間 k = k 番目の debug_merge_point から次まで
+
+区間       noopt                                                                                                                                                                                                                    bridge
+---------  -----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------  -------------------------------------------------------------------------------------------------
+-1 (先頭)  AppCont{fn=app_k}×2, ApplyProcBounce, ArrayP[1]×5, ArrayP[2], ArrayP[?]×8, Frame×2, IfCont{fn=if_k}, IntVal×3                                                                                                            ArrayP[1]×5, ArrayP[?]×8, IntVal×3
+0 if       AppCont{fn=app_k}×19, ApplyProcBounce, ArrayP[0]×7, ArrayP[1]×22, ArrayP[2]×8, ArrayP[3]×3, Frame, IfCont{fn=if_k}, IntVal                                                                                               -
+1 app/1    AppCont{fn=app_k}×2, ApplyProcBounce, ArrayP[0]×2, ArrayP[1]×4, ArrayP[2], ClosureVal, Frame, IfCont{fn=if_k}, MakeClosure2Cont{fn=make_closure2_k}, MakeClosureCont{fn=make_closure_k}, PairVal, VectorVal              -
+2 app/2    AppCont{fn=app_k}×3, ApplyProcBounce, ArrayP[0]×2, ArrayP[1]×6, ArrayP[2]×2, ArrayP[3], Frame, MakeClosure2Cont{fn=make_closure2_k}, MakeClosureCont{fn=make_closure_k}, MakeEnvCont{fn=make_env_k}, PairVal, VectorVal  -
+3 if       -                                                                                                                                                                                                                        AppCont{fn=app_k}×4, ArrayP[0], ArrayP[1]×3, ArrayP[2]×3, Frame×2, IntVal, PairVal×2, VectorVal×2
+
+[opt に残った割り当て]
+
+part    opt          型                 区間       対応する noopt (推定)                  最初の使用 (escape 先)
+------  -----------  -----------------  ---------  -------------------------------------  --------------------------------------------------------------------------
+bridge  L1448 p799   ArrayP[?]          -1 (先頭)  L788 p24 区間 -1 (先頭)                L1449 call_n ll_arraycopy__arrayPtr_arrayPtr_Signed_Signed_Signed (引数 2)
+bridge  L1450 p804   ArrayP[1]          -1 (先頭)  L783 p19 区間 -1 (先頭)                L1454 call_n ll_arraycopy__arrayPtr_arrayPtr_Signed_Signed_Signed (引数 1)
+bridge  L1451 p805   IntVal             -1 (先頭)  L774 p13 区間 -1 (先頭)                L1453 setarrayitem_gc → p804.[] (引数 2)
+bridge  L1461 p817   ArrayP[?]          -1 (先頭)  L799 p41 区間 -1 (先頭)                L1462 call_n ll_arraycopy__arrayPtr_arrayPtr_Signed_Signed_Signed (引数 2)
+bridge  L1516 p874   ArrayP[?]          -1 (先頭)  L860 p102 区間 -1 (先頭)               L1517 call_n ll_arraycopy__arrayPtr_arrayPtr_Signed_Signed_Signed (引数 2)
+bridge  L1518 p879   ArrayP[1]          -1 (先頭)  L855 p97 区間 -1 (先頭)                L1522 call_n ll_arraycopy__arrayPtr_arrayPtr_Signed_Signed_Signed (引数 1)
+bridge  L1519 p880   IntVal             -1 (先頭)  L850 p92 区間 -1 (先頭)                L1521 setarrayitem_gc → p879.[] (引数 2)
+bridge  L1535 p896   ArrayP[?]          -1 (先頭)  L886 p129 区間 -1 (先頭)               L1536 call_n ll_arraycopy__arrayPtr_arrayPtr_Signed_Signed_Signed (引数 2)
+bridge  L1537 p901   ArrayP[1]          -1 (先頭)  L882 p125 区間 -1 (先頭)               L1539 call_n ll_arraycopy__arrayPtr_arrayPtr_Signed_Signed_Signed (引数 1)
+bridge  L1543 p909   ArrayP[?]          -1 (先頭)  L894 p143 区間 -1 (先頭)               L1544 call_n ll_arraycopy__arrayPtr_arrayPtr_Signed_Signed_Signed (引数 2)
+bridge  L1612 p981   ArrayP[?]          -1 (先頭)  L969 p219 区間 -1 (先頭)               L1613 call_n ll_arraycopy__arrayPtr_arrayPtr_Signed_Signed_Signed (引数 2)
+bridge  L1614 p986   ArrayP[1]          -1 (先頭)  L964 p214 区間 -1 (先頭)               L1618 call_n ll_arraycopy__arrayPtr_arrayPtr_Signed_Signed_Signed (引数 1)
+bridge  L1615 p987   IntVal             -1 (先頭)  L959 p209 区間 -1 (先頭)               L1617 setarrayitem_gc → p986.[] (引数 2)
+bridge  L1638 p1010  ArrayP[?]          -1 (先頭)  L1002 p253 区間 -1 (先頭)              L1639 call_n ll_arraycopy__arrayPtr_arrayPtr_Signed_Signed_Signed (引数 2)
+bridge  L1640 p1015  ArrayP[1]          -1 (先頭)  L998 p249 区間 -1 (先頭)               L1642 call_n ll_arraycopy__arrayPtr_arrayPtr_Signed_Signed_Signed (引数 1)
+bridge  L1646 p1023  ArrayP[?]          -1 (先頭)  L1010 p267 区間 -1 (先頭)              L1647 call_n ll_arraycopy__arrayPtr_arrayPtr_Signed_Signed_Signed (引数 2)
+bridge  L1703 p1086  Frame              3 if       L1425 p785 区間 2 app/2 ※区間が違う    L1761 jump (引数 0)
+bridge  L1704 p1088  ArrayP[2]          3 if       L1397 p740 区間 2 app/2 ※区間が違う    L1759 setfield_gc → p1086.inst_vals (引数 1)
+bridge  L1705 p1089  PairVal            3 if       L1394 p738 区間 2 app/2 ※区間が違う    L1718 setarrayitem_gc → p1088.[] (引数 2)
+bridge  L1707 p1090  VectorVal          3 if       L1392 p737 区間 2 app/2 ※区間が違う    L1717 setfield_gc → p1089.inst_cdr (引数 1)
+bridge  L1708 p1092  ArrayP[1]          3 if       L1329 p661 区間 1 app/1 ※区間が違う    L1716 setfield_gc → p1090.inst_items (引数 1)
+bridge  L1709 p1093  PairVal            3 if       L1326 p659 区間 1 app/1 ※区間が違う    L1715 setarrayitem_gc → p1092.[] (引数 2)
+bridge  L1711 p1094  VectorVal          3 if       L1324 p658 区間 1 app/1 ※区間が違う    L1714 setfield_gc → p1093.inst_cdr (引数 1)
+bridge  L1712 p1096  ArrayP[0]          3 if       L1323 p657 区間 1 app/1 ※区間が違う    L1713 setfield_gc → p1094.inst_items (引数 1)
+bridge  L1720 p1100  AppCont{fn=app_k}  3 if       L1203 p519 区間 0 if ※区間が違う       L1761 jump (引数 1)
+bridge  L1721 p1101  AppCont{fn=app_k}  3 if       L1196 p514 区間 0 if ※区間が違う       L1757 setfield_gc → p1100.inst_cont (引数 1)
+bridge  L1724 p1104  AppCont{fn=app_k}  3 if       L1166 p474 区間 0 if ※区間が違う       L1746 setfield_gc → p1101.inst_cont (引数 1)
+bridge  L1727 p1107  AppCont{fn=app_k}  3 if       L1148 p452 区間 0 if ※区間が違う       L1741 setfield_gc → p1104.inst_cont (引数 1)
+bridge  L1731 p1110  Frame              3 if       L1019 p277 区間 -1 (先頭) ※区間が違う  L1734 setfield_gc → p1107.inst_env (引数 1)
+bridge  L1735 p1112  ArrayP[2]          3 if       L1145 p443 区間 0 if ※区間が違う       L1740 setfield_gc → p1107.inst_vals (引数 1)
+bridge  L1737 p1114  IntVal             3 if       L1141 p438 区間 0 if ※区間が違う       L1739 setarrayitem_gc → p1112.[] (引数 2)
+bridge  L1743 p1117  ArrayP[1]          3 if       L1163 p465 区間 0 if ※区間が違う       L1745 setfield_gc → p1104.inst_vals (引数 1)
+bridge  L1748 p1121  ArrayP[2]          3 if       L1193 p505 区間 0 if ※区間が違う       L1751 setfield_gc → p1101.inst_vals (引数 1)
+bridge  L1752 p1126  ArrayP[1]          3 if       L1202 p518 区間 0 if ※区間が違う       L1755 setfield_gc → p1100.inst_vals (引数 1)
+
+注: 型は setfield_gc の descr のクラス名 ({fn=..} は ConstClass を入れたフィールド)。noopt との対応は型・中身・格納関係・区間からの推定 (可変長配列は順序を保って対応させる)。「同点 n」は確定時に同点の候補が n 個あったもの。guard 失敗時にだけ作られる virtual はログに出ない
+
+## CPS-case05-cc.noopt  #4 bridge  Guard 0x7859788282f0
+c:\B4\research\eval_applicability_metaJIT\bench\results\runs\20261130-1436-alloc-lambda-cases-cc\logs\CPS-case05-cc.noopt.log  noopt は L1768〜、opt は L7512〜
+
+[型ごとの割り当て数]  opt の各セルは 残/noopt
+
+型                 noopt   bridge
+-----------------  -----  -------
+ArrayP[?]            201  201/201
+ArrayP[1]            102  101/102
+PairVal              100  100/100
+ArrayP[2]              3      0/3
+AppCont{fn=app_k}      2      0/2
+Frame                  2      1/2
+ApplyProcBounce        1      0/1
+ArrayP[3]              1      0/1
+IfCont{fn=if_k}        1      0/1
+IntVal                 1      1/1
+計                   414  404/414
+
+[区間ごと]  区間 k = k 番目の debug_merge_point から次まで
+
+区間       noopt                                                                                                                                      bridge
+---------  -----------------------------------------------------------------------------------------------------------------------------------------  -------------------------------------------------
+-1 (先頭)  AppCont{fn=app_k}×2, ApplyProcBounce, ArrayP[1]×102, ArrayP[2]×3, ArrayP[3], ArrayP[?]×201, Frame×2, IfCont{fn=if_k}, IntVal, PairVal×100  ArrayP[1]×101, ArrayP[?]×201, IntVal, PairVal×100
+0 if       -                                                                                                                                          Frame
+
+[opt に残った割り当て]
+
+part    opt            型         区間       対応する noopt (推定)                   最初の使用 (escape 先)
+------  -------------  ---------  ---------  --------------------------------------  ---------------------------------------------------------------------------
+bridge  L7521 p6558    ArrayP[?]  -1 (先頭)  L1812 p56 区間 -1 (先頭)                L7522 call_n ll_arraycopy__arrayPtr_arrayPtr_Signed_Signed_Signed (引数 2)
+bridge  L7523 p6563    ArrayP[1]  -1 (先頭)  L1807 p51 区間 -1 (先頭)                L7530 call_n ll_arraycopy__arrayPtr_arrayPtr_Signed_Signed_Signed (引数 1)
+bridge  L7524 p6564    PairVal    -1 (先頭)  L1801 p45 区間 -1 (先頭)                L7529 setarrayitem_gc → p6563.[] (引数 2)
+bridge  L7525 p6565    IntVal     -1 (先頭)  L1781 p18 区間 -1 (先頭)                L7527 setfield_gc → p6564.inst_car (引数 1)
+bridge  L7537 p6578    ArrayP[?]  -1 (先頭)  L1823 p73 区間 -1 (先頭)                L7538 call_n ll_arraycopy__arrayPtr_arrayPtr_Signed_Signed_Signed (引数 2)
+bridge  L7578 p6622    ArrayP[?]  -1 (先頭)  L1869 p121 区間 -1 (先頭)               L7579 call_n ll_arraycopy__arrayPtr_arrayPtr_Signed_Signed_Signed (引数 2)
+bridge  L7580 p6627    ArrayP[1]  -1 (先頭)  L1864 p116 区間 -1 (先頭)               L7585 call_n ll_arraycopy__arrayPtr_arrayPtr_Signed_Signed_Signed (引数 1)
+bridge  L7581 p6628    PairVal    -1 (先頭)  L1858 p111 区間 -1 (先頭)               L7584 setarrayitem_gc → p6627.[] (引数 2)
+bridge  L7592 p6639    ArrayP[?]  -1 (先頭)  L1880 p138 区間 -1 (先頭)               L7593 call_n ll_arraycopy__arrayPtr_arrayPtr_Signed_Signed_Signed (引数 2)
+bridge  L7633 p6683    ArrayP[?]  -1 (先頭)  L1926 p186 区間 -1 (先頭)               L7634 call_n ll_arraycopy__arrayPtr_arrayPtr_Signed_Signed_Signed (引数 2)
+bridge  L7635 p6688    ArrayP[1]  -1 (先頭)  L1921 p181 区間 -1 (先頭)               L7640 call_n ll_arraycopy__arrayPtr_arrayPtr_Signed_Signed_Signed (引数 1)
+bridge  L7636 p6689    PairVal    -1 (先頭)  L1915 p176 区間 -1 (先頭)               L7639 setarrayitem_gc → p6688.[] (引数 2)
+bridge  L7647 p6700    ArrayP[?]  -1 (先頭)  L1937 p203 区間 -1 (先頭)               L7648 call_n ll_arraycopy__arrayPtr_arrayPtr_Signed_Signed_Signed (引数 2)
+bridge  L7688 p6744    ArrayP[?]  -1 (先頭)  L1983 p251 区間 -1 (先頭)               L7689 call_n ll_arraycopy__arrayPtr_arrayPtr_Signed_Signed_Signed (引数 2)
+bridge  L7690 p6749    ArrayP[1]  -1 (先頭)  L1978 p246 区間 -1 (先頭)               L7695 call_n ll_arraycopy__arrayPtr_arrayPtr_Signed_Signed_Signed (引数 1)
+bridge  L7691 p6750    PairVal    -1 (先頭)  L1972 p241 区間 -1 (先頭)               L7694 setarrayitem_gc → p6749.[] (引数 2)
+bridge  L7702 p6761    ArrayP[?]  -1 (先頭)  L1994 p268 区間 -1 (先頭)               L7703 call_n ll_arraycopy__arrayPtr_arrayPtr_Signed_Signed_Signed (引数 2)
+bridge  L7743 p6805    ArrayP[?]  -1 (先頭)  L2040 p316 区間 -1 (先頭)               L7744 call_n ll_arraycopy__arrayPtr_arrayPtr_Signed_Signed_Signed (引数 2)
+bridge  L7745 p6810    ArrayP[1]  -1 (先頭)  L2035 p311 区間 -1 (先頭)               L7750 call_n ll_arraycopy__arrayPtr_arrayPtr_Signed_Signed_Signed (引数 1)
+bridge  L7746 p6811    PairVal    -1 (先頭)  L2029 p306 区間 -1 (先頭)               L7749 setarrayitem_gc → p6810.[] (引数 2)
+bridge  L7757 p6822    ArrayP[?]  -1 (先頭)  L2051 p333 区間 -1 (先頭)               L7758 call_n ll_arraycopy__arrayPtr_arrayPtr_Signed_Signed_Signed (引数 2)
+bridge  L7798 p6866    ArrayP[?]  -1 (先頭)  L2097 p381 区間 -1 (先頭)               L7799 call_n ll_arraycopy__arrayPtr_arrayPtr_Signed_Signed_Signed (引数 2)
+bridge  L7800 p6871    ArrayP[1]  -1 (先頭)  L2092 p376 区間 -1 (先頭)               L7805 call_n ll_arraycopy__arrayPtr_arrayPtr_Signed_Signed_Signed (引数 1)
+bridge  L7801 p6872    PairVal    -1 (先頭)  L2086 p371 区間 -1 (先頭)               L7804 setarrayitem_gc → p6871.[] (引数 2)
+bridge  L7812 p6883    ArrayP[?]  -1 (先頭)  L2108 p398 区間 -1 (先頭)               L7813 call_n ll_arraycopy__arrayPtr_arrayPtr_Signed_Signed_Signed (引数 2)
+bridge  L7853 p6927    ArrayP[?]  -1 (先頭)  L2154 p446 区間 -1 (先頭)               L7854 call_n ll_arraycopy__arrayPtr_arrayPtr_Signed_Signed_Signed (引数 2)
+bridge  L7855 p6932    ArrayP[1]  -1 (先頭)  L2149 p441 区間 -1 (先頭)               L7860 call_n ll_arraycopy__arrayPtr_arrayPtr_Signed_Signed_Signed (引数 1)
+bridge  L7856 p6933    PairVal    -1 (先頭)  L2143 p436 区間 -1 (先頭)               L7859 setarrayitem_gc → p6932.[] (引数 2)
+bridge  L7867 p6944    ArrayP[?]  -1 (先頭)  L2165 p463 区間 -1 (先頭)               L7868 call_n ll_arraycopy__arrayPtr_arrayPtr_Signed_Signed_Signed (引数 2)
+bridge  L7908 p6988    ArrayP[?]  -1 (先頭)  L2211 p511 区間 -1 (先頭)               L7909 call_n ll_arraycopy__arrayPtr_arrayPtr_Signed_Signed_Signed (引数 2)
+bridge  L7910 p6993    ArrayP[1]  -1 (先頭)  L2206 p506 区間 -1 (先頭)               L7915 call_n ll_arraycopy__arrayPtr_arrayPtr_Signed_Signed_Signed (引数 1)
+bridge  L7911 p6994    PairVal    -1 (先頭)  L2200 p501 区間 -1 (先頭)               L7914 setarrayitem_gc → p6993.[] (引数 2)
+bridge  L7922 p7005    ArrayP[?]  -1 (先頭)  L2222 p528 区間 -1 (先頭)               L7923 call_n ll_arraycopy__arrayPtr_arrayPtr_Signed_Signed_Signed (引数 2)
+bridge  L7963 p7049    ArrayP[?]  -1 (先頭)  L2268 p576 区間 -1 (先頭)               L7964 call_n ll_arraycopy__arrayPtr_arrayPtr_Signed_Signed_Signed (引数 2)
+bridge  L7965 p7054    ArrayP[1]  -1 (先頭)  L2263 p571 区間 -1 (先頭)               L7970 call_n ll_arraycopy__arrayPtr_arrayPtr_Signed_Signed_Signed (引数 1)
+bridge  L7966 p7055    PairVal    -1 (先頭)  L2257 p566 区間 -1 (先頭)               L7969 setarrayitem_gc → p7054.[] (引数 2)
+bridge  L7977 p7066    ArrayP[?]  -1 (先頭)  L2279 p593 区間 -1 (先頭)               L7978 call_n ll_arraycopy__arrayPtr_arrayPtr_Signed_Signed_Signed (引数 2)
+bridge  L8018 p7110    ArrayP[?]  -1 (先頭)  L2325 p641 区間 -1 (先頭)               L8019 call_n ll_arraycopy__arrayPtr_arrayPtr_Signed_Signed_Signed (引数 2)
+bridge  L8020 p7115    ArrayP[1]  -1 (先頭)  L2320 p636 区間 -1 (先頭)               L8025 call_n ll_arraycopy__arrayPtr_arrayPtr_Signed_Signed_Signed (引数 1)
+bridge  L8021 p7116    PairVal    -1 (先頭)  L2314 p631 区間 -1 (先頭)               L8024 setarrayitem_gc → p7115.[] (引数 2)
+bridge  L8032 p7127    ArrayP[?]  -1 (先頭)  L2336 p658 区間 -1 (先頭)               L8033 call_n ll_arraycopy__arrayPtr_arrayPtr_Signed_Signed_Signed (引数 2)
+bridge  L8073 p7171    ArrayP[?]  -1 (先頭)  L2382 p706 区間 -1 (先頭)               L8074 call_n ll_arraycopy__arrayPtr_arrayPtr_Signed_Signed_Signed (引数 2)
+bridge  L8075 p7176    ArrayP[1]  -1 (先頭)  L2377 p701 区間 -1 (先頭)               L8080 call_n ll_arraycopy__arrayPtr_arrayPtr_Signed_Signed_Signed (引数 1)
+bridge  L8076 p7177    PairVal    -1 (先頭)  L2371 p696 区間 -1 (先頭)               L8079 setarrayitem_gc → p7176.[] (引数 2)
+bridge  L8087 p7188    ArrayP[?]  -1 (先頭)  L2393 p723 区間 -1 (先頭)               L8088 call_n ll_arraycopy__arrayPtr_arrayPtr_Signed_Signed_Signed (引数 2)
+bridge  L8128 p7232    ArrayP[?]  -1 (先頭)  L2439 p771 区間 -1 (先頭)               L8129 call_n ll_arraycopy__arrayPtr_arrayPtr_Signed_Signed_Signed (引数 2)
+bridge  L8130 p7237    ArrayP[1]  -1 (先頭)  L2434 p766 区間 -1 (先頭)               L8135 call_n ll_arraycopy__arrayPtr_arrayPtr_Signed_Signed_Signed (引数 1)
+bridge  L8131 p7238    PairVal    -1 (先頭)  L2428 p761 区間 -1 (先頭)               L8134 setarrayitem_gc → p7237.[] (引数 2)
+bridge  L8142 p7249    ArrayP[?]  -1 (先頭)  L2450 p788 区間 -1 (先頭)               L8143 call_n ll_arraycopy__arrayPtr_arrayPtr_Signed_Signed_Signed (引数 2)
+bridge  L8183 p7293    ArrayP[?]  -1 (先頭)  L2496 p836 区間 -1 (先頭)               L8184 call_n ll_arraycopy__arrayPtr_arrayPtr_Signed_Signed_Signed (引数 2)
+bridge  L8185 p7298    ArrayP[1]  -1 (先頭)  L2491 p831 区間 -1 (先頭)               L8190 call_n ll_arraycopy__arrayPtr_arrayPtr_Signed_Signed_Signed (引数 1)
+bridge  L8186 p7299    PairVal    -1 (先頭)  L2485 p826 区間 -1 (先頭)               L8189 setarrayitem_gc → p7298.[] (引数 2)
+bridge  L8197 p7310    ArrayP[?]  -1 (先頭)  L2507 p853 区間 -1 (先頭)               L8198 call_n ll_arraycopy__arrayPtr_arrayPtr_Signed_Signed_Signed (引数 2)
+bridge  L8238 p7354    ArrayP[?]  -1 (先頭)  L2553 p901 区間 -1 (先頭)               L8239 call_n ll_arraycopy__arrayPtr_arrayPtr_Signed_Signed_Signed (引数 2)
+bridge  L8240 p7359    ArrayP[1]  -1 (先頭)  L2548 p896 区間 -1 (先頭)               L8245 call_n ll_arraycopy__arrayPtr_arrayPtr_Signed_Signed_Signed (引数 1)
+bridge  L8241 p7360    PairVal    -1 (先頭)  L2542 p891 区間 -1 (先頭)               L8244 setarrayitem_gc → p7359.[] (引数 2)
+bridge  L8252 p7371    ArrayP[?]  -1 (先頭)  L2564 p918 区間 -1 (先頭)               L8253 call_n ll_arraycopy__arrayPtr_arrayPtr_Signed_Signed_Signed (引数 2)
+bridge  L8293 p7415    ArrayP[?]  -1 (先頭)  L2610 p966 区間 -1 (先頭)               L8294 call_n ll_arraycopy__arrayPtr_arrayPtr_Signed_Signed_Signed (引数 2)
+bridge  L8295 p7420    ArrayP[1]  -1 (先頭)  L2605 p961 区間 -1 (先頭)               L8300 call_n ll_arraycopy__arrayPtr_arrayPtr_Signed_Signed_Signed (引数 1)
+bridge  L8296 p7421    PairVal    -1 (先頭)  L2599 p956 区間 -1 (先頭)               L8299 setarrayitem_gc → p7420.[] (引数 2)
+bridge  L8307 p7432    ArrayP[?]  -1 (先頭)  L2621 p983 区間 -1 (先頭)               L8308 call_n ll_arraycopy__arrayPtr_arrayPtr_Signed_Signed_Signed (引数 2)
+bridge  L8348 p7476    ArrayP[?]  -1 (先頭)  L2667 p1031 区間 -1 (先頭)              L8349 call_n ll_arraycopy__arrayPtr_arrayPtr_Signed_Signed_Signed (引数 2)
+bridge  L8350 p7481    ArrayP[1]  -1 (先頭)  L2662 p1026 区間 -1 (先頭)              L8355 call_n ll_arraycopy__arrayPtr_arrayPtr_Signed_Signed_Signed (引数 1)
+bridge  L8351 p7482    PairVal    -1 (先頭)  L2656 p1021 区間 -1 (先頭)              L8354 setarrayitem_gc → p7481.[] (引数 2)
+bridge  L8362 p7493    ArrayP[?]  -1 (先頭)  L2678 p1048 区間 -1 (先頭)              L8363 call_n ll_arraycopy__arrayPtr_arrayPtr_Signed_Signed_Signed (引数 2)
+bridge  L8403 p7537    ArrayP[?]  -1 (先頭)  L2724 p1096 区間 -1 (先頭)              L8404 call_n ll_arraycopy__arrayPtr_arrayPtr_Signed_Signed_Signed (引数 2)
+bridge  L8405 p7542    ArrayP[1]  -1 (先頭)  L2719 p1091 区間 -1 (先頭)              L8410 call_n ll_arraycopy__arrayPtr_arrayPtr_Signed_Signed_Signed (引数 1)
+bridge  L8406 p7543    PairVal    -1 (先頭)  L2713 p1086 区間 -1 (先頭)              L8409 setarrayitem_gc → p7542.[] (引数 2)
+bridge  L8417 p7554    ArrayP[?]  -1 (先頭)  L2735 p1113 区間 -1 (先頭)              L8418 call_n ll_arraycopy__arrayPtr_arrayPtr_Signed_Signed_Signed (引数 2)
+bridge  L8458 p7598    ArrayP[?]  -1 (先頭)  L2781 p1161 区間 -1 (先頭)              L8459 call_n ll_arraycopy__arrayPtr_arrayPtr_Signed_Signed_Signed (引数 2)
+bridge  L8460 p7603    ArrayP[1]  -1 (先頭)  L2776 p1156 区間 -1 (先頭)              L8465 call_n ll_arraycopy__arrayPtr_arrayPtr_Signed_Signed_Signed (引数 1)
+bridge  L8461 p7604    PairVal    -1 (先頭)  L2770 p1151 区間 -1 (先頭)              L8464 setarrayitem_gc → p7603.[] (引数 2)
+bridge  L8472 p7615    ArrayP[?]  -1 (先頭)  L2792 p1178 区間 -1 (先頭)              L8473 call_n ll_arraycopy__arrayPtr_arrayPtr_Signed_Signed_Signed (引数 2)
+bridge  L8513 p7659    ArrayP[?]  -1 (先頭)  L2838 p1226 区間 -1 (先頭)              L8514 call_n ll_arraycopy__arrayPtr_arrayPtr_Signed_Signed_Signed (引数 2)
+bridge  L8515 p7664    ArrayP[1]  -1 (先頭)  L2833 p1221 区間 -1 (先頭)              L8520 call_n ll_arraycopy__arrayPtr_arrayPtr_Signed_Signed_Signed (引数 1)
+bridge  L8516 p7665    PairVal    -1 (先頭)  L2827 p1216 区間 -1 (先頭)              L8519 setarrayitem_gc → p7664.[] (引数 2)
+bridge  L8527 p7676    ArrayP[?]  -1 (先頭)  L2849 p1243 区間 -1 (先頭)              L8528 call_n ll_arraycopy__arrayPtr_arrayPtr_Signed_Signed_Signed (引数 2)
+bridge  L8568 p7720    ArrayP[?]  -1 (先頭)  L2895 p1291 区間 -1 (先頭)              L8569 call_n ll_arraycopy__arrayPtr_arrayPtr_Signed_Signed_Signed (引数 2)
+bridge  L8570 p7725    ArrayP[1]  -1 (先頭)  L2890 p1286 区間 -1 (先頭)              L8575 call_n ll_arraycopy__arrayPtr_arrayPtr_Signed_Signed_Signed (引数 1)
+bridge  L8571 p7726    PairVal    -1 (先頭)  L2884 p1281 区間 -1 (先頭)              L8574 setarrayitem_gc → p7725.[] (引数 2)
+bridge  L8582 p7737    ArrayP[?]  -1 (先頭)  L2906 p1308 区間 -1 (先頭)              L8583 call_n ll_arraycopy__arrayPtr_arrayPtr_Signed_Signed_Signed (引数 2)
+bridge  L8623 p7781    ArrayP[?]  -1 (先頭)  L2952 p1356 区間 -1 (先頭)              L8624 call_n ll_arraycopy__arrayPtr_arrayPtr_Signed_Signed_Signed (引数 2)
+bridge  L8625 p7786    ArrayP[1]  -1 (先頭)  L2947 p1351 区間 -1 (先頭)              L8630 call_n ll_arraycopy__arrayPtr_arrayPtr_Signed_Signed_Signed (引数 1)
+bridge  L8626 p7787    PairVal    -1 (先頭)  L2941 p1346 区間 -1 (先頭)              L8629 setarrayitem_gc → p7786.[] (引数 2)
+bridge  L8637 p7798    ArrayP[?]  -1 (先頭)  L2963 p1373 区間 -1 (先頭)              L8638 call_n ll_arraycopy__arrayPtr_arrayPtr_Signed_Signed_Signed (引数 2)
+bridge  L8678 p7842    ArrayP[?]  -1 (先頭)  L3009 p1421 区間 -1 (先頭)              L8679 call_n ll_arraycopy__arrayPtr_arrayPtr_Signed_Signed_Signed (引数 2)
+bridge  L8680 p7847    ArrayP[1]  -1 (先頭)  L3004 p1416 区間 -1 (先頭)              L8685 call_n ll_arraycopy__arrayPtr_arrayPtr_Signed_Signed_Signed (引数 1)
+bridge  L8681 p7848    PairVal    -1 (先頭)  L2998 p1411 区間 -1 (先頭)              L8684 setarrayitem_gc → p7847.[] (引数 2)
+bridge  L8692 p7859    ArrayP[?]  -1 (先頭)  L3020 p1438 区間 -1 (先頭)              L8693 call_n ll_arraycopy__arrayPtr_arrayPtr_Signed_Signed_Signed (引数 2)
+bridge  L8733 p7903    ArrayP[?]  -1 (先頭)  L3066 p1486 区間 -1 (先頭)              L8734 call_n ll_arraycopy__arrayPtr_arrayPtr_Signed_Signed_Signed (引数 2)
+bridge  L8735 p7908    ArrayP[1]  -1 (先頭)  L3061 p1481 区間 -1 (先頭)              L8740 call_n ll_arraycopy__arrayPtr_arrayPtr_Signed_Signed_Signed (引数 1)
+bridge  L8736 p7909    PairVal    -1 (先頭)  L3055 p1476 区間 -1 (先頭)              L8739 setarrayitem_gc → p7908.[] (引数 2)
+bridge  L8747 p7920    ArrayP[?]  -1 (先頭)  L3077 p1503 区間 -1 (先頭)              L8748 call_n ll_arraycopy__arrayPtr_arrayPtr_Signed_Signed_Signed (引数 2)
+bridge  L8788 p7964    ArrayP[?]  -1 (先頭)  L3123 p1551 区間 -1 (先頭)              L8789 call_n ll_arraycopy__arrayPtr_arrayPtr_Signed_Signed_Signed (引数 2)
+bridge  L8790 p7969    ArrayP[1]  -1 (先頭)  L3118 p1546 区間 -1 (先頭)              L8795 call_n ll_arraycopy__arrayPtr_arrayPtr_Signed_Signed_Signed (引数 1)
+bridge  L8791 p7970    PairVal    -1 (先頭)  L3112 p1541 区間 -1 (先頭)              L8794 setarrayitem_gc → p7969.[] (引数 2)
+bridge  L8802 p7981    ArrayP[?]  -1 (先頭)  L3134 p1568 区間 -1 (先頭)              L8803 call_n ll_arraycopy__arrayPtr_arrayPtr_Signed_Signed_Signed (引数 2)
+bridge  L8843 p8025    ArrayP[?]  -1 (先頭)  L3180 p1616 区間 -1 (先頭)              L8844 call_n ll_arraycopy__arrayPtr_arrayPtr_Signed_Signed_Signed (引数 2)
+bridge  L8845 p8030    ArrayP[1]  -1 (先頭)  L3175 p1611 区間 -1 (先頭)              L8850 call_n ll_arraycopy__arrayPtr_arrayPtr_Signed_Signed_Signed (引数 1)
+bridge  L8846 p8031    PairVal    -1 (先頭)  L3169 p1606 区間 -1 (先頭)              L8849 setarrayitem_gc → p8030.[] (引数 2)
+bridge  L8857 p8042    ArrayP[?]  -1 (先頭)  L3191 p1633 区間 -1 (先頭)              L8858 call_n ll_arraycopy__arrayPtr_arrayPtr_Signed_Signed_Signed (引数 2)
+bridge  L8898 p8086    ArrayP[?]  -1 (先頭)  L3237 p1681 区間 -1 (先頭)              L8899 call_n ll_arraycopy__arrayPtr_arrayPtr_Signed_Signed_Signed (引数 2)
+bridge  L8900 p8091    ArrayP[1]  -1 (先頭)  L3232 p1676 区間 -1 (先頭)              L8905 call_n ll_arraycopy__arrayPtr_arrayPtr_Signed_Signed_Signed (引数 1)
+bridge  L8901 p8092    PairVal    -1 (先頭)  L3226 p1671 区間 -1 (先頭)              L8904 setarrayitem_gc → p8091.[] (引数 2)
+bridge  L8912 p8103    ArrayP[?]  -1 (先頭)  L3248 p1698 区間 -1 (先頭)              L8913 call_n ll_arraycopy__arrayPtr_arrayPtr_Signed_Signed_Signed (引数 2)
+bridge  L8953 p8147    ArrayP[?]  -1 (先頭)  L3294 p1746 区間 -1 (先頭)              L8954 call_n ll_arraycopy__arrayPtr_arrayPtr_Signed_Signed_Signed (引数 2)
+bridge  L8955 p8152    ArrayP[1]  -1 (先頭)  L3289 p1741 区間 -1 (先頭)              L8960 call_n ll_arraycopy__arrayPtr_arrayPtr_Signed_Signed_Signed (引数 1)
+bridge  L8956 p8153    PairVal    -1 (先頭)  L3283 p1736 区間 -1 (先頭)              L8959 setarrayitem_gc → p8152.[] (引数 2)
+bridge  L8967 p8164    ArrayP[?]  -1 (先頭)  L3305 p1763 区間 -1 (先頭)              L8968 call_n ll_arraycopy__arrayPtr_arrayPtr_Signed_Signed_Signed (引数 2)
+bridge  L9008 p8208    ArrayP[?]  -1 (先頭)  L3351 p1811 区間 -1 (先頭)              L9009 call_n ll_arraycopy__arrayPtr_arrayPtr_Signed_Signed_Signed (引数 2)
+bridge  L9010 p8213    ArrayP[1]  -1 (先頭)  L3346 p1806 区間 -1 (先頭)              L9015 call_n ll_arraycopy__arrayPtr_arrayPtr_Signed_Signed_Signed (引数 1)
+bridge  L9011 p8214    PairVal    -1 (先頭)  L3340 p1801 区間 -1 (先頭)              L9014 setarrayitem_gc → p8213.[] (引数 2)
+bridge  L9022 p8225    ArrayP[?]  -1 (先頭)  L3362 p1828 区間 -1 (先頭)              L9023 call_n ll_arraycopy__arrayPtr_arrayPtr_Signed_Signed_Signed (引数 2)
+bridge  L9063 p8269    ArrayP[?]  -1 (先頭)  L3408 p1876 区間 -1 (先頭)              L9064 call_n ll_arraycopy__arrayPtr_arrayPtr_Signed_Signed_Signed (引数 2)
+bridge  L9065 p8274    ArrayP[1]  -1 (先頭)  L3403 p1871 区間 -1 (先頭)              L9070 call_n ll_arraycopy__arrayPtr_arrayPtr_Signed_Signed_Signed (引数 1)
+bridge  L9066 p8275    PairVal    -1 (先頭)  L3397 p1866 区間 -1 (先頭)              L9069 setarrayitem_gc → p8274.[] (引数 2)
+bridge  L9077 p8286    ArrayP[?]  -1 (先頭)  L3419 p1893 区間 -1 (先頭)              L9078 call_n ll_arraycopy__arrayPtr_arrayPtr_Signed_Signed_Signed (引数 2)
+bridge  L9118 p8330    ArrayP[?]  -1 (先頭)  L3465 p1941 区間 -1 (先頭)              L9119 call_n ll_arraycopy__arrayPtr_arrayPtr_Signed_Signed_Signed (引数 2)
+bridge  L9120 p8335    ArrayP[1]  -1 (先頭)  L3460 p1936 区間 -1 (先頭)              L9125 call_n ll_arraycopy__arrayPtr_arrayPtr_Signed_Signed_Signed (引数 1)
+bridge  L9121 p8336    PairVal    -1 (先頭)  L3454 p1931 区間 -1 (先頭)              L9124 setarrayitem_gc → p8335.[] (引数 2)
+bridge  L9132 p8347    ArrayP[?]  -1 (先頭)  L3476 p1958 区間 -1 (先頭)              L9133 call_n ll_arraycopy__arrayPtr_arrayPtr_Signed_Signed_Signed (引数 2)
+bridge  L9173 p8391    ArrayP[?]  -1 (先頭)  L3522 p2006 区間 -1 (先頭)              L9174 call_n ll_arraycopy__arrayPtr_arrayPtr_Signed_Signed_Signed (引数 2)
+bridge  L9175 p8396    ArrayP[1]  -1 (先頭)  L3517 p2001 区間 -1 (先頭)              L9180 call_n ll_arraycopy__arrayPtr_arrayPtr_Signed_Signed_Signed (引数 1)
+bridge  L9176 p8397    PairVal    -1 (先頭)  L3511 p1996 区間 -1 (先頭)              L9179 setarrayitem_gc → p8396.[] (引数 2)
+bridge  L9187 p8408    ArrayP[?]  -1 (先頭)  L3533 p2023 区間 -1 (先頭)              L9188 call_n ll_arraycopy__arrayPtr_arrayPtr_Signed_Signed_Signed (引数 2)
+bridge  L9228 p8452    ArrayP[?]  -1 (先頭)  L3579 p2071 区間 -1 (先頭)              L9229 call_n ll_arraycopy__arrayPtr_arrayPtr_Signed_Signed_Signed (引数 2)
+bridge  L9230 p8457    ArrayP[1]  -1 (先頭)  L3574 p2066 区間 -1 (先頭)              L9235 call_n ll_arraycopy__arrayPtr_arrayPtr_Signed_Signed_Signed (引数 1)
+bridge  L9231 p8458    PairVal    -1 (先頭)  L3568 p2061 区間 -1 (先頭)              L9234 setarrayitem_gc → p8457.[] (引数 2)
+bridge  L9242 p8469    ArrayP[?]  -1 (先頭)  L3590 p2088 区間 -1 (先頭)              L9243 call_n ll_arraycopy__arrayPtr_arrayPtr_Signed_Signed_Signed (引数 2)
+bridge  L9283 p8513    ArrayP[?]  -1 (先頭)  L3636 p2136 区間 -1 (先頭)              L9284 call_n ll_arraycopy__arrayPtr_arrayPtr_Signed_Signed_Signed (引数 2)
+bridge  L9285 p8518    ArrayP[1]  -1 (先頭)  L3631 p2131 区間 -1 (先頭)              L9290 call_n ll_arraycopy__arrayPtr_arrayPtr_Signed_Signed_Signed (引数 1)
+bridge  L9286 p8519    PairVal    -1 (先頭)  L3625 p2126 区間 -1 (先頭)              L9289 setarrayitem_gc → p8518.[] (引数 2)
+bridge  L9297 p8530    ArrayP[?]  -1 (先頭)  L3647 p2153 区間 -1 (先頭)              L9298 call_n ll_arraycopy__arrayPtr_arrayPtr_Signed_Signed_Signed (引数 2)
+bridge  L9338 p8574    ArrayP[?]  -1 (先頭)  L3693 p2201 区間 -1 (先頭)              L9339 call_n ll_arraycopy__arrayPtr_arrayPtr_Signed_Signed_Signed (引数 2)
+bridge  L9340 p8579    ArrayP[1]  -1 (先頭)  L3688 p2196 区間 -1 (先頭)              L9345 call_n ll_arraycopy__arrayPtr_arrayPtr_Signed_Signed_Signed (引数 1)
+bridge  L9341 p8580    PairVal    -1 (先頭)  L3682 p2191 区間 -1 (先頭)              L9344 setarrayitem_gc → p8579.[] (引数 2)
+bridge  L9352 p8591    ArrayP[?]  -1 (先頭)  L3704 p2218 区間 -1 (先頭)              L9353 call_n ll_arraycopy__arrayPtr_arrayPtr_Signed_Signed_Signed (引数 2)
+bridge  L9393 p8635    ArrayP[?]  -1 (先頭)  L3750 p2266 区間 -1 (先頭)              L9394 call_n ll_arraycopy__arrayPtr_arrayPtr_Signed_Signed_Signed (引数 2)
+bridge  L9395 p8640    ArrayP[1]  -1 (先頭)  L3745 p2261 区間 -1 (先頭)              L9400 call_n ll_arraycopy__arrayPtr_arrayPtr_Signed_Signed_Signed (引数 1)
+bridge  L9396 p8641    PairVal    -1 (先頭)  L3739 p2256 区間 -1 (先頭)              L9399 setarrayitem_gc → p8640.[] (引数 2)
+bridge  L9407 p8652    ArrayP[?]  -1 (先頭)  L3761 p2283 区間 -1 (先頭)              L9408 call_n ll_arraycopy__arrayPtr_arrayPtr_Signed_Signed_Signed (引数 2)
+bridge  L9448 p8696    ArrayP[?]  -1 (先頭)  L3807 p2331 区間 -1 (先頭)              L9449 call_n ll_arraycopy__arrayPtr_arrayPtr_Signed_Signed_Signed (引数 2)
+bridge  L9450 p8701    ArrayP[1]  -1 (先頭)  L3802 p2326 区間 -1 (先頭)              L9455 call_n ll_arraycopy__arrayPtr_arrayPtr_Signed_Signed_Signed (引数 1)
+bridge  L9451 p8702    PairVal    -1 (先頭)  L3796 p2321 区間 -1 (先頭)              L9454 setarrayitem_gc → p8701.[] (引数 2)
+bridge  L9462 p8713    ArrayP[?]  -1 (先頭)  L3818 p2348 区間 -1 (先頭)              L9463 call_n ll_arraycopy__arrayPtr_arrayPtr_Signed_Signed_Signed (引数 2)
+bridge  L9503 p8757    ArrayP[?]  -1 (先頭)  L3864 p2396 区間 -1 (先頭)              L9504 call_n ll_arraycopy__arrayPtr_arrayPtr_Signed_Signed_Signed (引数 2)
+bridge  L9505 p8762    ArrayP[1]  -1 (先頭)  L3859 p2391 区間 -1 (先頭)              L9510 call_n ll_arraycopy__arrayPtr_arrayPtr_Signed_Signed_Signed (引数 1)
+bridge  L9506 p8763    PairVal    -1 (先頭)  L3853 p2386 区間 -1 (先頭)              L9509 setarrayitem_gc → p8762.[] (引数 2)
+bridge  L9517 p8774    ArrayP[?]  -1 (先頭)  L3875 p2413 区間 -1 (先頭)              L9518 call_n ll_arraycopy__arrayPtr_arrayPtr_Signed_Signed_Signed (引数 2)
+bridge  L9558 p8818    ArrayP[?]  -1 (先頭)  L3921 p2461 区間 -1 (先頭)              L9559 call_n ll_arraycopy__arrayPtr_arrayPtr_Signed_Signed_Signed (引数 2)
+bridge  L9560 p8823    ArrayP[1]  -1 (先頭)  L3916 p2456 区間 -1 (先頭)              L9565 call_n ll_arraycopy__arrayPtr_arrayPtr_Signed_Signed_Signed (引数 1)
+bridge  L9561 p8824    PairVal    -1 (先頭)  L3910 p2451 区間 -1 (先頭)              L9564 setarrayitem_gc → p8823.[] (引数 2)
+bridge  L9572 p8835    ArrayP[?]  -1 (先頭)  L3932 p2478 区間 -1 (先頭)              L9573 call_n ll_arraycopy__arrayPtr_arrayPtr_Signed_Signed_Signed (引数 2)
+bridge  L9613 p8879    ArrayP[?]  -1 (先頭)  L3978 p2526 区間 -1 (先頭)              L9614 call_n ll_arraycopy__arrayPtr_arrayPtr_Signed_Signed_Signed (引数 2)
+bridge  L9615 p8884    ArrayP[1]  -1 (先頭)  L3973 p2521 区間 -1 (先頭)              L9620 call_n ll_arraycopy__arrayPtr_arrayPtr_Signed_Signed_Signed (引数 1)
+bridge  L9616 p8885    PairVal    -1 (先頭)  L3967 p2516 区間 -1 (先頭)              L9619 setarrayitem_gc → p8884.[] (引数 2)
+bridge  L9627 p8896    ArrayP[?]  -1 (先頭)  L3989 p2543 区間 -1 (先頭)              L9628 call_n ll_arraycopy__arrayPtr_arrayPtr_Signed_Signed_Signed (引数 2)
+bridge  L9668 p8940    ArrayP[?]  -1 (先頭)  L4035 p2591 区間 -1 (先頭)              L9669 call_n ll_arraycopy__arrayPtr_arrayPtr_Signed_Signed_Signed (引数 2)
+bridge  L9670 p8945    ArrayP[1]  -1 (先頭)  L4030 p2586 区間 -1 (先頭)              L9675 call_n ll_arraycopy__arrayPtr_arrayPtr_Signed_Signed_Signed (引数 1)
+bridge  L9671 p8946    PairVal    -1 (先頭)  L4024 p2581 区間 -1 (先頭)              L9674 setarrayitem_gc → p8945.[] (引数 2)
+bridge  L9682 p8957    ArrayP[?]  -1 (先頭)  L4046 p2608 区間 -1 (先頭)              L9683 call_n ll_arraycopy__arrayPtr_arrayPtr_Signed_Signed_Signed (引数 2)
+bridge  L9723 p9001    ArrayP[?]  -1 (先頭)  L4092 p2656 区間 -1 (先頭)              L9724 call_n ll_arraycopy__arrayPtr_arrayPtr_Signed_Signed_Signed (引数 2)
+bridge  L9725 p9006    ArrayP[1]  -1 (先頭)  L4087 p2651 区間 -1 (先頭)              L9730 call_n ll_arraycopy__arrayPtr_arrayPtr_Signed_Signed_Signed (引数 1)
+bridge  L9726 p9007    PairVal    -1 (先頭)  L4081 p2646 区間 -1 (先頭)              L9729 setarrayitem_gc → p9006.[] (引数 2)
+bridge  L9737 p9018    ArrayP[?]  -1 (先頭)  L4103 p2673 区間 -1 (先頭)              L9738 call_n ll_arraycopy__arrayPtr_arrayPtr_Signed_Signed_Signed (引数 2)
+bridge  L9778 p9062    ArrayP[?]  -1 (先頭)  L4149 p2721 区間 -1 (先頭)              L9779 call_n ll_arraycopy__arrayPtr_arrayPtr_Signed_Signed_Signed (引数 2)
+bridge  L9780 p9067    ArrayP[1]  -1 (先頭)  L4144 p2716 区間 -1 (先頭)              L9785 call_n ll_arraycopy__arrayPtr_arrayPtr_Signed_Signed_Signed (引数 1)
+bridge  L9781 p9068    PairVal    -1 (先頭)  L4138 p2711 区間 -1 (先頭)              L9784 setarrayitem_gc → p9067.[] (引数 2)
+bridge  L9792 p9079    ArrayP[?]  -1 (先頭)  L4160 p2738 区間 -1 (先頭)              L9793 call_n ll_arraycopy__arrayPtr_arrayPtr_Signed_Signed_Signed (引数 2)
+bridge  L9833 p9123    ArrayP[?]  -1 (先頭)  L4206 p2786 区間 -1 (先頭)              L9834 call_n ll_arraycopy__arrayPtr_arrayPtr_Signed_Signed_Signed (引数 2)
+bridge  L9835 p9128    ArrayP[1]  -1 (先頭)  L4201 p2781 区間 -1 (先頭)              L9840 call_n ll_arraycopy__arrayPtr_arrayPtr_Signed_Signed_Signed (引数 1)
+bridge  L9836 p9129    PairVal    -1 (先頭)  L4195 p2776 区間 -1 (先頭)              L9839 setarrayitem_gc → p9128.[] (引数 2)
+bridge  L9847 p9140    ArrayP[?]  -1 (先頭)  L4217 p2803 区間 -1 (先頭)              L9848 call_n ll_arraycopy__arrayPtr_arrayPtr_Signed_Signed_Signed (引数 2)
+bridge  L9888 p9184    ArrayP[?]  -1 (先頭)  L4263 p2851 区間 -1 (先頭)              L9889 call_n ll_arraycopy__arrayPtr_arrayPtr_Signed_Signed_Signed (引数 2)
+bridge  L9890 p9189    ArrayP[1]  -1 (先頭)  L4258 p2846 区間 -1 (先頭)              L9895 call_n ll_arraycopy__arrayPtr_arrayPtr_Signed_Signed_Signed (引数 1)
+bridge  L9891 p9190    PairVal    -1 (先頭)  L4252 p2841 区間 -1 (先頭)              L9894 setarrayitem_gc → p9189.[] (引数 2)
+bridge  L9902 p9201    ArrayP[?]  -1 (先頭)  L4274 p2868 区間 -1 (先頭)              L9903 call_n ll_arraycopy__arrayPtr_arrayPtr_Signed_Signed_Signed (引数 2)
+bridge  L9943 p9245    ArrayP[?]  -1 (先頭)  L4320 p2916 区間 -1 (先頭)              L9944 call_n ll_arraycopy__arrayPtr_arrayPtr_Signed_Signed_Signed (引数 2)
+bridge  L9945 p9250    ArrayP[1]  -1 (先頭)  L4315 p2911 区間 -1 (先頭)              L9950 call_n ll_arraycopy__arrayPtr_arrayPtr_Signed_Signed_Signed (引数 1)
+bridge  L9946 p9251    PairVal    -1 (先頭)  L4309 p2906 区間 -1 (先頭)              L9949 setarrayitem_gc → p9250.[] (引数 2)
+bridge  L9957 p9262    ArrayP[?]  -1 (先頭)  L4331 p2933 区間 -1 (先頭)              L9958 call_n ll_arraycopy__arrayPtr_arrayPtr_Signed_Signed_Signed (引数 2)
+bridge  L9998 p9306    ArrayP[?]  -1 (先頭)  L4377 p2981 区間 -1 (先頭)              L9999 call_n ll_arraycopy__arrayPtr_arrayPtr_Signed_Signed_Signed (引数 2)
+bridge  L10000 p9311   ArrayP[1]  -1 (先頭)  L4372 p2976 区間 -1 (先頭)              L10005 call_n ll_arraycopy__arrayPtr_arrayPtr_Signed_Signed_Signed (引数 1)
+bridge  L10001 p9312   PairVal    -1 (先頭)  L4366 p2971 区間 -1 (先頭)              L10004 setarrayitem_gc → p9311.[] (引数 2)
+bridge  L10012 p9323   ArrayP[?]  -1 (先頭)  L4388 p2998 区間 -1 (先頭)              L10013 call_n ll_arraycopy__arrayPtr_arrayPtr_Signed_Signed_Signed (引数 2)
+bridge  L10053 p9367   ArrayP[?]  -1 (先頭)  L4434 p3046 区間 -1 (先頭)              L10054 call_n ll_arraycopy__arrayPtr_arrayPtr_Signed_Signed_Signed (引数 2)
+bridge  L10055 p9372   ArrayP[1]  -1 (先頭)  L4429 p3041 区間 -1 (先頭)              L10060 call_n ll_arraycopy__arrayPtr_arrayPtr_Signed_Signed_Signed (引数 1)
+bridge  L10056 p9373   PairVal    -1 (先頭)  L4423 p3036 区間 -1 (先頭)              L10059 setarrayitem_gc → p9372.[] (引数 2)
+bridge  L10067 p9384   ArrayP[?]  -1 (先頭)  L4445 p3063 区間 -1 (先頭)              L10068 call_n ll_arraycopy__arrayPtr_arrayPtr_Signed_Signed_Signed (引数 2)
+bridge  L10108 p9428   ArrayP[?]  -1 (先頭)  L4491 p3111 区間 -1 (先頭)              L10109 call_n ll_arraycopy__arrayPtr_arrayPtr_Signed_Signed_Signed (引数 2)
+bridge  L10110 p9433   ArrayP[1]  -1 (先頭)  L4486 p3106 区間 -1 (先頭)              L10115 call_n ll_arraycopy__arrayPtr_arrayPtr_Signed_Signed_Signed (引数 1)
+bridge  L10111 p9434   PairVal    -1 (先頭)  L4480 p3101 区間 -1 (先頭)              L10114 setarrayitem_gc → p9433.[] (引数 2)
+bridge  L10122 p9445   ArrayP[?]  -1 (先頭)  L4502 p3128 区間 -1 (先頭)              L10123 call_n ll_arraycopy__arrayPtr_arrayPtr_Signed_Signed_Signed (引数 2)
+bridge  L10163 p9489   ArrayP[?]  -1 (先頭)  L4548 p3176 区間 -1 (先頭)              L10164 call_n ll_arraycopy__arrayPtr_arrayPtr_Signed_Signed_Signed (引数 2)
+bridge  L10165 p9494   ArrayP[1]  -1 (先頭)  L4543 p3171 区間 -1 (先頭)              L10170 call_n ll_arraycopy__arrayPtr_arrayPtr_Signed_Signed_Signed (引数 1)
+bridge  L10166 p9495   PairVal    -1 (先頭)  L4537 p3166 区間 -1 (先頭)              L10169 setarrayitem_gc → p9494.[] (引数 2)
+bridge  L10177 p9506   ArrayP[?]  -1 (先頭)  L4559 p3193 区間 -1 (先頭)              L10178 call_n ll_arraycopy__arrayPtr_arrayPtr_Signed_Signed_Signed (引数 2)
+bridge  L10218 p9550   ArrayP[?]  -1 (先頭)  L4605 p3241 区間 -1 (先頭)              L10219 call_n ll_arraycopy__arrayPtr_arrayPtr_Signed_Signed_Signed (引数 2)
+bridge  L10220 p9555   ArrayP[1]  -1 (先頭)  L4600 p3236 区間 -1 (先頭)              L10225 call_n ll_arraycopy__arrayPtr_arrayPtr_Signed_Signed_Signed (引数 1)
+bridge  L10221 p9556   PairVal    -1 (先頭)  L4594 p3231 区間 -1 (先頭)              L10224 setarrayitem_gc → p9555.[] (引数 2)
+bridge  L10232 p9567   ArrayP[?]  -1 (先頭)  L4616 p3258 区間 -1 (先頭)              L10233 call_n ll_arraycopy__arrayPtr_arrayPtr_Signed_Signed_Signed (引数 2)
+bridge  L10273 p9611   ArrayP[?]  -1 (先頭)  L4662 p3306 区間 -1 (先頭)              L10274 call_n ll_arraycopy__arrayPtr_arrayPtr_Signed_Signed_Signed (引数 2)
+bridge  L10275 p9616   ArrayP[1]  -1 (先頭)  L4657 p3301 区間 -1 (先頭)              L10280 call_n ll_arraycopy__arrayPtr_arrayPtr_Signed_Signed_Signed (引数 1)
+bridge  L10276 p9617   PairVal    -1 (先頭)  L4651 p3296 区間 -1 (先頭)              L10279 setarrayitem_gc → p9616.[] (引数 2)
+bridge  L10287 p9628   ArrayP[?]  -1 (先頭)  L4673 p3323 区間 -1 (先頭)              L10288 call_n ll_arraycopy__arrayPtr_arrayPtr_Signed_Signed_Signed (引数 2)
+bridge  L10328 p9672   ArrayP[?]  -1 (先頭)  L4719 p3371 区間 -1 (先頭)              L10329 call_n ll_arraycopy__arrayPtr_arrayPtr_Signed_Signed_Signed (引数 2)
+bridge  L10330 p9677   ArrayP[1]  -1 (先頭)  L4714 p3366 区間 -1 (先頭)              L10335 call_n ll_arraycopy__arrayPtr_arrayPtr_Signed_Signed_Signed (引数 1)
+bridge  L10331 p9678   PairVal    -1 (先頭)  L4708 p3361 区間 -1 (先頭)              L10334 setarrayitem_gc → p9677.[] (引数 2)
+bridge  L10342 p9689   ArrayP[?]  -1 (先頭)  L4730 p3388 区間 -1 (先頭)              L10343 call_n ll_arraycopy__arrayPtr_arrayPtr_Signed_Signed_Signed (引数 2)
+bridge  L10383 p9733   ArrayP[?]  -1 (先頭)  L4776 p3436 区間 -1 (先頭)              L10384 call_n ll_arraycopy__arrayPtr_arrayPtr_Signed_Signed_Signed (引数 2)
+bridge  L10385 p9738   ArrayP[1]  -1 (先頭)  L4771 p3431 区間 -1 (先頭)              L10390 call_n ll_arraycopy__arrayPtr_arrayPtr_Signed_Signed_Signed (引数 1)
+bridge  L10386 p9739   PairVal    -1 (先頭)  L4765 p3426 区間 -1 (先頭)              L10389 setarrayitem_gc → p9738.[] (引数 2)
+bridge  L10397 p9750   ArrayP[?]  -1 (先頭)  L4787 p3453 区間 -1 (先頭)              L10398 call_n ll_arraycopy__arrayPtr_arrayPtr_Signed_Signed_Signed (引数 2)
+bridge  L10438 p9794   ArrayP[?]  -1 (先頭)  L4833 p3501 区間 -1 (先頭)              L10439 call_n ll_arraycopy__arrayPtr_arrayPtr_Signed_Signed_Signed (引数 2)
+bridge  L10440 p9799   ArrayP[1]  -1 (先頭)  L4828 p3496 区間 -1 (先頭)              L10445 call_n ll_arraycopy__arrayPtr_arrayPtr_Signed_Signed_Signed (引数 1)
+bridge  L10441 p9800   PairVal    -1 (先頭)  L4822 p3491 区間 -1 (先頭)              L10444 setarrayitem_gc → p9799.[] (引数 2)
+bridge  L10452 p9811   ArrayP[?]  -1 (先頭)  L4844 p3518 区間 -1 (先頭)              L10453 call_n ll_arraycopy__arrayPtr_arrayPtr_Signed_Signed_Signed (引数 2)
+bridge  L10493 p9855   ArrayP[?]  -1 (先頭)  L4890 p3566 区間 -1 (先頭)              L10494 call_n ll_arraycopy__arrayPtr_arrayPtr_Signed_Signed_Signed (引数 2)
+bridge  L10495 p9860   ArrayP[1]  -1 (先頭)  L4885 p3561 区間 -1 (先頭)              L10500 call_n ll_arraycopy__arrayPtr_arrayPtr_Signed_Signed_Signed (引数 1)
+bridge  L10496 p9861   PairVal    -1 (先頭)  L4879 p3556 区間 -1 (先頭)              L10499 setarrayitem_gc → p9860.[] (引数 2)
+bridge  L10507 p9872   ArrayP[?]  -1 (先頭)  L4901 p3583 区間 -1 (先頭)              L10508 call_n ll_arraycopy__arrayPtr_arrayPtr_Signed_Signed_Signed (引数 2)
+bridge  L10548 p9916   ArrayP[?]  -1 (先頭)  L4947 p3631 区間 -1 (先頭)              L10549 call_n ll_arraycopy__arrayPtr_arrayPtr_Signed_Signed_Signed (引数 2)
+bridge  L10550 p9921   ArrayP[1]  -1 (先頭)  L4942 p3626 区間 -1 (先頭)              L10555 call_n ll_arraycopy__arrayPtr_arrayPtr_Signed_Signed_Signed (引数 1)
+bridge  L10551 p9922   PairVal    -1 (先頭)  L4936 p3621 区間 -1 (先頭)              L10554 setarrayitem_gc → p9921.[] (引数 2)
+bridge  L10562 p9933   ArrayP[?]  -1 (先頭)  L4958 p3648 区間 -1 (先頭)              L10563 call_n ll_arraycopy__arrayPtr_arrayPtr_Signed_Signed_Signed (引数 2)
+bridge  L10603 p9977   ArrayP[?]  -1 (先頭)  L5004 p3696 区間 -1 (先頭)              L10604 call_n ll_arraycopy__arrayPtr_arrayPtr_Signed_Signed_Signed (引数 2)
+bridge  L10605 p9982   ArrayP[1]  -1 (先頭)  L4999 p3691 区間 -1 (先頭)              L10610 call_n ll_arraycopy__arrayPtr_arrayPtr_Signed_Signed_Signed (引数 1)
+bridge  L10606 p9983   PairVal    -1 (先頭)  L4993 p3686 区間 -1 (先頭)              L10609 setarrayitem_gc → p9982.[] (引数 2)
+bridge  L10617 p9994   ArrayP[?]  -1 (先頭)  L5015 p3713 区間 -1 (先頭)              L10618 call_n ll_arraycopy__arrayPtr_arrayPtr_Signed_Signed_Signed (引数 2)
+bridge  L10658 p10038  ArrayP[?]  -1 (先頭)  L5061 p3761 区間 -1 (先頭)              L10659 call_n ll_arraycopy__arrayPtr_arrayPtr_Signed_Signed_Signed (引数 2)
+bridge  L10660 p10043  ArrayP[1]  -1 (先頭)  L5056 p3756 区間 -1 (先頭)              L10665 call_n ll_arraycopy__arrayPtr_arrayPtr_Signed_Signed_Signed (引数 1)
+bridge  L10661 p10044  PairVal    -1 (先頭)  L5050 p3751 区間 -1 (先頭)              L10664 setarrayitem_gc → p10043.[] (引数 2)
+bridge  L10672 p10055  ArrayP[?]  -1 (先頭)  L5072 p3778 区間 -1 (先頭)              L10673 call_n ll_arraycopy__arrayPtr_arrayPtr_Signed_Signed_Signed (引数 2)
+bridge  L10713 p10099  ArrayP[?]  -1 (先頭)  L5118 p3826 区間 -1 (先頭)              L10714 call_n ll_arraycopy__arrayPtr_arrayPtr_Signed_Signed_Signed (引数 2)
+bridge  L10715 p10104  ArrayP[1]  -1 (先頭)  L5113 p3821 区間 -1 (先頭)              L10720 call_n ll_arraycopy__arrayPtr_arrayPtr_Signed_Signed_Signed (引数 1)
+bridge  L10716 p10105  PairVal    -1 (先頭)  L5107 p3816 区間 -1 (先頭)              L10719 setarrayitem_gc → p10104.[] (引数 2)
+bridge  L10727 p10116  ArrayP[?]  -1 (先頭)  L5129 p3843 区間 -1 (先頭)              L10728 call_n ll_arraycopy__arrayPtr_arrayPtr_Signed_Signed_Signed (引数 2)
+bridge  L10768 p10160  ArrayP[?]  -1 (先頭)  L5175 p3891 区間 -1 (先頭)              L10769 call_n ll_arraycopy__arrayPtr_arrayPtr_Signed_Signed_Signed (引数 2)
+bridge  L10770 p10165  ArrayP[1]  -1 (先頭)  L5170 p3886 区間 -1 (先頭)              L10775 call_n ll_arraycopy__arrayPtr_arrayPtr_Signed_Signed_Signed (引数 1)
+bridge  L10771 p10166  PairVal    -1 (先頭)  L5164 p3881 区間 -1 (先頭)              L10774 setarrayitem_gc → p10165.[] (引数 2)
+bridge  L10782 p10177  ArrayP[?]  -1 (先頭)  L5186 p3908 区間 -1 (先頭)              L10783 call_n ll_arraycopy__arrayPtr_arrayPtr_Signed_Signed_Signed (引数 2)
+bridge  L10823 p10221  ArrayP[?]  -1 (先頭)  L5232 p3956 区間 -1 (先頭)              L10824 call_n ll_arraycopy__arrayPtr_arrayPtr_Signed_Signed_Signed (引数 2)
+bridge  L10825 p10226  ArrayP[1]  -1 (先頭)  L5227 p3951 区間 -1 (先頭)              L10830 call_n ll_arraycopy__arrayPtr_arrayPtr_Signed_Signed_Signed (引数 1)
+bridge  L10826 p10227  PairVal    -1 (先頭)  L5221 p3946 区間 -1 (先頭)              L10829 setarrayitem_gc → p10226.[] (引数 2)
+bridge  L10837 p10238  ArrayP[?]  -1 (先頭)  L5243 p3973 区間 -1 (先頭)              L10838 call_n ll_arraycopy__arrayPtr_arrayPtr_Signed_Signed_Signed (引数 2)
+bridge  L10878 p10282  ArrayP[?]  -1 (先頭)  L5289 p4021 区間 -1 (先頭)              L10879 call_n ll_arraycopy__arrayPtr_arrayPtr_Signed_Signed_Signed (引数 2)
+bridge  L10880 p10287  ArrayP[1]  -1 (先頭)  L5284 p4016 区間 -1 (先頭)              L10885 call_n ll_arraycopy__arrayPtr_arrayPtr_Signed_Signed_Signed (引数 1)
+bridge  L10881 p10288  PairVal    -1 (先頭)  L5278 p4011 区間 -1 (先頭)              L10884 setarrayitem_gc → p10287.[] (引数 2)
+bridge  L10892 p10299  ArrayP[?]  -1 (先頭)  L5300 p4038 区間 -1 (先頭)              L10893 call_n ll_arraycopy__arrayPtr_arrayPtr_Signed_Signed_Signed (引数 2)
+bridge  L10933 p10343  ArrayP[?]  -1 (先頭)  L5346 p4086 区間 -1 (先頭)              L10934 call_n ll_arraycopy__arrayPtr_arrayPtr_Signed_Signed_Signed (引数 2)
+bridge  L10935 p10348  ArrayP[1]  -1 (先頭)  L5341 p4081 区間 -1 (先頭)              L10940 call_n ll_arraycopy__arrayPtr_arrayPtr_Signed_Signed_Signed (引数 1)
+bridge  L10936 p10349  PairVal    -1 (先頭)  L5335 p4076 区間 -1 (先頭)              L10939 setarrayitem_gc → p10348.[] (引数 2)
+bridge  L10947 p10360  ArrayP[?]  -1 (先頭)  L5357 p4103 区間 -1 (先頭)              L10948 call_n ll_arraycopy__arrayPtr_arrayPtr_Signed_Signed_Signed (引数 2)
+bridge  L10988 p10404  ArrayP[?]  -1 (先頭)  L5403 p4151 区間 -1 (先頭)              L10989 call_n ll_arraycopy__arrayPtr_arrayPtr_Signed_Signed_Signed (引数 2)
+bridge  L10990 p10409  ArrayP[1]  -1 (先頭)  L5398 p4146 区間 -1 (先頭)              L10995 call_n ll_arraycopy__arrayPtr_arrayPtr_Signed_Signed_Signed (引数 1)
+bridge  L10991 p10410  PairVal    -1 (先頭)  L5392 p4141 区間 -1 (先頭)              L10994 setarrayitem_gc → p10409.[] (引数 2)
+bridge  L11002 p10421  ArrayP[?]  -1 (先頭)  L5414 p4168 区間 -1 (先頭)              L11003 call_n ll_arraycopy__arrayPtr_arrayPtr_Signed_Signed_Signed (引数 2)
+bridge  L11043 p10465  ArrayP[?]  -1 (先頭)  L5460 p4216 区間 -1 (先頭)              L11044 call_n ll_arraycopy__arrayPtr_arrayPtr_Signed_Signed_Signed (引数 2)
+bridge  L11045 p10470  ArrayP[1]  -1 (先頭)  L5455 p4211 区間 -1 (先頭)              L11050 call_n ll_arraycopy__arrayPtr_arrayPtr_Signed_Signed_Signed (引数 1)
+bridge  L11046 p10471  PairVal    -1 (先頭)  L5449 p4206 区間 -1 (先頭)              L11049 setarrayitem_gc → p10470.[] (引数 2)
+bridge  L11057 p10482  ArrayP[?]  -1 (先頭)  L5471 p4233 区間 -1 (先頭)              L11058 call_n ll_arraycopy__arrayPtr_arrayPtr_Signed_Signed_Signed (引数 2)
+bridge  L11098 p10526  ArrayP[?]  -1 (先頭)  L5517 p4281 区間 -1 (先頭)              L11099 call_n ll_arraycopy__arrayPtr_arrayPtr_Signed_Signed_Signed (引数 2)
+bridge  L11100 p10531  ArrayP[1]  -1 (先頭)  L5512 p4276 区間 -1 (先頭)              L11105 call_n ll_arraycopy__arrayPtr_arrayPtr_Signed_Signed_Signed (引数 1)
+bridge  L11101 p10532  PairVal    -1 (先頭)  L5506 p4271 区間 -1 (先頭)              L11104 setarrayitem_gc → p10531.[] (引数 2)
+bridge  L11112 p10543  ArrayP[?]  -1 (先頭)  L5528 p4298 区間 -1 (先頭)              L11113 call_n ll_arraycopy__arrayPtr_arrayPtr_Signed_Signed_Signed (引数 2)
+bridge  L11153 p10587  ArrayP[?]  -1 (先頭)  L5574 p4346 区間 -1 (先頭)              L11154 call_n ll_arraycopy__arrayPtr_arrayPtr_Signed_Signed_Signed (引数 2)
+bridge  L11155 p10592  ArrayP[1]  -1 (先頭)  L5569 p4341 区間 -1 (先頭)              L11160 call_n ll_arraycopy__arrayPtr_arrayPtr_Signed_Signed_Signed (引数 1)
+bridge  L11156 p10593  PairVal    -1 (先頭)  L5563 p4336 区間 -1 (先頭)              L11159 setarrayitem_gc → p10592.[] (引数 2)
+bridge  L11167 p10604  ArrayP[?]  -1 (先頭)  L5585 p4363 区間 -1 (先頭)              L11168 call_n ll_arraycopy__arrayPtr_arrayPtr_Signed_Signed_Signed (引数 2)
+bridge  L11208 p10648  ArrayP[?]  -1 (先頭)  L5631 p4411 区間 -1 (先頭)              L11209 call_n ll_arraycopy__arrayPtr_arrayPtr_Signed_Signed_Signed (引数 2)
+bridge  L11210 p10653  ArrayP[1]  -1 (先頭)  L5626 p4406 区間 -1 (先頭)              L11215 call_n ll_arraycopy__arrayPtr_arrayPtr_Signed_Signed_Signed (引数 1)
+bridge  L11211 p10654  PairVal    -1 (先頭)  L5620 p4401 区間 -1 (先頭)              L11214 setarrayitem_gc → p10653.[] (引数 2)
+bridge  L11222 p10665  ArrayP[?]  -1 (先頭)  L5642 p4428 区間 -1 (先頭)              L11223 call_n ll_arraycopy__arrayPtr_arrayPtr_Signed_Signed_Signed (引数 2)
+bridge  L11263 p10709  ArrayP[?]  -1 (先頭)  L5688 p4476 区間 -1 (先頭)              L11264 call_n ll_arraycopy__arrayPtr_arrayPtr_Signed_Signed_Signed (引数 2)
+bridge  L11265 p10714  ArrayP[1]  -1 (先頭)  L5683 p4471 区間 -1 (先頭)              L11270 call_n ll_arraycopy__arrayPtr_arrayPtr_Signed_Signed_Signed (引数 1)
+bridge  L11266 p10715  PairVal    -1 (先頭)  L5677 p4466 区間 -1 (先頭)              L11269 setarrayitem_gc → p10714.[] (引数 2)
+bridge  L11277 p10726  ArrayP[?]  -1 (先頭)  L5699 p4493 区間 -1 (先頭)              L11278 call_n ll_arraycopy__arrayPtr_arrayPtr_Signed_Signed_Signed (引数 2)
+bridge  L11318 p10770  ArrayP[?]  -1 (先頭)  L5745 p4541 区間 -1 (先頭)              L11319 call_n ll_arraycopy__arrayPtr_arrayPtr_Signed_Signed_Signed (引数 2)
+bridge  L11320 p10775  ArrayP[1]  -1 (先頭)  L5740 p4536 区間 -1 (先頭)              L11325 call_n ll_arraycopy__arrayPtr_arrayPtr_Signed_Signed_Signed (引数 1)
+bridge  L11321 p10776  PairVal    -1 (先頭)  L5734 p4531 区間 -1 (先頭)              L11324 setarrayitem_gc → p10775.[] (引数 2)
+bridge  L11332 p10787  ArrayP[?]  -1 (先頭)  L5756 p4558 区間 -1 (先頭)              L11333 call_n ll_arraycopy__arrayPtr_arrayPtr_Signed_Signed_Signed (引数 2)
+bridge  L11373 p10831  ArrayP[?]  -1 (先頭)  L5802 p4606 区間 -1 (先頭)              L11374 call_n ll_arraycopy__arrayPtr_arrayPtr_Signed_Signed_Signed (引数 2)
+bridge  L11375 p10836  ArrayP[1]  -1 (先頭)  L5797 p4601 区間 -1 (先頭)              L11380 call_n ll_arraycopy__arrayPtr_arrayPtr_Signed_Signed_Signed (引数 1)
+bridge  L11376 p10837  PairVal    -1 (先頭)  L5791 p4596 区間 -1 (先頭)              L11379 setarrayitem_gc → p10836.[] (引数 2)
+bridge  L11387 p10848  ArrayP[?]  -1 (先頭)  L5813 p4623 区間 -1 (先頭)              L11388 call_n ll_arraycopy__arrayPtr_arrayPtr_Signed_Signed_Signed (引数 2)
+bridge  L11428 p10892  ArrayP[?]  -1 (先頭)  L5859 p4671 区間 -1 (先頭)              L11429 call_n ll_arraycopy__arrayPtr_arrayPtr_Signed_Signed_Signed (引数 2)
+bridge  L11430 p10897  ArrayP[1]  -1 (先頭)  L5854 p4666 区間 -1 (先頭)              L11435 call_n ll_arraycopy__arrayPtr_arrayPtr_Signed_Signed_Signed (引数 1)
+bridge  L11431 p10898  PairVal    -1 (先頭)  L5848 p4661 区間 -1 (先頭)              L11434 setarrayitem_gc → p10897.[] (引数 2)
+bridge  L11442 p10909  ArrayP[?]  -1 (先頭)  L5870 p4688 区間 -1 (先頭)              L11443 call_n ll_arraycopy__arrayPtr_arrayPtr_Signed_Signed_Signed (引数 2)
+bridge  L11483 p10953  ArrayP[?]  -1 (先頭)  L5916 p4736 区間 -1 (先頭)              L11484 call_n ll_arraycopy__arrayPtr_arrayPtr_Signed_Signed_Signed (引数 2)
+bridge  L11485 p10958  ArrayP[1]  -1 (先頭)  L5911 p4731 区間 -1 (先頭)              L11490 call_n ll_arraycopy__arrayPtr_arrayPtr_Signed_Signed_Signed (引数 1)
+bridge  L11486 p10959  PairVal    -1 (先頭)  L5905 p4726 区間 -1 (先頭)              L11489 setarrayitem_gc → p10958.[] (引数 2)
+bridge  L11497 p10970  ArrayP[?]  -1 (先頭)  L5927 p4753 区間 -1 (先頭)              L11498 call_n ll_arraycopy__arrayPtr_arrayPtr_Signed_Signed_Signed (引数 2)
+bridge  L11538 p11014  ArrayP[?]  -1 (先頭)  L5973 p4801 区間 -1 (先頭)              L11539 call_n ll_arraycopy__arrayPtr_arrayPtr_Signed_Signed_Signed (引数 2)
+bridge  L11540 p11019  ArrayP[1]  -1 (先頭)  L5968 p4796 区間 -1 (先頭)              L11545 call_n ll_arraycopy__arrayPtr_arrayPtr_Signed_Signed_Signed (引数 1)
+bridge  L11541 p11020  PairVal    -1 (先頭)  L5962 p4791 区間 -1 (先頭)              L11544 setarrayitem_gc → p11019.[] (引数 2)
+bridge  L11552 p11031  ArrayP[?]  -1 (先頭)  L5984 p4818 区間 -1 (先頭)              L11553 call_n ll_arraycopy__arrayPtr_arrayPtr_Signed_Signed_Signed (引数 2)
+bridge  L11593 p11075  ArrayP[?]  -1 (先頭)  L6030 p4866 区間 -1 (先頭)              L11594 call_n ll_arraycopy__arrayPtr_arrayPtr_Signed_Signed_Signed (引数 2)
+bridge  L11595 p11080  ArrayP[1]  -1 (先頭)  L6025 p4861 区間 -1 (先頭)              L11600 call_n ll_arraycopy__arrayPtr_arrayPtr_Signed_Signed_Signed (引数 1)
+bridge  L11596 p11081  PairVal    -1 (先頭)  L6019 p4856 区間 -1 (先頭)              L11599 setarrayitem_gc → p11080.[] (引数 2)
+bridge  L11607 p11092  ArrayP[?]  -1 (先頭)  L6041 p4883 区間 -1 (先頭)              L11608 call_n ll_arraycopy__arrayPtr_arrayPtr_Signed_Signed_Signed (引数 2)
+bridge  L11648 p11136  ArrayP[?]  -1 (先頭)  L6087 p4931 区間 -1 (先頭)              L11649 call_n ll_arraycopy__arrayPtr_arrayPtr_Signed_Signed_Signed (引数 2)
+bridge  L11650 p11141  ArrayP[1]  -1 (先頭)  L6082 p4926 区間 -1 (先頭)              L11655 call_n ll_arraycopy__arrayPtr_arrayPtr_Signed_Signed_Signed (引数 1)
+bridge  L11651 p11142  PairVal    -1 (先頭)  L6076 p4921 区間 -1 (先頭)              L11654 setarrayitem_gc → p11141.[] (引数 2)
+bridge  L11662 p11153  ArrayP[?]  -1 (先頭)  L6098 p4948 区間 -1 (先頭)              L11663 call_n ll_arraycopy__arrayPtr_arrayPtr_Signed_Signed_Signed (引数 2)
+bridge  L11703 p11197  ArrayP[?]  -1 (先頭)  L6144 p4996 区間 -1 (先頭)              L11704 call_n ll_arraycopy__arrayPtr_arrayPtr_Signed_Signed_Signed (引数 2)
+bridge  L11705 p11202  ArrayP[1]  -1 (先頭)  L6139 p4991 区間 -1 (先頭)              L11710 call_n ll_arraycopy__arrayPtr_arrayPtr_Signed_Signed_Signed (引数 1)
+bridge  L11706 p11203  PairVal    -1 (先頭)  L6133 p4986 区間 -1 (先頭)              L11709 setarrayitem_gc → p11202.[] (引数 2)
+bridge  L11717 p11214  ArrayP[?]  -1 (先頭)  L6155 p5013 区間 -1 (先頭)              L11718 call_n ll_arraycopy__arrayPtr_arrayPtr_Signed_Signed_Signed (引数 2)
+bridge  L11758 p11258  ArrayP[?]  -1 (先頭)  L6201 p5061 区間 -1 (先頭)              L11759 call_n ll_arraycopy__arrayPtr_arrayPtr_Signed_Signed_Signed (引数 2)
+bridge  L11760 p11263  ArrayP[1]  -1 (先頭)  L6196 p5056 区間 -1 (先頭)              L11765 call_n ll_arraycopy__arrayPtr_arrayPtr_Signed_Signed_Signed (引数 1)
+bridge  L11761 p11264  PairVal    -1 (先頭)  L6190 p5051 区間 -1 (先頭)              L11764 setarrayitem_gc → p11263.[] (引数 2)
+bridge  L11772 p11275  ArrayP[?]  -1 (先頭)  L6212 p5078 区間 -1 (先頭)              L11773 call_n ll_arraycopy__arrayPtr_arrayPtr_Signed_Signed_Signed (引数 2)
+bridge  L11813 p11319  ArrayP[?]  -1 (先頭)  L6258 p5126 区間 -1 (先頭)              L11814 call_n ll_arraycopy__arrayPtr_arrayPtr_Signed_Signed_Signed (引数 2)
+bridge  L11815 p11324  ArrayP[1]  -1 (先頭)  L6253 p5121 区間 -1 (先頭)              L11820 call_n ll_arraycopy__arrayPtr_arrayPtr_Signed_Signed_Signed (引数 1)
+bridge  L11816 p11325  PairVal    -1 (先頭)  L6247 p5116 区間 -1 (先頭)              L11819 setarrayitem_gc → p11324.[] (引数 2)
+bridge  L11827 p11336  ArrayP[?]  -1 (先頭)  L6269 p5143 区間 -1 (先頭)              L11828 call_n ll_arraycopy__arrayPtr_arrayPtr_Signed_Signed_Signed (引数 2)
+bridge  L11868 p11380  ArrayP[?]  -1 (先頭)  L6315 p5191 区間 -1 (先頭)              L11869 call_n ll_arraycopy__arrayPtr_arrayPtr_Signed_Signed_Signed (引数 2)
+bridge  L11870 p11385  ArrayP[1]  -1 (先頭)  L6310 p5186 区間 -1 (先頭)              L11875 call_n ll_arraycopy__arrayPtr_arrayPtr_Signed_Signed_Signed (引数 1)
+bridge  L11871 p11386  PairVal    -1 (先頭)  L6304 p5181 区間 -1 (先頭)              L11874 setarrayitem_gc → p11385.[] (引数 2)
+bridge  L11882 p11397  ArrayP[?]  -1 (先頭)  L6326 p5208 区間 -1 (先頭)              L11883 call_n ll_arraycopy__arrayPtr_arrayPtr_Signed_Signed_Signed (引数 2)
+bridge  L11923 p11441  ArrayP[?]  -1 (先頭)  L6372 p5256 区間 -1 (先頭)              L11924 call_n ll_arraycopy__arrayPtr_arrayPtr_Signed_Signed_Signed (引数 2)
+bridge  L11925 p11446  ArrayP[1]  -1 (先頭)  L6367 p5251 区間 -1 (先頭)              L11930 call_n ll_arraycopy__arrayPtr_arrayPtr_Signed_Signed_Signed (引数 1)
+bridge  L11926 p11447  PairVal    -1 (先頭)  L6361 p5246 区間 -1 (先頭)              L11929 setarrayitem_gc → p11446.[] (引数 2)
+bridge  L11937 p11458  ArrayP[?]  -1 (先頭)  L6383 p5273 区間 -1 (先頭)              L11938 call_n ll_arraycopy__arrayPtr_arrayPtr_Signed_Signed_Signed (引数 2)
+bridge  L11978 p11502  ArrayP[?]  -1 (先頭)  L6429 p5321 区間 -1 (先頭)              L11979 call_n ll_arraycopy__arrayPtr_arrayPtr_Signed_Signed_Signed (引数 2)
+bridge  L11980 p11507  ArrayP[1]  -1 (先頭)  L6424 p5316 区間 -1 (先頭)              L11985 call_n ll_arraycopy__arrayPtr_arrayPtr_Signed_Signed_Signed (引数 1)
+bridge  L11981 p11508  PairVal    -1 (先頭)  L6418 p5311 区間 -1 (先頭)              L11984 setarrayitem_gc → p11507.[] (引数 2)
+bridge  L11992 p11519  ArrayP[?]  -1 (先頭)  L6440 p5338 区間 -1 (先頭)              L11993 call_n ll_arraycopy__arrayPtr_arrayPtr_Signed_Signed_Signed (引数 2)
+bridge  L12033 p11563  ArrayP[?]  -1 (先頭)  L6486 p5386 区間 -1 (先頭)              L12034 call_n ll_arraycopy__arrayPtr_arrayPtr_Signed_Signed_Signed (引数 2)
+bridge  L12035 p11568  ArrayP[1]  -1 (先頭)  L6481 p5381 区間 -1 (先頭)              L12040 call_n ll_arraycopy__arrayPtr_arrayPtr_Signed_Signed_Signed (引数 1)
+bridge  L12036 p11569  PairVal    -1 (先頭)  L6475 p5376 区間 -1 (先頭)              L12039 setarrayitem_gc → p11568.[] (引数 2)
+bridge  L12047 p11580  ArrayP[?]  -1 (先頭)  L6497 p5403 区間 -1 (先頭)              L12048 call_n ll_arraycopy__arrayPtr_arrayPtr_Signed_Signed_Signed (引数 2)
+bridge  L12088 p11624  ArrayP[?]  -1 (先頭)  L6543 p5451 区間 -1 (先頭)              L12089 call_n ll_arraycopy__arrayPtr_arrayPtr_Signed_Signed_Signed (引数 2)
+bridge  L12090 p11629  ArrayP[1]  -1 (先頭)  L6538 p5446 区間 -1 (先頭)              L12095 call_n ll_arraycopy__arrayPtr_arrayPtr_Signed_Signed_Signed (引数 1)
+bridge  L12091 p11630  PairVal    -1 (先頭)  L6532 p5441 区間 -1 (先頭)              L12094 setarrayitem_gc → p11629.[] (引数 2)
+bridge  L12102 p11641  ArrayP[?]  -1 (先頭)  L6554 p5468 区間 -1 (先頭)              L12103 call_n ll_arraycopy__arrayPtr_arrayPtr_Signed_Signed_Signed (引数 2)
+bridge  L12143 p11685  ArrayP[?]  -1 (先頭)  L6600 p5516 区間 -1 (先頭)              L12144 call_n ll_arraycopy__arrayPtr_arrayPtr_Signed_Signed_Signed (引数 2)
+bridge  L12145 p11690  ArrayP[1]  -1 (先頭)  L6595 p5511 区間 -1 (先頭)              L12150 call_n ll_arraycopy__arrayPtr_arrayPtr_Signed_Signed_Signed (引数 1)
+bridge  L12146 p11691  PairVal    -1 (先頭)  L6589 p5506 区間 -1 (先頭)              L12149 setarrayitem_gc → p11690.[] (引数 2)
+bridge  L12157 p11702  ArrayP[?]  -1 (先頭)  L6611 p5533 区間 -1 (先頭)              L12158 call_n ll_arraycopy__arrayPtr_arrayPtr_Signed_Signed_Signed (引数 2)
+bridge  L12198 p11746  ArrayP[?]  -1 (先頭)  L6657 p5581 区間 -1 (先頭)              L12199 call_n ll_arraycopy__arrayPtr_arrayPtr_Signed_Signed_Signed (引数 2)
+bridge  L12200 p11751  ArrayP[1]  -1 (先頭)  L6652 p5576 区間 -1 (先頭)              L12205 call_n ll_arraycopy__arrayPtr_arrayPtr_Signed_Signed_Signed (引数 1)
+bridge  L12201 p11752  PairVal    -1 (先頭)  L6646 p5571 区間 -1 (先頭)              L12204 setarrayitem_gc → p11751.[] (引数 2)
+bridge  L12212 p11763  ArrayP[?]  -1 (先頭)  L6668 p5598 区間 -1 (先頭)              L12213 call_n ll_arraycopy__arrayPtr_arrayPtr_Signed_Signed_Signed (引数 2)
+bridge  L12253 p11807  ArrayP[?]  -1 (先頭)  L6714 p5646 区間 -1 (先頭)              L12254 call_n ll_arraycopy__arrayPtr_arrayPtr_Signed_Signed_Signed (引数 2)
+bridge  L12255 p11812  ArrayP[1]  -1 (先頭)  L6709 p5641 区間 -1 (先頭)              L12260 call_n ll_arraycopy__arrayPtr_arrayPtr_Signed_Signed_Signed (引数 1)
+bridge  L12256 p11813  PairVal    -1 (先頭)  L6703 p5636 区間 -1 (先頭)              L12259 setarrayitem_gc → p11812.[] (引数 2)
+bridge  L12267 p11824  ArrayP[?]  -1 (先頭)  L6725 p5663 区間 -1 (先頭)              L12268 call_n ll_arraycopy__arrayPtr_arrayPtr_Signed_Signed_Signed (引数 2)
+bridge  L12308 p11868  ArrayP[?]  -1 (先頭)  L6771 p5711 区間 -1 (先頭)              L12309 call_n ll_arraycopy__arrayPtr_arrayPtr_Signed_Signed_Signed (引数 2)
+bridge  L12310 p11873  ArrayP[1]  -1 (先頭)  L6766 p5706 区間 -1 (先頭)              L12315 call_n ll_arraycopy__arrayPtr_arrayPtr_Signed_Signed_Signed (引数 1)
+bridge  L12311 p11874  PairVal    -1 (先頭)  L6760 p5701 区間 -1 (先頭)              L12314 setarrayitem_gc → p11873.[] (引数 2)
+bridge  L12322 p11885  ArrayP[?]  -1 (先頭)  L6782 p5728 区間 -1 (先頭)              L12323 call_n ll_arraycopy__arrayPtr_arrayPtr_Signed_Signed_Signed (引数 2)
+bridge  L12363 p11929  ArrayP[?]  -1 (先頭)  L6828 p5776 区間 -1 (先頭)              L12364 call_n ll_arraycopy__arrayPtr_arrayPtr_Signed_Signed_Signed (引数 2)
+bridge  L12365 p11934  ArrayP[1]  -1 (先頭)  L6823 p5771 区間 -1 (先頭)              L12370 call_n ll_arraycopy__arrayPtr_arrayPtr_Signed_Signed_Signed (引数 1)
+bridge  L12366 p11935  PairVal    -1 (先頭)  L6817 p5766 区間 -1 (先頭)              L12369 setarrayitem_gc → p11934.[] (引数 2)
+bridge  L12377 p11946  ArrayP[?]  -1 (先頭)  L6839 p5793 区間 -1 (先頭)              L12378 call_n ll_arraycopy__arrayPtr_arrayPtr_Signed_Signed_Signed (引数 2)
+bridge  L12418 p11990  ArrayP[?]  -1 (先頭)  L6885 p5841 区間 -1 (先頭)              L12419 call_n ll_arraycopy__arrayPtr_arrayPtr_Signed_Signed_Signed (引数 2)
+bridge  L12420 p11995  ArrayP[1]  -1 (先頭)  L6880 p5836 区間 -1 (先頭)              L12425 call_n ll_arraycopy__arrayPtr_arrayPtr_Signed_Signed_Signed (引数 1)
+bridge  L12421 p11996  PairVal    -1 (先頭)  L6874 p5831 区間 -1 (先頭)              L12424 setarrayitem_gc → p11995.[] (引数 2)
+bridge  L12432 p12007  ArrayP[?]  -1 (先頭)  L6896 p5858 区間 -1 (先頭)              L12433 call_n ll_arraycopy__arrayPtr_arrayPtr_Signed_Signed_Signed (引数 2)
+bridge  L12473 p12051  ArrayP[?]  -1 (先頭)  L6942 p5906 区間 -1 (先頭)              L12474 call_n ll_arraycopy__arrayPtr_arrayPtr_Signed_Signed_Signed (引数 2)
+bridge  L12475 p12056  ArrayP[1]  -1 (先頭)  L6937 p5901 区間 -1 (先頭)              L12480 call_n ll_arraycopy__arrayPtr_arrayPtr_Signed_Signed_Signed (引数 1)
+bridge  L12476 p12057  PairVal    -1 (先頭)  L6931 p5896 区間 -1 (先頭)              L12479 setarrayitem_gc → p12056.[] (引数 2)
+bridge  L12487 p12068  ArrayP[?]  -1 (先頭)  L6953 p5923 区間 -1 (先頭)              L12488 call_n ll_arraycopy__arrayPtr_arrayPtr_Signed_Signed_Signed (引数 2)
+bridge  L12528 p12112  ArrayP[?]  -1 (先頭)  L6999 p5971 区間 -1 (先頭)              L12529 call_n ll_arraycopy__arrayPtr_arrayPtr_Signed_Signed_Signed (引数 2)
+bridge  L12530 p12117  ArrayP[1]  -1 (先頭)  L6994 p5966 区間 -1 (先頭)              L12535 call_n ll_arraycopy__arrayPtr_arrayPtr_Signed_Signed_Signed (引数 1)
+bridge  L12531 p12118  PairVal    -1 (先頭)  L6988 p5961 区間 -1 (先頭)              L12534 setarrayitem_gc → p12117.[] (引数 2)
+bridge  L12542 p12129  ArrayP[?]  -1 (先頭)  L7010 p5988 区間 -1 (先頭)              L12543 call_n ll_arraycopy__arrayPtr_arrayPtr_Signed_Signed_Signed (引数 2)
+bridge  L12583 p12173  ArrayP[?]  -1 (先頭)  L7056 p6036 区間 -1 (先頭)              L12584 call_n ll_arraycopy__arrayPtr_arrayPtr_Signed_Signed_Signed (引数 2)
+bridge  L12585 p12178  ArrayP[1]  -1 (先頭)  L7051 p6031 区間 -1 (先頭)              L12590 call_n ll_arraycopy__arrayPtr_arrayPtr_Signed_Signed_Signed (引数 1)
+bridge  L12586 p12179  PairVal    -1 (先頭)  L7045 p6026 区間 -1 (先頭)              L12589 setarrayitem_gc → p12178.[] (引数 2)
+bridge  L12597 p12190  ArrayP[?]  -1 (先頭)  L7067 p6053 区間 -1 (先頭)              L12598 call_n ll_arraycopy__arrayPtr_arrayPtr_Signed_Signed_Signed (引数 2)
+bridge  L12638 p12234  ArrayP[?]  -1 (先頭)  L7113 p6101 区間 -1 (先頭)              L12639 call_n ll_arraycopy__arrayPtr_arrayPtr_Signed_Signed_Signed (引数 2)
+bridge  L12640 p12239  ArrayP[1]  -1 (先頭)  L7108 p6096 区間 -1 (先頭)              L12645 call_n ll_arraycopy__arrayPtr_arrayPtr_Signed_Signed_Signed (引数 1)
+bridge  L12641 p12240  PairVal    -1 (先頭)  L7102 p6091 区間 -1 (先頭)              L12644 setarrayitem_gc → p12239.[] (引数 2)
+bridge  L12652 p12251  ArrayP[?]  -1 (先頭)  L7124 p6118 区間 -1 (先頭)              L12653 call_n ll_arraycopy__arrayPtr_arrayPtr_Signed_Signed_Signed (引数 2)
+bridge  L12693 p12295  ArrayP[?]  -1 (先頭)  L7170 p6166 区間 -1 (先頭)              L12694 call_n ll_arraycopy__arrayPtr_arrayPtr_Signed_Signed_Signed (引数 2)
+bridge  L12695 p12300  ArrayP[1]  -1 (先頭)  L7165 p6161 区間 -1 (先頭)              L12700 call_n ll_arraycopy__arrayPtr_arrayPtr_Signed_Signed_Signed (引数 1)
+bridge  L12696 p12301  PairVal    -1 (先頭)  L7159 p6156 区間 -1 (先頭)              L12699 setarrayitem_gc → p12300.[] (引数 2)
+bridge  L12707 p12312  ArrayP[?]  -1 (先頭)  L7181 p6183 区間 -1 (先頭)              L12708 call_n ll_arraycopy__arrayPtr_arrayPtr_Signed_Signed_Signed (引数 2)
+bridge  L12748 p12356  ArrayP[?]  -1 (先頭)  L7227 p6231 区間 -1 (先頭)              L12749 call_n ll_arraycopy__arrayPtr_arrayPtr_Signed_Signed_Signed (引数 2)
+bridge  L12750 p12361  ArrayP[1]  -1 (先頭)  L7222 p6226 区間 -1 (先頭)              L12755 call_n ll_arraycopy__arrayPtr_arrayPtr_Signed_Signed_Signed (引数 1)
+bridge  L12751 p12362  PairVal    -1 (先頭)  L7216 p6221 区間 -1 (先頭)              L12754 setarrayitem_gc → p12361.[] (引数 2)
+bridge  L12762 p12373  ArrayP[?]  -1 (先頭)  L7238 p6248 区間 -1 (先頭)              L12763 call_n ll_arraycopy__arrayPtr_arrayPtr_Signed_Signed_Signed (引数 2)
+bridge  L12803 p12417  ArrayP[?]  -1 (先頭)  L7284 p6296 区間 -1 (先頭)              L12804 call_n ll_arraycopy__arrayPtr_arrayPtr_Signed_Signed_Signed (引数 2)
+bridge  L12805 p12422  ArrayP[1]  -1 (先頭)  L7279 p6291 区間 -1 (先頭)              L12810 call_n ll_arraycopy__arrayPtr_arrayPtr_Signed_Signed_Signed (引数 1)
+bridge  L12806 p12423  PairVal    -1 (先頭)  L7273 p6286 区間 -1 (先頭)              L12809 setarrayitem_gc → p12422.[] (引数 2)
+bridge  L12817 p12434  ArrayP[?]  -1 (先頭)  L7295 p6313 区間 -1 (先頭)              L12818 call_n ll_arraycopy__arrayPtr_arrayPtr_Signed_Signed_Signed (引数 2)
+bridge  L12858 p12478  ArrayP[?]  -1 (先頭)  L7341 p6361 区間 -1 (先頭)              L12859 call_n ll_arraycopy__arrayPtr_arrayPtr_Signed_Signed_Signed (引数 2)
+bridge  L12860 p12483  ArrayP[1]  -1 (先頭)  L7336 p6356 区間 -1 (先頭)              L12865 call_n ll_arraycopy__arrayPtr_arrayPtr_Signed_Signed_Signed (引数 1)
+bridge  L12861 p12484  PairVal    -1 (先頭)  L7330 p6351 区間 -1 (先頭)              L12864 setarrayitem_gc → p12483.[] (引数 2)
+bridge  L12872 p12495  ArrayP[?]  -1 (先頭)  L7352 p6378 区間 -1 (先頭)              L12873 call_n ll_arraycopy__arrayPtr_arrayPtr_Signed_Signed_Signed (引数 2)
+bridge  L12913 p12539  ArrayP[?]  -1 (先頭)  L7398 p6426 区間 -1 (先頭)              L12914 call_n ll_arraycopy__arrayPtr_arrayPtr_Signed_Signed_Signed (引数 2)
+bridge  L12915 p12544  ArrayP[1]  -1 (先頭)  L7393 p6421 区間 -1 (先頭)              L12920 call_n ll_arraycopy__arrayPtr_arrayPtr_Signed_Signed_Signed (引数 1)
+bridge  L12916 p12545  PairVal    -1 (先頭)  L7387 p6416 区間 -1 (先頭)              L12919 setarrayitem_gc → p12544.[] (引数 2)
+bridge  L12927 p12556  ArrayP[?]  -1 (先頭)  L7409 p6443 区間 -1 (先頭)              L12928 call_n ll_arraycopy__arrayPtr_arrayPtr_Signed_Signed_Signed (引数 2)
+bridge  L12968 p12600  ArrayP[?]  -1 (先頭)  L7455 p6491 区間 -1 (先頭)              L12969 call_n ll_arraycopy__arrayPtr_arrayPtr_Signed_Signed_Signed (引数 2)
+bridge  L12970 p12605  ArrayP[1]  -1 (先頭)  L7450 p6486 区間 -1 (先頭)              L12975 call_n ll_arraycopy__arrayPtr_arrayPtr_Signed_Signed_Signed (引数 1)
+bridge  L12971 p12606  PairVal    -1 (先頭)  L7444 p6481 区間 -1 (先頭)              L12974 setarrayitem_gc → p12605.[] (引数 2)
+bridge  L12988 p12622  ArrayP[?]  -1 (先頭)  L7481 p6518 区間 -1 (先頭)              L12989 call_n ll_arraycopy__arrayPtr_arrayPtr_Signed_Signed_Signed (引数 2)
+bridge  L12990 p12627  ArrayP[1]  -1 (先頭)  L7477 p6514 区間 -1 (先頭)              L12992 call_n ll_arraycopy__arrayPtr_arrayPtr_Signed_Signed_Signed (引数 1)
+bridge  L12996 p12635  ArrayP[?]  -1 (先頭)  L7489 p6532 区間 -1 (先頭)              L12997 call_n ll_arraycopy__arrayPtr_arrayPtr_Signed_Signed_Signed (引数 2)
+bridge  L13007 p12646  Frame      0 if       L7498 p6542 区間 -1 (先頭) ※区間が違う  L13010 jump (引数 0)
+
+注: 型は setfield_gc の descr のクラス名 ({fn=..} は ConstClass を入れたフィールド)。noopt との対応は型・中身・格納関係・区間からの推定 (可変長配列は順序を保って対応させる)。「同点 n」は確定時に同点の候補が n 個あったもの。guard 失敗時にだけ作られる virtual はログに出ない
+=================== 3imp
+## 3imp-case05-cc.noopt  #1 loop  4: frame 15
+c:\B4\research\eval_applicability_metaJIT\bench\results\runs\20261130-1436-alloc-lambda-cases-cc\logs\3imp-case05-cc.noopt.log  noopt は L54〜、opt は L651〜
+
+[型ごとの割り当て数]  opt の各セルは 残/noopt
+
+型       noopt  preamble (202 周)  loop (10098756 周)
+-------  -----  -----------------  ------------------
+W_Frame      5                5/5                 5/5
+W_Int        1                1/1                 1/1
+計           6                6/6                 6/6
+
+[区間ごと]  区間 k = k 番目の debug_merge_point から次まで
+
+区間             noopt    preamble (202 周)  loop (10098756 周)
+---------------  -------  -----------------  ------------------
+0 4: frame 15    W_Frame  W_Frame            W_Frame
+9 24: frame 44   W_Frame  W_Frame            W_Frame
+12 30: frame 41  W_Frame  W_Frame            W_Frame
+34 412: apply 2  W_Int    -                  -
+35 44: argument  -        W_Int              W_Int
+36 45: frame 68  W_Frame  W_Frame            W_Frame
+41 54: frame 65  W_Frame  W_Frame            W_Frame
+
+[opt に残った割り当て]
+
+part      opt         型       区間             対応する noopt (推定)                       最初の使用 (escape 先)
+--------  ----------  -------  ---------------  ------------------------------------------  ---------------------------------------
+preamble  L662 p11    W_Frame  0 4: frame 15    L57 p5 区間 0 4: frame 15                   L666 setarrayitem_gc → p10.[] (引数 2)
+preamble  L726 p66    W_Frame  9 24: frame 44   L142 p83 区間 9 24: frame 44                L730 setarrayitem_gc → p10.[] (引数 2)
+preamble  L750 p81    W_Frame  12 30: frame 41  L175 p108 区間 12 30: frame 41              L754 setarrayitem_gc → p10.[] (引数 2)
+preamble  L976 p302   W_Int    35 44: argument  L492 p430 区間 34 412: apply 2 ※区間が違う  L978 setarrayitem_gc → p10.[] (引数 2)
+preamble  L982 p304   W_Frame  36 45: frame 68  L518 p454 区間 36 45: frame 68              L986 setarrayitem_gc → p10.[] (引数 2)
+preamble  L1009 p322  W_Frame  41 54: frame 65  L553 p481 区間 41 54: frame 65              L1013 setarrayitem_gc → p10.[] (引数 2)
+loop      L1081 p385  W_Frame  0 4: frame 15    L57 p5 区間 0 4: frame 15                   L1085 setarrayitem_gc → p10.[] (引数 2)
+loop      L1144 p439  W_Frame  9 24: frame 44   L142 p83 区間 9 24: frame 44                L1148 setarrayitem_gc → p10.[] (引数 2)
+loop      L1168 p454  W_Frame  12 30: frame 41  L175 p108 区間 12 30: frame 41              L1172 setarrayitem_gc → p10.[] (引数 2)
+loop      L1391 p671  W_Int    35 44: argument  L492 p430 区間 34 412: apply 2 ※区間が違う  L1393 setarrayitem_gc → p10.[] (引数 2)
+loop      L1397 p673  W_Frame  36 45: frame 68  L518 p454 区間 36 45: frame 68              L1401 setarrayitem_gc → p10.[] (引数 2)
+loop      L1424 p691  W_Frame  41 54: frame 65  L553 p481 区間 41 54: frame 65              L1428 setarrayitem_gc → p10.[] (引数 2)
+
+注: 型は setfield_gc の descr のクラス名 ({fn=..} は ConstClass を入れたフィールド)。noopt との対応は型・中身・格納関係・区間からの推定 (可変長配列は順序を保って対応させる)。「同点 n」は確定時に同点の候補が n 個あったもの。guard 失敗時にだけ作られる virtual はログに出ない
+
+## 3imp-case05-cc.noopt  #2 loop  68: argument
+c:\B4\research\eval_applicability_metaJIT\bench\results\runs\20261130-1436-alloc-lambda-cases-cc\logs\3imp-case05-cc.noopt.log  noopt は L1504〜、opt は L1617〜
+
+[型ごとの割り当て数]  opt の各セルは 残/noopt
+
+型      noopt  preamble (99990 周)  loop (9898719 周)
+------  -----  -------------------  -----------------
+W_Pair      1                  0/1                1/1
+計          1                  0/1                1/1
+
+[区間ごと]  区間 k = k 番目の debug_merge_point から次まで
+
+区間            noopt   preamble (99990 周)  loop (9898719 周)
+--------------  ------  -------------------  -----------------
+0 68: argument  -       -                    W_Pair
+2 72: apply 2   W_Pair  -                    -
+
+[opt に残った割り当て]
+
+part  opt        型      区間            対応する noopt (推定)                      最初の使用 (escape 先)
+----  ---------  ------  --------------  -----------------------------------------  ---------------------------------------
+loop  L1704 p93  W_Pair  0 68: argument  L1596 p107 区間 2 72: apply 2 ※区間が違う  L1707 setarrayitem_gc → p10.[] (引数 2)
+
+注: 型は setfield_gc の descr のクラス名 ({fn=..} は ConstClass を入れたフィールド)。noopt との対応は型・中身・格納関係・区間からの推定 (可変長配列は順序を保って対応させる)。「同点 n」は確定時に同点の候補が n 個あったもの。guard 失敗時にだけ作られる virtual はログに出ない
+
+## 3imp-case05-cc.noopt  #3 loop  263: frame 274
+c:\B4\research\eval_applicability_metaJIT\bench\results\runs\20261130-1436-alloc-lambda-cases-cc\logs\3imp-case05-cc.noopt.log  noopt は L1819〜、opt は L2233〜
+
+[型ごとの割り当て数]  opt の各セルは 残/noopt
+
+型       noopt  preamble (200 周)  loop (10098679 周)
+-------  -----  -----------------  ------------------
+W_Frame      4                4/4                 4/4
+W_Int        1                1/1                 1/1
+計           5                5/5                 5/5
+
+[区間ごと]  区間 k = k 番目の debug_merge_point から次まで
+
+区間               noopt    preamble (200 周)  loop (10098679 周)
+-----------------  -------  -----------------  ------------------
+0 263: frame 274   W_Frame  W_Frame            W_Frame
+9 284: frame 295   W_Frame  W_Frame            W_Frame
+16 296: frame 319  W_Frame  W_Frame            W_Frame
+21 305: frame 316  W_Frame  W_Frame            W_Frame
+28 317: apply 2    W_Int    -                  -
+29 319: argument   -        W_Int              W_Int
+
+[opt に残った割り当て]
+
+part      opt         型       区間               対応する noopt (推定)                        最初の使用 (escape 先)
+--------  ----------  -------  -----------------  -------------------------------------------  ---------------------------------------
+preamble  L2244 p11   W_Frame  0 263: frame 274   L1822 p5 区間 0 263: frame 274               L2248 setarrayitem_gc → p10.[] (引数 2)
+preamble  L2307 p64   W_Frame  9 284: frame 295   L1907 p83 区間 9 284: frame 295              L2311 setarrayitem_gc → p10.[] (引数 2)
+preamble  L2363 p110  W_Frame  16 296: frame 319  L1984 p153 区間 16 296: frame 319            L2367 setarrayitem_gc → p10.[] (引数 2)
+preamble  L2390 p128  W_Frame  21 305: frame 316  L2018 p179 区間 21 305: frame 316            L2394 setarrayitem_gc → p10.[] (引数 2)
+preamble  L2507 p239  W_Int    29 319: argument   L2155 p309 区間 28 317: apply 2 ※区間が違う  L2509 setarrayitem_gc → p10.[] (引数 2)
+loop      L2546 p279  W_Frame  0 263: frame 274   L1822 p5 区間 0 263: frame 274               L2550 setarrayitem_gc → p10.[] (引数 2)
+loop      L2606 p329  W_Frame  9 284: frame 295   L1907 p83 区間 9 284: frame 295              L2610 setarrayitem_gc → p10.[] (引数 2)
+loop      L2662 p375  W_Frame  16 296: frame 319  L1984 p153 区間 16 296: frame 319            L2666 setarrayitem_gc → p10.[] (引数 2)
+loop      L2689 p393  W_Frame  21 305: frame 316  L2018 p179 区間 21 305: frame 316            L2693 setarrayitem_gc → p10.[] (引数 2)
+loop      L2806 p504  W_Int    29 319: argument   L2155 p309 区間 28 317: apply 2 ※区間が違う  L2808 setarrayitem_gc → p10.[] (引数 2)
+
+注: 型は setfield_gc の descr のクラス名 ({fn=..} は ConstClass を入れたフィールド)。noopt との対応は型・中身・格納関係・区間からの推定 (可変長配列は順序を保って対応させる)。「同点 n」は確定時に同点の候補が n 個あったもの。guard 失敗時にだけ作られる virtual はログに出ない
+
+## 3imp-case05-cc.noopt  #4 bridge  Guard 0x7ecaf263b910
+c:\B4\research\eval_applicability_metaJIT\bench\results\runs\20261130-1436-alloc-lambda-cases-cc\logs\3imp-case05-cc.noopt.log  noopt は L2851〜、opt は L2906〜
+
+[型ごとの割り当て数]  opt の各セルは 残/noopt
+
+型  noopt  bridge
+--  -----  ------
+計      0     0/0
+
+[区間ごと]  区間 k = k 番目の debug_merge_point から次まで
+
+区間  noopt  bridge
+----  -----  ------
+
+[opt に残った割り当て]
+
+(なし: すべて消えた)
+
+注: 型は setfield_gc の descr のクラス名 ({fn=..} は ConstClass を入れたフィールド)。noopt との対応は型・中身・格納関係・区間からの推定 (可変長配列は順序を保って対応させる)。「同点 n」は確定時に同点の候補が n 個あったもの。guard 失敗時にだけ作られる virtual はログに出ない
+
+## 3imp-case05-cc.noopt  #5 bridge  Guard 0x7ecaf26648f0
+c:\B4\research\eval_applicability_metaJIT\bench\results\runs\20261130-1436-alloc-lambda-cases-cc\logs\3imp-case05-cc.noopt.log  noopt は L2963〜、opt は L3060〜
+
+[型ごとの割り当て数]  opt の各セルは 残/noopt
+
+型      noopt  bridge
+------  -----  ------
+W_Pair      1     1/1
+計          1     1/1
+
+[区間ごと]  区間 k = k 番目の debug_merge_point から次まで
+
+区間             noopt   bridge
+---------------  ------  ------
+-1 (先頭)        W_Pair  -
+0 589: argument  -       W_Pair
+
+[opt に残った割り当て]
+
+part    opt         型      区間             対応する noopt (推定)                 最初の使用 (escape 先)
+------  ----------  ------  ---------------  ------------------------------------  ----------------------------------------
+bridge  L3117 p156  W_Pair  0 589: argument  L3006 p47 区間 -1 (先頭) ※区間が違う  L3120 setarrayitem_gc → p113.[] (引数 2)
+
+注: 型は setfield_gc の descr のクラス名 ({fn=..} は ConstClass を入れたフィールド)。noopt との対応は型・中身・格納関係・区間からの推定 (可変長配列は順序を保って対応させる)。「同点 n」は確定時に同点の候補が n 個あったもの。guard 失敗時にだけ作られる virtual はログに出ない
+
+## 3imp-case05-cc.noopt  #6 bridge  Guard 0x7ecaf2676410
+c:\B4\research\eval_applicability_metaJIT\bench\results\runs\20261130-1436-alloc-lambda-cases-cc\logs\3imp-case05-cc.noopt.log  noopt は L3235〜、opt は L4163〜
+
+[型ごとの割り当て数]  opt の各セルは 残/noopt
+
+型            noopt  bridge
+------------  -----  ------
+W_Frame           6     6/6
+W_Int             3     3/3
+W_Pair            2     2/2
+W_Vector          2     2/2
+ArrayP[0]         1     1/1
+ArrayP[1]         1     1/1
+W_Functional      1     1/1
+計               16   16/16
+
+[区間ごと]  区間 k = k 番目の debug_merge_point から次まで
+
+区間                      noopt                bridge
+------------------------  -------------------  ---------------------------
+4 596: apply 2            W_Int                -
+5 598: argument           -                    W_Int
+8 602: apply 2            W_Int                -
+9 604: argument           -                    W_Int
+14 517: frame 531         W_Frame              W_Frame
+25 541: frame 555         W_Frame              W_Frame
+32 553: apply 2           W_Int                -
+33 555: argument          -                    W_Int
+34 556: frame 604         W_Frame              W_Frame
+37 561: frame 598         W_Frame              W_Frame
+42 570: frame 595         W_Frame              W_Frame
+45 575: frame 589         W_Frame              W_Frame
+53 462: functional 1 488  W_Functional         -
+54 488: argument          -                    W_Functional
+59 497: make-env 0        ArrayP[0], W_Vector  -
+60 499: make-closure      W_Pair               -
+62 508: argument          -                    ArrayP[0], W_Pair, W_Vector
+70 475: make-env 1        ArrayP[1], W_Vector  -
+71 477: make-closure      W_Pair               -
+72 478: argument          -                    ArrayP[1], W_Pair, W_Vector
+
+[opt に残った割り当て]
+
+part    opt          型            区間               対応する noopt (推定)                                 最初の使用 (escape 先)
+------  -----------  ------------  -----------------  ----------------------------------------------------  ---------------------------------------------
+bridge  L4284 p1004  W_Int         5 598: argument    L3356 p125 区間 4 596: apply 2 ※区間が違う            L4286 setarrayitem_gc → p898.[] (引数 2)
+bridge  L4375 p1093  W_Int         9 604: argument    L3461 p228 区間 8 602: apply 2 ※区間が違う            L4377 setarrayitem_gc → p898.[] (引数 2)
+bridge  L4430 p1152  W_Frame       14 517: frame 531  L3558 p338 区間 14 517: frame 531                     L4434 setarrayitem_gc → p898.[] (引数 2)
+bridge  L4533 p1243  W_Frame       25 541: frame 555  L3691 p460 区間 25 541: frame 555                     L4537 setarrayitem_gc → p898.[] (引数 2)
+bridge  L4626 p1328  W_Int         33 555: argument   L3793 p552 区間 32 553: apply 2 ※区間が違う           L4628 setarrayitem_gc → p898.[] (引数 2)
+bridge  L4632 p1330  W_Frame       34 556: frame 604  L3815 p573 区間 34 556: frame 604                     L4636 setarrayitem_gc → p898.[] (引数 2)
+bridge  L4650 p1342  W_Frame       37 561: frame 598  L3837 p589 区間 37 561: frame 598                     L4654 setarrayitem_gc → p898.[] (引数 2)
+bridge  L4678 p1362  W_Frame       42 570: frame 595  L3871 p615 区間 42 570: frame 595                     L4682 setarrayitem_gc → p898.[] (引数 2)
+bridge  L4696 p1374  W_Frame       45 575: frame 589  L3893 p631 区間 45 575: frame 589                     L4700 setarrayitem_gc → p898.[] (引数 2)
+bridge  L4743 p1411  W_Functional  54 488: argument   L3953 p682 区間 53 462: functional 1 488 ※区間が違う  L4747 setarrayitem_gc → p898.[] (引数 2)
+bridge  L4772 p1432  W_Pair        62 508: argument   L3997 p720 区間 60 499: make-closure ※区間が違う      L4778 setarrayitem_gc → p898.[] (引数 2)
+bridge  L4774 p1433  W_Vector      62 508: argument   L3989 p712 区間 59 497: make-env 0 ※区間が違う        L4777 setfield_gc → p1432.inst_cdr (引数 1)
+bridge  L4775 p1435  ArrayP[0]     62 508: argument   L3988 p711 区間 59 497: make-env 0 ※区間が違う        L4776 setfield_gc → p1433.inst_items (引数 1)
+bridge  L4824 p1473  W_Pair        72 478: argument   L4079 p793 区間 71 477: make-closure ※区間が違う      L4831 setarrayitem_gc → p898.[] (引数 2)
+bridge  L4826 p1474  W_Vector      72 478: argument   L4071 p785 区間 70 475: make-env 1 ※区間が違う        L4830 setfield_gc → p1473.inst_cdr (引数 1)
+bridge  L4827 p1476  ArrayP[1]     72 478: argument   L4064 p776 区間 70 475: make-env 1 ※区間が違う        L4829 setfield_gc → p1474.inst_items (引数 1)
+
+注: 型は setfield_gc の descr のクラス名 ({fn=..} は ConstClass を入れたフィールド)。noopt との対応は型・中身・格納関係・区間からの推定 (可変長配列は順序を保って対応させる)。「同点 n」は確定時に同点の候補が n 個あったもの。guard 失敗時にだけ作られる virtual はログに出ない
