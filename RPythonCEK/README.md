@@ -1,6 +1,6 @@
 # CEK machine (仕様書の Scheme サブセット)
 
-`../sotsuron_scheme/specification.md` (第 5 版) の言語を CEK抽象機械として実装したもの。
+`../sotsuron_scheme/specification.md` (第 6 版) の言語を CEK抽象機械として実装したもの。
 パーサは `../s-reader` を使う。
 
 
@@ -13,6 +13,22 @@
 
 CPSインタプリタとの関係は Danvy らの *functional correspondence* そのもの:
 
+
+## 手続き定義の直接呼出し (仕様書 第 6 版 4.3.1 節)
+
+s-reader が `syntax.DirectAppExp` にした呼出しは `DirectAppExp` (継続は `DirectAppKont`) になる。
+演算子を評価しないので、`GlobalCell` の読出しも `ClosureVal` の `apply_procedure` も通らない。
+
+```
+<(f e0 e*), ρ, κ>_eval               -> <e0, ρ, (direct-app e* ⟨⟩ ρ κ)>
+<(f), ρ, κ>_eval                     -> <body_f, [], κ>
+<v, (direct-app e* vals ρ κ)>_cont   -> <e_i, ρ, (direct-app e* vals§⟨v⟩ ρ κ)>   (残りがある)
+                                     -> <body_f, [vals§⟨v⟩], κ>                (残りがない)
+```
+
+`body_f` は f の定義の `LambdaExp` の本体。`convert_program` は手続き定義の `LambdaExp` を先に作り、
+本体を後から埋める (相互再帰・前方参照の直接呼出しのため)。`define` はこの同じ `LambdaExp` から `ClosureVal` を作るので、
+f を値として使う場合と呼び先は同じになる。
 
 ## クロージャ変換用の演算子 (仕様書 第 5 版 4.8 節)
 
@@ -33,8 +49,8 @@ CPS版と同じ継続フレームを Kont として持つ
 | `state.py` | 状態 `EvalState` / `ContState` / `HaltState`。CEKの `<C,E,K>` そのもの |
 | `primitives.py` | 標準手続き 26 個 (仕様書 6章)。`write_out` は出力先 (テストで差し替える) |
 | `proc.py` | 手続き値 `ClosureVal` / `PrimVal` / `ContVal`。`apply_procedure` が適用の遷移規則 |
-| `cont.py` | 継続フレーム 12 種 (うちクロージャ変換用の演算子 6 種)。各 `apply_kont` が Cont遷移1本 |
-| `exp.py` | 構文木 14 種 (うちクロージャ変換用の演算子 4 種)。各 `eval_step` が Eval遷移1本 |
+| `cont.py` | 継続フレーム 13 種 (うちクロージャ変換用の演算子 6 種)。各 `apply_kont` が Cont遷移1本 |
+| `exp.py` | 構文木 15 種 (うちクロージャ変換用の演算子 4 種)。各 `eval_step` が Eval遷移1本 |
 | `convert.py` | s-reader の構文木 → `exp.py` の構文木。変数を字句アドレスに解決する |
 | `machine.py` | 機械の駆動ループ `run_machine` (JIT用) / `run_states` (教科書どおり) と `JitDriver` |
 | `target.py` | RPython翻訳用のエントリポイント |
@@ -80,6 +96,12 @@ jitdriver = JitDriver(greens=['exp'], reds=['env', 'kont'],
 
 - `jit_merge_point` を `run_machine` の `while` の先頭に置いているので、
   ループのバックエッジがそのまま本物のジャンプになる。
+- トレースの開始点は lambda の本体だけに絞る (Pycket の `should_enter`)。
+  `convert.py` が lambda の本体の Exp に `should_enter = True` を付け、
+  `run_machine` は次の `exp` がそれなら `can_enter_jit` を呼ぶ。
+  Scheme のループは手続き呼出しで書かれるので、ループ先頭は必ず lambda の本体になる。
+  `can_enter_jit` が1つもないと RPython は `jit_merge_point` の位置に自動で入れるため、
+  以前はすべての Exp がホットカウンタを持つ開始点候補だった。
 - green を制御レジスタ `exp` にしているのは、ASTノードが翻訳時に固定された
   ポインタで「同じ式に戻ってきた = ループ先頭」の判定に使えるため
   (Pycket などRPython製CEK機械と同じ流儀)。

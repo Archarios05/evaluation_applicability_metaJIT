@@ -37,6 +37,9 @@ def run_machine(exp, env, kont):
         exp = state.exp
         env = state.env
         kont = state.kont
+        # lambda の本体に入るときだけ JIT に入る (Pycket の should_enter)
+        if exp.should_enter:
+            jitdriver.can_enter_jit(exp=exp, env=env, kont=kont)
 
 
 def run_states(state):

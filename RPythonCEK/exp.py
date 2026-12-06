@@ -15,11 +15,15 @@ from value import SchemeError, UNDEFINED, VectorVal
 from env import Frame, lookup
 from proc import ClosureVal, PrimVal
 from state import EvalState, ContState
-from cont import (IfKont, AppKont, SetLocalKont, SetGlobalKont, DefineKont,
+from cont import (IfKont, AppKont, DirectAppKont, SetLocalKont, SetGlobalKont, DefineKont,
                   MakeClosureKont, MakeEnvKont, EnvRefKont, ApplyClosureKont)
 
 
 class Exp(object):
+    # should_enter: lambda の本体なら True。ここだけを JIT のトレース開始点にする (Pycket と同じ)
+    _immutable_fields_ = ["should_enter"]
+    should_enter = False
+
     def eval_step(self, env, kont):
         raise NotImplementedError
 
@@ -120,6 +124,26 @@ class AppExp(Exp):
 
     def to_string(self):
         return "app/%d" % (len(self.rands),)
+
+
+class DirectAppExp(Exp):
+    # 手続き定義の変数による呼出し。演算子を評価せず lam の本体へ進む
+    #   <(f e*), ρ, κ> -> <e_0, ρ, (direct-app e* ⟨⟩ ρ κ)>
+    #   <(f), ρ, κ>    -> <body, [], κ>
+    _immutable_fields_ = ["name", "lam", "rands[*]"]
+
+    def __init__(self, name, lam, rands):
+        self.name = name
+        self.lam = lam
+        self.rands = rands
+
+    def eval_step(self, env, kont):
+        if len(self.rands) == 0:
+            return EvalState(self.lam.body, Frame([], None), kont)
+        return EvalState(self.rands[0], env, DirectAppKont(self, [], env, kont))
+
+    def to_string(self):
+        return "direct-app(%s)/%d" % (self.name, len(self.rands))
 
 
 class SetLocalExp(Exp):

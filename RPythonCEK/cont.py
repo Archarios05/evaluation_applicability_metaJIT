@@ -11,7 +11,7 @@
 #
 # 継続は構築時に確定している情報だけを持ち、apply_kont は値 val だけを受け取る。
 from value import SchemeError, FALSE, UNSPECIFIED, UNDEFINED, PairVal, VectorVal
-from env import assign
+from env import Frame, assign
 from state import EvalState, ContState, HaltState
 
 
@@ -76,6 +76,30 @@ class AppKont(Kont):
 
     def to_string(self):
         return "app"
+
+
+class DirectAppKont(Kont):
+    # 直接呼出しのオペランドを左から右へ評価する途中
+    #   <v, (direct-app e* vals ρ κ)>_cont -> <e_i, ρ, (direct-app e* vals§⟨v⟩ ρ κ)>  (残りがある)
+    #                                       -> <body, [vals§⟨v⟩], κ>                  (残りがない)
+    _immutable_fields_ = ["app", "vals[*]", "env", "kont"]
+
+    def __init__(self, app, vals, env, kont):
+        self.app = app
+        self.vals = vals
+        self.env = env
+        self.kont = kont
+
+    def apply_kont(self, val):
+        vals = self.vals + [val]
+        rands = self.app.rands
+        i = len(vals)
+        if i < len(rands):
+            return EvalState(rands[i], self.env, DirectAppKont(self.app, vals, self.env, self.kont))
+        return EvalState(self.app.lam.body, Frame(vals, None), self.kont)
+
+    def to_string(self):
+        return "direct-app"
 
 
 class SetLocalKont(Kont):

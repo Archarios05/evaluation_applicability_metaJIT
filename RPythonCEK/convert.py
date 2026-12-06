@@ -12,7 +12,7 @@ from value import IntVal, TRUE, FALSE, NIL, UNDEFINED
 from env import GlobalCell
 from proc import PrimVal
 from primitives import ARITY
-from exp import (ConstExp, LocalVarExp, GlobalVarExp, LambdaExp, IfExp, AppExp,
+from exp import (ConstExp, LocalVarExp, GlobalVarExp, LambdaExp, IfExp, AppExp, DirectAppExp,
                  SetLocalExp, SetGlobalExp, LetrecExp, DefineExp,
                  MakeClosureExp, MakeEnvExp, EnvRefExp, ApplyClosureExp)
 
@@ -27,10 +27,12 @@ class Scope(object):
 
 
 class Globals(object):
+    # procs: 手続き定義の変数 -> その lambda 式 (直接呼出しの呼び先)
     def __init__(self, cells):
         self.cells = {}
         for cell in cells:
             self.cells[cell.name] = cell
+        self.procs = {}
 
 
 def find_local(scope, name):#lexical addressing
@@ -52,8 +54,15 @@ def find_primitive(name):
     return -1
 
 
+def convert_body(lam, scope, glob):
+    # lambda の本体。手続き適用の行き先なので JIT の開始点に印を付ける
+    body = convert(lam.body, Scope(lam.params, scope), glob)
+    body.should_enter = True
+    return body
+
+
 def convert_lambda(lam, scope, glob):
-    return LambdaExp(len(lam.params), convert(lam.body, Scope(lam.params, scope), glob))
+    return LambdaExp(len(lam.params), convert_body(lam, scope, glob))
 
 
 def convert(e, scope, glob):
@@ -90,6 +99,9 @@ def convert(e, scope, glob):
     if isinstance(e, syntax.AppExp):
         rands = [convert(rand, scope, glob) for rand in e.rands]
         return AppExp(convert(e.rator, scope, glob), rands)
+    if isinstance(e, syntax.DirectAppExp):
+        rands = [convert(rand, scope, glob) for rand in e.rands]
+        return DirectAppExp(e.name, glob.procs[e.name], rands)
     if isinstance(e, syntax.MakeClosureExp):
         return MakeClosureExp(convert(e.code, scope, glob), convert(e.env, scope, glob))
     if isinstance(e, syntax.MakeEnvExp):
@@ -104,9 +116,23 @@ def convert(e, scope, glob):
 
 def convert_program(program):
     # 定義の列と主式を DefineExp の連鎖 1 本にする
+    # 手続き定義の lambda 式は先に作っておき、本体は後から埋める (相互再帰の直接呼出しのため)
     cells = [GlobalCell(d.name, UNDEFINED) for d in program.defines]
     glob = Globals(cells)
+    for d in program.defines:
+        lam = d.exp
+        if isinstance(lam, syntax.LambdaExp):
+            glob.procs[d.name] = LambdaExp(len(lam.params), None)
+    for d in program.defines:
+        lam = d.exp
+        if isinstance(lam, syntax.LambdaExp):
+            glob.procs[d.name].body = convert_body(lam, None, glob)
     exp = convert(program.body, None, glob)
     for i in range(len(program.defines) - 1, -1, -1):
-        exp = DefineExp(cells[i], convert(program.defines[i].exp, None, glob), exp)
+        d = program.defines[i]
+        if d.name in glob.procs:
+            init = glob.procs[d.name]
+        else:
+            init = convert(d.exp, None, glob)
+        exp = DefineExp(cells[i], init, exp)
     return exp

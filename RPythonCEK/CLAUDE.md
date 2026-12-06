@@ -99,6 +99,8 @@ CPS版とほぼ同じ内容。
   CPS版で起きた `call_assembler` 問題が再発する
 - greens は `['exp']`（制御レジスタ C）。AST ノードのポインタ同一性で
   「ループ先頭」を判定している
+- `can_enter_jit` は `should_enter` (lambda の本体) の Exp に進むときだけ呼ぶ。
+  lambda の本体を作る経路を足すときは `convert.convert_body` を通すこと
 - `ContState` を進める**内側**ループには意図的に合流点を置いていない
   （決定的な連鎖なのでトレースに展開させる）
 - 実行時にループを持つ関数は `unroll_safe` を付ける (`env.frame_at`, `LetrecExp.eval_step`)
