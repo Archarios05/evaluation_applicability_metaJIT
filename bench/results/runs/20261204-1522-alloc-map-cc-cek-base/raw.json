@@ -1,0 +1,188 @@
+{
+ "date": "2026-12-04 15:23",
+ "n": 100000,
+ "runs": 3,
+ "examples": [
+  "map"
+ ],
+ "results": {
+  "CEK-nojit/map": {
+   "times": [
+    11.321867021999878,
+    10.50200629699998,
+    10.651306463000083
+   ],
+   "median": 10.651306463000083,
+   "output": "1",
+   "rc": 0,
+   "gc_wall": 10.989550798999971,
+   "gc": {
+    "minor": 7512,
+    "major": 1,
+    "steps": 6,
+    "minor_time": 0.4055759999999994,
+    "step_time": 0.029238,
+    "nursery": 4194304,
+    "survived_bytes": 57634608,
+    "alloc_bytes_est": 31507611648
+   }
+  },
+  "CEK-jit/map": {
+   "times": [
+    0.8976103610000337,
+    0.9161825769999723,
+    0.9411063149998427
+   ],
+   "median": 0.9161825769999723,
+   "output": "1",
+   "rc": 0,
+   "gc_wall": 0.9454240539998864,
+   "gc": {
+    "minor": 648,
+    "major": 0,
+    "steps": 0,
+    "minor_time": 0.04708199999999999,
+    "step_time": 0.0,
+    "nursery": 4194304,
+    "survived_bytes": 9486664,
+    "alloc_bytes_est": 2717908992
+   },
+   "trace": {
+    "hot": {
+     "trace": 1,
+     "iters": 9998970,
+     "opt_allocs": 5,
+     "opt_alloc_ops": {
+      "new_array_clear": 2,
+      "new_with_vtable": 3
+     },
+     "opt_ops": 25,
+     "noopt_allocs": 102,
+     "noopt_alloc_ops": {
+      "new_array_clear": 43,
+      "new_with_vtable": 59
+     },
+     "noopt_ops": 726
+    },
+    "jit_allocs": 92301586,
+    "traces": [
+     {
+      "n": 1,
+      "kind": "loop",
+      "name": "if",
+      "entries": 200,
+      "iters": 9998970,
+      "segs": [
+       {
+        "token": "125862362302752",
+        "count": 99990,
+        "allocs": 0,
+        "alloc_ops": {},
+        "ops": 35
+       },
+       {
+        "token": "125862362302816",
+        "count": 9998970,
+        "allocs": 5,
+        "alloc_ops": {
+         "new_array_clear": 2,
+         "new_with_vtable": 3
+        },
+        "ops": 25
+       }
+      ],
+      "noopt_allocs": 102,
+      "noopt_alloc_ops": {
+       "new_array_clear": 43,
+       "new_with_vtable": 59
+      },
+      "noopt_ops": 726
+     },
+     {
+      "n": 2,
+      "kind": "?",
+      "name": "const(())",
+      "entries": null,
+      "iters": null,
+      "segs": []
+     },
+     {
+      "n": 3,
+      "kind": "loop",
+      "name": "const(())",
+      "entries": 200,
+      "iters": 99789,
+      "segs": [
+       {
+        "token": "125862354305312",
+        "count": 99789,
+        "allocs": 405,
+        "alloc_ops": {
+         "new_array_clear": 305,
+         "new_with_vtable": 100
+        },
+        "ops": 5453
+       }
+      ],
+      "noopt_allocs": 509,
+      "noopt_alloc_ops": {
+       "new_array_clear": 305,
+       "new_with_vtable": 204
+      },
+      "noopt_ops": 5974
+     },
+     {
+      "n": 4,
+      "kind": "bridge",
+      "name": "Guard 0x72789d64c2a8",
+      "entries": null,
+      "iters": 99589,
+      "segs": [
+       {
+        "token": null,
+        "count": 99589,
+        "allocs": 5,
+        "alloc_ops": {
+         "new_array_clear": 2,
+         "new_with_vtable": 3
+        },
+        "ops": 17
+       }
+      ],
+      "noopt_allocs": 8,
+      "noopt_alloc_ops": {
+       "new_array_clear": 2,
+       "new_with_vtable": 6
+      },
+      "noopt_ops": 30
+     },
+     {
+      "n": 5,
+      "kind": "bridge",
+      "name": "Guard 0x72789d64db20",
+      "entries": null,
+      "iters": 99589,
+      "segs": [
+       {
+        "token": null,
+        "count": 99589,
+        "allocs": 14,
+        "alloc_ops": {
+         "new_array_clear": 7,
+         "new_with_vtable": 7
+        },
+        "ops": 93
+       }
+      ],
+      "noopt_allocs": 109,
+      "noopt_alloc_ops": {
+       "new_array_clear": 42,
+       "new_with_vtable": 67
+      },
+      "noopt_ops": 767
+     }
+    ]
+   }
+  }
+ }
+}

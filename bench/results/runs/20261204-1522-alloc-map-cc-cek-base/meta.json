@@ -1,0 +1,34 @@
+{
+ "id": "20261204-1522-alloc-map-cc-cek-base",
+ "date": "2026-12-04 15:23",
+ "note": "20261204-1521-alloc-map-cc-cek-envdrop と同じ時間帯に、①を入れる前の CEK (metajit_build_20261127) を測り直したもの",
+ "n": 100000,
+ "runs": 3,
+ "impls": [
+  "CEK"
+ ],
+ "examples": [
+  "map"
+ ],
+ "ex_dir": "計測案20261203",
+ "log_kinds": [
+  "gcnojit",
+  "gcjit",
+  "noopt"
+ ],
+ "pypylog": {
+  "gc": "gc-hardware,gc-set-nursery-size,gc-minor,gc-collect-step,gc-collect-done",
+  "noopt": "jit-tracing,jit-log-noopt,jit-log-opt,jit-summary,jit-backend-counts"
+ },
+ "cpu": "AMD Ryzen 7 7730U with Radeon Graphics (taskset -c 2)",
+ "host": "Linux KAGAJOTAISHIHP 6.6.87.2-microsoft-standard-WSL2 #1 SMP PREEMPT_DYNAMIC Thu Jun  5 18:30:46 UTC 2025 x86_64 x86_64",
+ "bin_dir": "/home/hiyay/metajit_build_20261127",
+ "source_commit": "9881a1f4b1105050253707274e9d6952b1710f03\n M CLAUDE.md\n M README.md\n M RPythonCEK/cont.py\n M RPythonCEK/convert.py\n M RPythonCEK/exp.py\n M RPythonCEK/smoke_test.py\n M RPythonCEK/やること.md\n M RPython_3imp/codegen.py\n M RPython_3imp/opcodes.py\n M RPython_3imp/smoke_test.py\n M RPython_3imp/vm.py\n M bench/results/runs/20261022-2140/meta.json\n M cc_goal.scm\n M cont_functional.py\n M continuation_passing_interpreter/cont.py\n M continuation_passing_interpreter/cont_mock_ifcont.py\n M continuation_passing_interpreter/convert.py\n M continuation_passing_interpreter/exp.py\n M continuation_passing_interpreter/smoke_test.py\n M s-reader/smoke_test.py\n M s-reader/syntax.py\n M sotsuron_scheme/specification_draft.md\n M test_20261127/lambda-optimization-cases.scm\n M 計測案20261116/計測案20261116.md\n M 計測案20261117/fv1-mid-represent.scm\n M 計測案20261117/fv1-nested-let.scm\n M 計測案20261117/まとめ.txt\n M 計測案20261117/計測案20261117.md",
+ "binaries": {
+  "CEK-jit": "fd09e19443f77733fd6b75f6a18fda1a9d0a1cb2dd8f87761af64f5a251e5cc1",
+  "CEK-nojit": "afe1046ada841ad9c54709d8f7ccb21b345d8451cb21f541da1451e687207fff"
+ },
+ "examples_sha256": {
+  "map.scm": "152ad913b1ba6fbdf923807e46928062147888d7d7e7802fb99340ea8d8a56e0"
+ }
+}

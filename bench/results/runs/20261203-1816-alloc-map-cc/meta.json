@@ -1,0 +1,40 @@
+{
+ "id": "20261203-1816-alloc-map-cc",
+ "date": "2026-12-03 18:17",
+ "note": "計測案20261203/map.scm (最小の map 例, cc, sum なし)。条件は 20261130-1436-alloc-lambda-cases-cc と同じ",
+ "n": 100000,
+ "runs": 3,
+ "impls": [
+  "CEK",
+  "CPS",
+  "3imp"
+ ],
+ "examples": [
+  "map"
+ ],
+ "ex_dir": "計測案20261203",
+ "log_kinds": [
+  "gcnojit",
+  "gcjit",
+  "noopt"
+ ],
+ "pypylog": {
+  "gc": "gc-hardware,gc-set-nursery-size,gc-minor,gc-collect-step,gc-collect-done",
+  "noopt": "jit-tracing,jit-log-noopt,jit-log-opt,jit-summary,jit-backend-counts"
+ },
+ "cpu": "AMD Ryzen 7 7730U with Radeon Graphics (taskset -c 2)",
+ "host": "Linux KAGAJOTAISHIHP 6.6.87.2-microsoft-standard-WSL2 #1 SMP PREEMPT_DYNAMIC Thu Jun  5 18:30:46 UTC 2025 x86_64 x86_64",
+ "bin_dir": "/home/hiyay/metajit_build_20261127",
+ "source_commit": "9881a1f4b1105050253707274e9d6952b1710f03\n M CLAUDE.md\n M README.md\n M RPythonCEK/cont.py\n M RPythonCEK/convert.py\n M RPythonCEK/exp.py\n M RPythonCEK/smoke_test.py\n M RPythonCEK/やること.md\n M RPython_3imp/codegen.py\n M RPython_3imp/opcodes.py\n M RPython_3imp/smoke_test.py\n M RPython_3imp/vm.py\n M bench/results/runs/20261022-2140/meta.json\n M cc_goal.scm\n M cont_functional.py\n M continuation_passing_interpreter/cont.py\n M continuation_passing_interpreter/cont_mock_ifcont.py\n M continuation_passing_interpreter/convert.py\n M continuation_passing_interpreter/exp.py\n M continuation_passing_interpreter/smoke_test.py\n M s-reader/smoke_test.py\n M s-reader/syntax.py\n M sotsuron_scheme/specification_draft.md\n M test_20261127/lambda-optimization-cases.scm\n M 計測案20261116/計測案20261116.md\n M 計測案20261117/fv1-mid-represent.scm\n M 計測案20261117/fv1-nested-let.scm\n M 計測案20261117/まとめ.txt\n M 計測案20261117/計測案20261117.md",
+ "binaries": {
+  "3imp-jit": "4b34996bfd6ccd2a00d40878ab441ee373019c914a98cebadcc39c8bb3e984f9",
+  "3imp-nojit": "45ddfab4e15d84a18d21a2cec616b3bc5298fb6ba6271343654287d897868eb6",
+  "CEK-jit": "fd09e19443f77733fd6b75f6a18fda1a9d0a1cb2dd8f87761af64f5a251e5cc1",
+  "CEK-nojit": "afe1046ada841ad9c54709d8f7ccb21b345d8451cb21f541da1451e687207fff",
+  "CPS-jit": "16315735e7d6ccc1dc6b69090b50c58d2319edb952a73d29cfaae50872374de3",
+  "CPS-nojit": "6347f49adf02ad6f79cc5801bf2290ab8135698df276fb481a46ee3a6055a965"
+ },
+ "examples_sha256": {
+  "map.scm": "152ad913b1ba6fbdf923807e46928062147888d7d7e7802fb99340ea8d8a56e0"
+ }
+}

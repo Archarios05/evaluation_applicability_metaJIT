@@ -34,7 +34,7 @@
        loop)
      xs 0)))
 (define drive
-  (lambda (r acc xs)
+  (lambda (r acc xs)  
     (if (= r 0)
         acc
         (drive (- r 1) (remainder (+ acc (sum (case03 xs) 0)) 1000003) xs))))

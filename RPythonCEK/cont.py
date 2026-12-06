@@ -70,8 +70,8 @@ class AppKont(Kont):
         vals = self.vals + [val]
         rands = self.app.rands
         i = len(vals) - 1
-        if i < len(rands):
-            return EvalState(rands[i], self.env, AppKont(self.app, vals, self.env, self.kont))
+        if i < len(rands):#評価していないオペランドがまだ残っていれば、
+            return EvalState(rands[i], self.env, AppKont(self.app, vals, self.env, self.kont))#次のオペランドの評価
         return vals[0].apply_procedure(vals[1:], self.kont)
 
     def to_string(self):
