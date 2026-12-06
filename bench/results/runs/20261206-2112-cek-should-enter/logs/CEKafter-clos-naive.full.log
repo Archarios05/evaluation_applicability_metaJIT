@@ -1,0 +1,455 @@
+[3aefcab5a91] {gc-hardware
+L2cache = 524288
+[3aefccc58aa] gc-hardware}
+[3aefcce5d8a] {gc-hardware
+memtotal = 7981953024.000000
+[3aefcd1b35e] gc-hardware}
+[3aefe288e26] {jit-tracing
+JIT starting (x86)
+app/2
+lambda/2
+app/2
+prim(+)
+app/2
+prim(+)
+app/2
+prim(quotient)
+var(n)
+const(100)
+app/2
+prim(quotient)
+var(n)
+const(10)
+app/2
+prim(remainder)
+var(n)
+const(10)
+var(n)
+if
+direct-app(seq)/2
+if
+app/2
+prim(=)
+var(m)
+const(10)
+const(#f)
+app/2
+prim(=)
+var(n)
+const(0)
+var(b)
+direct-app(loop)/1
+app/2
+prim(-)
+var(n)
+const(1)
+app/2
+compiled new loop
+[3aefe75bfca] {jit-log-opt-loop
+# Loop 1 (app/2) : loop with 133 ops
+[p0, p1]
++248: label(p0, p1, descr=TargetToken(140599267385376))
+debug_merge_point(0, 0, 'app/2')
+debug_merge_point(0, 0, 'lambda/2')
+debug_merge_point(0, 0, 'app/2')
+debug_merge_point(0, 0, 'prim(+)')
+debug_merge_point(0, 0, 'app/2')
+debug_merge_point(0, 0, 'prim(+)')
+debug_merge_point(0, 0, 'app/2')
+debug_merge_point(0, 0, 'prim(quotient)')
+debug_merge_point(0, 0, 'var(n)')
++269: p2 = getfield_gc_r(p0, descr=<FieldP env.Frame.inst_vals 16>)
++280: p4 = getarrayitem_gc_r(p2, 0, descr=<ArrayP 8>)
+debug_merge_point(0, 0, 'const(100)')
++284: guard_nonnull_class(p4, ConstClass(IntVal), descr=<Guard0x7fdfd16320b0>) [p4, p1, p0]
++302: i6 = getfield_gc_i(p4, descr=<FieldS value.IntVal.inst_value 8 pure>)
++306: i8 = int_rshift(i6, 63)
++313: i9 = int_xor(i6, i8)
++319: i11 = uint_mul_high(i9, -6640827866535438581)
++332: i13 = uint_rshift(i11, 6)
++336: i14 = int_xor(i13, i8)
++339: i16 = int_mul(i14, 100)
++346: i17 = int_sub(i6, i16)
++352: i18 = int_is_true(i17)
++355: guard_true(i18, descr=<Guard0x7fdfd162e410>) [p4, p1, p0]
++361: i20 = int_lt(i6, 0)
++374: i22 = int_ne(i20, 0)
++378: guard_false(i22, descr=<Guard0x7fdfd162e440>) [p4, p1, p0]
+debug_merge_point(0, 0, 'app/2')
+debug_merge_point(0, 0, 'prim(quotient)')
+debug_merge_point(0, 0, 'var(n)')
+debug_merge_point(0, 0, 'const(10)')
++384: i24 = uint_mul_high(i6, -3689348814741910323)
++404: i26 = uint_rshift(i24, 3)
++408: i28 = int_mul(i26, 10)
++415: i29 = int_sub(i6, i28)
++421: i30 = int_is_true(i29)
++424: guard_true(i30, descr=<Guard0x7fdfd162e470>) [p4, p1, p0]
++430: i31 = int_add(i14, i26)
+debug_merge_point(0, 0, 'app/2')
+debug_merge_point(0, 0, 'prim(remainder)')
+debug_merge_point(0, 0, 'var(n)')
+debug_merge_point(0, 0, 'const(10)')
++440: i32 = int_add(i31, i29)
+debug_merge_point(0, 0, 'var(n)')
+debug_merge_point(0, 0, 'if')
+debug_merge_point(0, 0, 'direct-app(seq)/2')
+debug_merge_point(0, 0, 'if')
+debug_merge_point(0, 0, 'app/2')
+debug_merge_point(0, 0, 'prim(=)')
+debug_merge_point(0, 0, 'var(m)')
+debug_merge_point(0, 0, 'const(10)')
++443: i34 = int_eq(i32, 10)
++447: guard_false(i34, descr=<Guard0x7fdfd162e4a0>) [p4, p1, p0]
+debug_merge_point(0, 0, 'const(#f)')
+debug_merge_point(0, 0, 'app/2')
+debug_merge_point(0, 0, 'prim(=)')
+debug_merge_point(0, 0, 'var(n)')
+debug_merge_point(0, 0, 'const(0)')
++453: i36 = int_eq(i6, 0)
++457: guard_false(i36, descr=<Guard0x7fdfd162e4d0>) [p4, p1, p0]
+debug_merge_point(0, 0, 'var(b)')
+debug_merge_point(0, 0, 'direct-app(loop)/1')
+debug_merge_point(0, 0, 'app/2')
+debug_merge_point(0, 0, 'prim(-)')
+debug_merge_point(0, 0, 'var(n)')
+debug_merge_point(0, 0, 'const(1)')
++463: i38 = int_sub(i6, 1)
+debug_merge_point(0, 0, 'app/2')
++467: label(i38, p1, descr=TargetToken(140599267385440))
+debug_merge_point(0, 0, 'app/2')
+debug_merge_point(0, 0, 'lambda/2')
+debug_merge_point(0, 0, 'app/2')
+debug_merge_point(0, 0, 'prim(+)')
+debug_merge_point(0, 0, 'app/2')
+debug_merge_point(0, 0, 'prim(+)')
+debug_merge_point(0, 0, 'app/2')
+debug_merge_point(0, 0, 'prim(quotient)')
+debug_merge_point(0, 0, 'var(n)')
+debug_merge_point(0, 0, 'const(100)')
++493: i40 = int_rshift(i38, 63)
++500: i41 = int_xor(i38, i40)
++506: i43 = uint_mul_high(i41, -6640827866535438581)
++519: i45 = uint_rshift(i43, 6)
++523: i46 = int_xor(i45, i40)
++526: i48 = int_mul(i46, 100)
++533: i49 = int_sub(i38, i48)
++539: i50 = int_is_true(i49)
++542: guard_true(i50, descr=<Guard0x7fdfd16320f8>) [i49, i38, i46, p1]
++548: i52 = int_lt(i38, 0)
++561: i54 = int_ne(i52, 0)
++565: guard_false(i54, descr=<Guard0x7fdfd162e500>) [i49, i38, i46, p1]
+debug_merge_point(0, 0, 'app/2')
+debug_merge_point(0, 0, 'prim(quotient)')
+debug_merge_point(0, 0, 'var(n)')
+debug_merge_point(0, 0, 'const(10)')
++571: i56 = uint_mul_high(i38, -3689348814741910323)
++591: i58 = uint_rshift(i56, 3)
++595: i60 = int_mul(i58, 10)
++602: i61 = int_sub(i38, i60)
++608: i62 = int_is_true(i61)
++611: guard_true(i62, descr=<Guard0x7fdfd162e530>) [i49, i38, i46, p1]
++617: i63 = int_add(i46, i58)
+debug_merge_point(0, 0, 'app/2')
+debug_merge_point(0, 0, 'prim(remainder)')
+debug_merge_point(0, 0, 'var(n)')
+debug_merge_point(0, 0, 'const(10)')
++624: i64 = int_add(i63, i61)
+debug_merge_point(0, 0, 'var(n)')
+debug_merge_point(0, 0, 'if')
+debug_merge_point(0, 0, 'direct-app(seq)/2')
+debug_merge_point(0, 0, 'if')
+debug_merge_point(0, 0, 'app/2')
+debug_merge_point(0, 0, 'prim(=)')
+debug_merge_point(0, 0, 'var(m)')
+debug_merge_point(0, 0, 'const(10)')
++627: i66 = int_eq(i64, 10)
++631: guard_false(i66, descr=<Guard0x7fdfd162e560>) [i49, i38, i46, p1]
+debug_merge_point(0, 0, 'const(#f)')
+debug_merge_point(0, 0, 'app/2')
+debug_merge_point(0, 0, 'prim(=)')
+debug_merge_point(0, 0, 'var(n)')
+debug_merge_point(0, 0, 'const(0)')
++637: i68 = int_eq(i38, 0)
++641: guard_false(i68, descr=<Guard0x7fdfd162e590>) [i49, i38, i46, p1]
+debug_merge_point(0, 0, 'var(b)')
+debug_merge_point(0, 0, 'direct-app(loop)/1')
+debug_merge_point(0, 0, 'app/2')
+debug_merge_point(0, 0, 'prim(-)')
+debug_merge_point(0, 0, 'var(n)')
+debug_merge_point(0, 0, 'const(1)')
++647: i70 = int_sub(i38, 1)
+debug_merge_point(0, 0, 'app/2')
++651: jump(i70, p1, descr=TargetToken(140599267385440))
++656: --end of the loop--
+[3aefe7ad172] jit-log-opt-loop}
+[3aefe7b2eba] jit-tracing}
+[3aefe824a56] {jit-tracing
+if
+direct-app(seq)/2
+if
+app/2
+prim(=)
+var(m)
+const(10)
+const(#f)
+app/2
+prim(=)
+var(n)
+const(0)
+var(b)
+direct-app(loop)/1
+app/2
+prim(-)
+var(n)
+const(1)
+app/2
+compiled new entry bridge
+[3aefe94fa8e] {jit-log-opt-loop
+# Loop 2 (if) : entry bridge with 35 ops
+[p0, p1]
+debug_merge_point(0, 0, 'if')
+debug_merge_point(0, 0, 'direct-app(seq)/2')
+debug_merge_point(0, 0, 'if')
+debug_merge_point(0, 0, 'app/2')
+debug_merge_point(0, 0, 'prim(=)')
+debug_merge_point(0, 0, 'var(m)')
++200: p2 = getfield_gc_r(p0, descr=<FieldP env.Frame.inst_vals 16>)
++211: p4 = getarrayitem_gc_r(p2, 0, descr=<ArrayP 8>)
+debug_merge_point(0, 0, 'const(10)')
++215: guard_nonnull_class(p4, ConstClass(IntVal), descr=<Guard0x7fdfd1632188>) [p4, p1, p0]
++233: i6 = getfield_gc_i(p4, descr=<FieldS value.IntVal.inst_value 8 pure>)
++237: i8 = int_eq(i6, 10)
++241: guard_false(i8, descr=<Guard0x7fdfd162e740>) [p4, p1, p0]
+debug_merge_point(0, 0, 'const(#f)')
+debug_merge_point(0, 0, 'app/2')
+debug_merge_point(0, 0, 'prim(=)')
+debug_merge_point(0, 0, 'var(n)')
++247: p10 = getarrayitem_gc_r(p2, 1, descr=<ArrayP 8>)
+debug_merge_point(0, 0, 'const(0)')
++251: guard_nonnull_class(p10, ConstClass(IntVal), descr=<Guard0x7fdfd16321d0>) [p4, p1, p0]
++269: i12 = getfield_gc_i(p10, descr=<FieldS value.IntVal.inst_value 8 pure>)
++273: i14 = int_eq(i12, 0)
++277: guard_false(i14, descr=<Guard0x7fdfd162e770>) [p4, p1, p0]
+debug_merge_point(0, 0, 'var(b)')
+debug_merge_point(0, 0, 'direct-app(loop)/1')
+debug_merge_point(0, 0, 'app/2')
+debug_merge_point(0, 0, 'prim(-)')
+debug_merge_point(0, 0, 'var(n)')
+debug_merge_point(0, 0, 'const(1)')
++283: i16 = int_sub_ovf(i12, 1)
++287: guard_no_overflow(descr=<Guard0x7fdfd162e7a0>) [p4, p1, p0]
+debug_merge_point(0, 0, 'app/2')
++293: i18 = int_ge(i16, 0)
++297: guard_true(i18, descr=<Guard0x7fdfd1632218>) [p1, i16, None, None]
++303: jump(i16, p1, descr=TargetToken(140599267385440))
++320: --end of the loop--
+[3aefe96f56e] jit-log-opt-loop}
+[3aefe97870e] jit-tracing}
+[3aefeadcef6] {jit-tracing
+app/2
+prim(quotient)
+var(n)
+const(10)
+app/2
+prim(remainder)
+var(n)
+const(10)
+var(n)
+if
+direct-app(seq)/2
+if
+app/2
+prim(=)
+var(m)
+const(10)
+const(#f)
+app/2
+prim(=)
+var(n)
+const(0)
+var(b)
+direct-app(loop)/1
+app/2
+prim(-)
+var(n)
+const(1)
+app/2
+compiled new bridge
+[3aefed67efa] {jit-log-opt-bridge
+# bridge out of Guard 0x7fdfd162e530 with 47 ops
+[i0, i1, i2, p3]
++75: i4 = int_is_true(i0)
++78: guard_true(i4, descr=<Guard0x7fdfd16322a8>) [i0, i1, i2, p3]
++84: i6 = int_lt(i1, 0)
++97: i8 = int_ne(i6, 0)
++101: guard_false(i8, descr=<Guard0x7fdfd162e9b0>) [i0, i1, i2, p3]
+debug_merge_point(0, 0, 'app/2')
+debug_merge_point(0, 0, 'prim(quotient)')
+debug_merge_point(0, 0, 'var(n)')
+debug_merge_point(0, 0, 'const(10)')
++107: i10 = uint_mul_high(i1, -3689348814741910323)
++120: i12 = uint_rshift(i10, 3)
++124: i14 = int_mul(i12, 10)
++131: i15 = int_sub(i1, i14)
++137: i16 = int_is_true(i15)
++140: guard_false(i16, descr=<Guard0x7fdfd162e9e0>) [i0, i1, i2, p3]
++146: i17 = int_add_ovf(i2, i12)
++153: guard_no_overflow(descr=<Guard0x7fdfd162ea10>) [i0, i1, i2, p3]
+debug_merge_point(0, 0, 'app/2')
+debug_merge_point(0, 0, 'prim(remainder)')
+debug_merge_point(0, 0, 'var(n)')
+debug_merge_point(0, 0, 'const(10)')
+debug_merge_point(0, 0, 'var(n)')
+debug_merge_point(0, 0, 'if')
+debug_merge_point(0, 0, 'direct-app(seq)/2')
+debug_merge_point(0, 0, 'if')
+debug_merge_point(0, 0, 'app/2')
+debug_merge_point(0, 0, 'prim(=)')
+debug_merge_point(0, 0, 'var(m)')
+debug_merge_point(0, 0, 'const(10)')
++159: i19 = int_eq(i17, 10)
++163: guard_false(i19, descr=<Guard0x7fdfd162ea40>) [i0, i1, i2, p3]
+debug_merge_point(0, 0, 'const(#f)')
+debug_merge_point(0, 0, 'app/2')
+debug_merge_point(0, 0, 'prim(=)')
+debug_merge_point(0, 0, 'var(n)')
+debug_merge_point(0, 0, 'const(0)')
++169: i21 = int_eq(i1, 0)
++173: guard_false(i21, descr=<Guard0x7fdfd162ea70>) [i0, i1, i2, p3]
+debug_merge_point(0, 0, 'var(b)')
+debug_merge_point(0, 0, 'direct-app(loop)/1')
+debug_merge_point(0, 0, 'app/2')
+debug_merge_point(0, 0, 'prim(-)')
+debug_merge_point(0, 0, 'var(n)')
+debug_merge_point(0, 0, 'const(1)')
++179: i23 = int_sub(i1, 1)
+debug_merge_point(0, 0, 'app/2')
++183: jump(i23, p3, descr=TargetToken(140599267385440))
++208: --end of the loop--
+[3aefed7f672] jit-log-opt-bridge}
+[3aefed95c56] jit-tracing}
+[3aefeea9656] {jit-tracing
+app/2
+prim(quotient)
+var(n)
+const(10)
+app/2
+prim(remainder)
+var(n)
+const(10)
+var(n)
+if
+direct-app(seq)/2
+if
+app/2
+prim(=)
+var(m)
+const(10)
+const(#f)
+app/2
+prim(=)
+var(n)
+const(0)
+var(b)
+direct-app(loop)/1
+app/2
+prim(-)
+var(n)
+const(1)
+app/2
+compiled new bridge
+[3aeff0c3036] {jit-log-opt-bridge
+# bridge out of Guard 0x7fdfd16320f8 with 50 ops
+[i0, i1, i2, p3]
++91: i4 = int_is_true(i0)
++94: guard_false(i4, descr=<Guard0x7fdfd1632458>) [i0, i1, i2, p3]
+debug_merge_point(0, 0, 'app/2')
+debug_merge_point(0, 0, 'prim(quotient)')
+debug_merge_point(0, 0, 'var(n)')
+debug_merge_point(0, 0, 'const(10)')
++100: i6 = int_rshift(i1, 63)
++107: i7 = int_xor(i1, i6)
++113: i9 = uint_mul_high(i7, -3689348814741910323)
++133: i11 = uint_rshift(i9, 3)
++137: i12 = int_xor(i11, i6)
++140: i14 = int_mul(i12, 10)
++147: i15 = int_sub(i1, i14)
++153: i16 = int_is_true(i15)
++156: guard_false(i16, descr=<Guard0x7fdfd162f0a0>) [i0, i1, i2, p3]
++162: i17 = int_add_ovf(i2, i12)
++169: guard_no_overflow(descr=<Guard0x7fdfd162f0d0>) [i0, i1, i2, p3]
+debug_merge_point(0, 0, 'app/2')
+debug_merge_point(0, 0, 'prim(remainder)')
+debug_merge_point(0, 0, 'var(n)')
+debug_merge_point(0, 0, 'const(10)')
+debug_merge_point(0, 0, 'var(n)')
+debug_merge_point(0, 0, 'if')
+debug_merge_point(0, 0, 'direct-app(seq)/2')
+debug_merge_point(0, 0, 'if')
+debug_merge_point(0, 0, 'app/2')
+debug_merge_point(0, 0, 'prim(=)')
+debug_merge_point(0, 0, 'var(m)')
+debug_merge_point(0, 0, 'const(10)')
++175: i19 = int_eq(i17, 10)
++179: guard_false(i19, descr=<Guard0x7fdfd162f100>) [i0, i1, i2, p3]
+debug_merge_point(0, 0, 'const(#f)')
+debug_merge_point(0, 0, 'app/2')
+debug_merge_point(0, 0, 'prim(=)')
+debug_merge_point(0, 0, 'var(n)')
+debug_merge_point(0, 0, 'const(0)')
++185: i21 = int_eq(i1, 0)
++189: guard_false(i21, descr=<Guard0x7fdfd162f130>) [i0, i1, i2, p3]
+debug_merge_point(0, 0, 'var(b)')
+debug_merge_point(0, 0, 'direct-app(loop)/1')
+debug_merge_point(0, 0, 'app/2')
+debug_merge_point(0, 0, 'prim(-)')
+debug_merge_point(0, 0, 'var(n)')
+debug_merge_point(0, 0, 'const(1)')
++195: i23 = int_sub_ovf(i1, 1)
++202: guard_no_overflow(descr=<Guard0x7fdfd162f160>) [i0, i1, i2, p3]
+debug_merge_point(0, 0, 'app/2')
++208: i25 = int_ge(i23, 0)
++212: guard_true(i25, descr=<Guard0x7fdfd16324a0>) [p3, i23, None]
++218: jump(i23, p3, descr=TargetToken(140599267385440))
++240: --end of the loop--
+[3aeff0d9a16] jit-log-opt-bridge}
+[3aeff0e807a] jit-tracing}
+[3af05644a4a] {jit-summary
+Tracing:      	4	0.005075
+Backend:      	4	0.000712
+TOTAL:      		0.060568
+ops:             	3562
+heapcached ops:  	1407
+recorded ops:    	1984
+  calls:         	219
+guards:          	88
+opt ops:         	266
+opt guards:      	33
+opt guards shared:	23
+forcings:        	0
+abort: trace too long:	0
+abort: compiling:	0
+abort: vable escape:	0
+abort: bad loop: 	0
+abort: force quasi-immut:	0
+abort: segmenting trace:	0
+virtualizables forced:	0
+nvirtuals:       	41
+nvholes:         	0
+nvreused:        	0
+vecopt tried:    	0
+vecopt success:  	0
+Total # of loops:	2
+Total # of bridges:	2
+Freed # of loops:	0
+Freed # of bridges:	0
+[3af0565161e] jit-summary}
+[3af05664656] {jit-backend-counts
+entry 1:50
+TargetToken(140599267385376):50
+TargetToken(140599267385440):9998907
+entry 2:374
+bridge 140599267353904:899703
+bridge 140599267369208:99789
+[3af0566647e] jit-backend-counts}

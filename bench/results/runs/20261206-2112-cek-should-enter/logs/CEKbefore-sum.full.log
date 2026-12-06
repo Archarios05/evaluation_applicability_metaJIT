@@ -1,0 +1,119 @@
+[3aa0b3806f8] {gc-hardware
+L2cache = 524288
+[3aa0b4b4844] gc-hardware}
+[3aa0b4d17a0] {gc-hardware
+memtotal = 7981953024.000000
+[3aa0b4f10f0] gc-hardware}
+[3aa0bbbcc54] {jit-tracing
+JIT starting (x86)
+if
+app/1
+prim(zero?)
+var(n)
+app/2
+prim(+)
+var(n)
+direct-app(sum)/1
+app/2
+prim(-)
+var(n)
+const(1)
+if
+compiled new loop
+[3aa0c03b230] {jit-log-opt-loop
+# Loop 1 (if) : loop with 56 ops
+[p0, p1]
++216: label(p0, p1, descr=TargetToken(139137422385184))
+debug_merge_point(0, 0, 'if')
+debug_merge_point(0, 0, 'app/1')
+debug_merge_point(0, 0, 'prim(zero?)')
+debug_merge_point(0, 0, 'var(n)')
++237: p2 = getfield_gc_r(p0, descr=<FieldP env.Frame.inst_vals 16>)
++248: p4 = getarrayitem_gc_r(p2, 0, descr=<ArrayP 8>)
++252: guard_nonnull_class(p4, ConstClass(IntVal), descr=<Guard0x7e8b74a2a140>) [p4, p1, p0]
++270: i6 = getfield_gc_i(p4, descr=<FieldS value.IntVal.inst_value 8 pure>)
++274: i7 = int_is_zero(i6)
++277: guard_false(i7, descr=<Guard0x7e8b74a261a0>) [p4, p1, p0]
+debug_merge_point(0, 0, 'app/2')
+debug_merge_point(0, 0, 'prim(+)')
+debug_merge_point(0, 0, 'var(n)')
+debug_merge_point(0, 0, 'direct-app(sum)/1')
+debug_merge_point(0, 0, 'app/2')
+debug_merge_point(0, 0, 'prim(-)')
+debug_merge_point(0, 0, 'var(n)')
+debug_merge_point(0, 0, 'const(1)')
++283: i9 = int_sub_ovf(i6, 1)
++287: guard_no_overflow(descr=<Guard0x7e8b74a261d0>) [p4, p1, p0]
+debug_merge_point(0, 0, 'if')
++293: label(i9, p0, p1, p4, descr=TargetToken(139137422385248))
+debug_merge_point(0, 0, 'if')
+debug_merge_point(0, 0, 'app/1')
+debug_merge_point(0, 0, 'prim(zero?)')
+debug_merge_point(0, 0, 'var(n)')
++317: i10 = int_is_zero(i9)
++320: guard_false(i10, descr=<Guard0x7e8b74a2a188>) [i9, p4, p1, p0]
+debug_merge_point(0, 0, 'app/2')
+debug_merge_point(0, 0, 'prim(+)')
+debug_merge_point(0, 0, 'var(n)')
+debug_merge_point(0, 0, 'direct-app(sum)/1')
+debug_merge_point(0, 0, 'app/2')
+debug_merge_point(0, 0, 'prim(-)')
+debug_merge_point(0, 0, 'var(n)')
+debug_merge_point(0, 0, 'const(1)')
++326: i12 = int_sub_ovf(i9, 1)
++333: guard_no_overflow(descr=<Guard0x7e8b74a26200>) [i9, p4, p1, p0]
+debug_merge_point(0, 0, 'if')
++339: p13 = new_with_vtable(descr=<SizeDescr 24>)
++380: p15 = new_array_clear(1, descr=<ArrayP 8>)
++399: p16 = new_with_vtable(descr=<SizeDescr 16>)
++410: setfield_gc(p16, i9, descr=<FieldS value.IntVal.inst_value 8 pure>)
++414: setarrayitem_gc(p15, 0, p16, descr=<ArrayP 8>)
++418: p18 = new_with_vtable(descr=<SizeDescr 40>)
++429: p20 = new_array_clear(2, descr=<ArrayP 8>)
++455: setarrayitem_gc(p20, 0, ConstPtr(ptr22), descr=<ArrayP 8>)
++459: setarrayitem_gc(p20, 1, p4, descr=<ArrayP 8>)
++463: setfield_gc(p13, p15, descr=<FieldP env.Frame.inst_vals 16>)
++467: setfield_gc(p13, ConstPtr(null), descr=<FieldP env.Frame.inst_parent 8 pure>)
++482: setfield_gc(p18, ConstPtr(ptr25), descr=<FieldP cont.AppKont.inst_app 8 pure>)
++486: setfield_gc(p18, p0, descr=<FieldP cont.AppKont.inst_env 16 pure>)
++490: setfield_gc(p18, p1, descr=<FieldP cont.AppKont.inst_kont 24 pure>)
++501: setfield_gc(p18, p20, descr=<FieldP cont.AppKont.inst_vals 32 pure>)
++505: jump(i12, p13, p18, p16, descr=TargetToken(139137422385248))
++528: --end of the loop--
+[3aa0c07cc08] jit-log-opt-loop}
+[3aa0c088df0] jit-tracing}
+[3aa8bd0ace8] {jit-summary
+Tracing:      	1	0.001940
+Backend:      	1	0.000350
+TOTAL:      		1.076182
+ops:             	379
+heapcached ops:  	80
+recorded ops:    	311
+  calls:         	18
+guards:          	81
+opt ops:         	55
+opt guards:      	6
+opt guards shared:	3
+forcings:        	0
+abort: trace too long:	0
+abort: compiling:	0
+abort: vable escape:	0
+abort: bad loop: 	0
+abort: force quasi-immut:	0
+abort: segmenting trace:	0
+virtualizables forced:	0
+nvirtuals:       	7
+nvholes:         	0
+nvreused:        	0
+vecopt tried:    	0
+vecopt success:  	0
+Total # of loops:	1
+Total # of bridges:	0
+Freed # of loops:	0
+Freed # of bridges:	0
+[3aa8bd16a48] jit-summary}
+[3aa8bd27d5c] {jit-backend-counts
+entry 1:1
+TargetToken(139137422385184):1
+TargetToken(139137422385248):998960
+[3aa8bd296fc] jit-backend-counts}

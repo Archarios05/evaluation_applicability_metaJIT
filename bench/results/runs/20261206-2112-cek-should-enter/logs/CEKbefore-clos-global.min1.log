@@ -1,0 +1,170 @@
+[3ac6669243a] {gc-hardware
+L2cache = 524288
+[3ac667e337a] gc-hardware}
+[3ac667f5ba6] {gc-hardware
+memtotal = 7981953024.000000
+[3ac668192c2] gc-hardware}
+[3ac679e3d0e] {jit-tracing
+JIT starting (x86)
+direct-app(aux)/2
+app/2
+prim(+)
+app/2
+prim(+)
+app/2
+prim(quotient)
+var(n)
+const(100)
+app/2
+prim(quotient)
+var(n)
+const(10)
+app/2
+prim(remainder)
+var(n)
+const(10)
+var(n)
+if
+direct-app(seq)/2
+if
+app/2
+prim(=)
+var(m)
+const(10)
+const(#f)
+app/2
+prim(=)
+var(n)
+const(0)
+var(b)
+direct-app(loop)/1
+app/2
+prim(-)
+var(n)
+const(1)
+direct-app(aux)/2
+compiled new loop
+[3ac6805c65e] jit-tracing}
+[3ac680c646e] {jit-tracing
+app/2
+prim(quotient)
+var(n)
+const(10)
+app/2
+prim(remainder)
+var(n)
+const(10)
+var(n)
+if
+direct-app(seq)/2
+if
+app/2
+prim(=)
+var(m)
+const(10)
+const(#f)
+app/2
+prim(=)
+var(n)
+const(0)
+var(b)
+direct-app(loop)/1
+app/2
+prim(-)
+var(n)
+const(1)
+direct-app(aux)/2
+compiled new entry bridge
+[3ac68542182] jit-tracing}
+[3ac685ef1a2] {jit-tracing
+app/2
+prim(quotient)
+var(n)
+const(10)
+app/2
+prim(remainder)
+var(n)
+const(10)
+var(n)
+if
+direct-app(seq)/2
+if
+app/2
+prim(=)
+var(m)
+const(10)
+const(#f)
+app/2
+prim(=)
+var(n)
+const(0)
+var(b)
+direct-app(loop)/1
+app/2
+prim(-)
+var(n)
+const(1)
+direct-app(aux)/2
+compiled new bridge
+[3ac6889253a] jit-tracing}
+[3ac6895cfba] {jit-tracing
+app/2
+prim(quotient)
+var(n)
+const(10)
+app/2
+prim(remainder)
+var(n)
+const(10)
+var(n)
+if
+direct-app(seq)/2
+if
+app/2
+prim(=)
+var(m)
+const(10)
+const(#f)
+app/2
+prim(=)
+var(n)
+const(0)
+var(b)
+direct-app(loop)/1
+app/2
+prim(-)
+var(n)
+const(1)
+direct-app(aux)/2
+compiled new bridge
+[3ac68c7e432] jit-tracing}
+[3ac6f3d685a] {jit-summary
+Tracing:      	4	0.007070
+Backend:      	4	0.001471
+TOTAL:      		0.063817
+ops:             	4739
+heapcached ops:  	912
+recorded ops:    	3990
+  calls:         	243
+guards:          	1306
+opt ops:         	498
+opt guards:      	106
+opt guards shared:	83
+forcings:        	0
+abort: trace too long:	0
+abort: compiling:	0
+abort: vable escape:	0
+abort: bad loop: 	0
+abort: force quasi-immut:	0
+abort: segmenting trace:	0
+virtualizables forced:	0
+nvirtuals:       	35
+nvholes:         	0
+nvreused:        	0
+vecopt tried:    	0
+vecopt success:  	0
+Total # of loops:	2
+Total # of bridges:	2
+Freed # of loops:	0
+Freed # of bridges:	0
+[3ac6f3e2f92] jit-summary}

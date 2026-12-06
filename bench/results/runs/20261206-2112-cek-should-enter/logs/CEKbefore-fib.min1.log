@@ -1,0 +1,164 @@
+[3a9e4618860] {gc-hardware
+L2cache = 524288
+[3a9e4755ffc] gc-hardware}
+[3a9e476be24] {gc-hardware
+memtotal = 7981953024.000000
+[3a9e47a8194] gc-hardware}
+[3a9e4ea3f84] {jit-tracing
+JIT starting (x86)
+if
+app/2
+prim(<)
+var(n)
+const(2)
+var(n)
+direct-app(fib)/1
+app/2
+prim(-)
+var(n)
+const(2)
+if
+compiled new loop
+[3a9e566f380] jit-tracing}
+[3a9e59bc2b8] {jit-tracing
+app/2
+prim(+)
+direct-app(fib)/1
+app/2
+prim(-)
+var(n)
+const(1)
+if
+compiled new bridge
+[3a9e5b74010] jit-tracing}
+[3a9e5dc8e38] {jit-tracing
+direct-app(fib)/1
+app/2
+prim(-)
+var(n)
+const(2)
+if
+compiled new bridge
+[3a9e6006ad8] jit-tracing}
+[3a9e62bbdb4] {jit-tracing
+direct-app(fib)/1
+app/2
+prim(-)
+var(n)
+const(2)
+if
+compiled new bridge
+[3a9e65ad6e4] jit-tracing}
+[3a9e660b7e4] {jit-tracing
+app/2
+prim(+)
+direct-app(fib)/1
+app/2
+prim(-)
+var(n)
+const(1)
+if
+compiled new bridge
+[3a9e678717c] jit-tracing}
+[3a9e684ce18] {jit-tracing
+direct-app(fib)/1
+app/2
+prim(-)
+var(n)
+const(2)
+if
+compiled new entry bridge
+[3a9e6946b84] jit-tracing}
+[3a9e6ad27b6] {jit-tracing
+direct-app(fib)/1
+app/2
+prim(-)
+var(n)
+const(2)
+if
+compiled new bridge
+[3a9e6f3fbb4] jit-tracing}
+[3a9e705d85c] {jit-tracing
+direct-app(fib)/1
+app/2
+prim(-)
+var(n)
+const(2)
+if
+compiled new bridge
+[3a9e7222638] jit-tracing}
+[3a9e74b899c] {jit-tracing
+direct-app(fib)/1
+app/2
+prim(-)
+var(n)
+const(2)
+if
+compiled new bridge
+[3a9e77012e4] jit-tracing}
+[3a9e7b56d6c] {jit-tracing
+direct-app(fib)/1
+app/2
+prim(-)
+var(n)
+const(2)
+if
+compiled new bridge
+[3a9e7c4dbf8] jit-tracing}
+[3a9e88cc1cc] {jit-tracing
+direct-app(fib)/1
+app/2
+prim(-)
+var(n)
+const(2)
+if
+compiled new bridge
+[3a9e8d9c6fc] jit-tracing}
+[3a9ea92b3a0] {jit-tracing
+direct-app(fib)/1
+app/2
+prim(-)
+var(n)
+const(2)
+if
+compiled new bridge
+[3a9eaa53714] jit-tracing}
+[3a9f0cbb648] {jit-tracing
+direct-app(fib)/1
+app/2
+prim(-)
+var(n)
+const(2)
+if
+compiled new bridge
+[3a9f0f99bbc] jit-tracing}
+[3a9f61c45b8] {jit-summary
+Tracing:      	13	0.012327
+Backend:      	13	0.005997
+TOTAL:      		0.144265
+ops:             	3385
+heapcached ops:  	635
+recorded ops:    	2863
+  calls:         	160
+guards:          	975
+opt ops:         	1169
+opt guards:      	394
+opt guards shared:	299
+forcings:        	0
+abort: trace too long:	0
+abort: compiling:	0
+abort: vable escape:	0
+abort: bad loop: 	0
+abort: force quasi-immut:	0
+abort: segmenting trace:	0
+virtualizables forced:	0
+nvirtuals:       	19
+nvholes:         	4
+nvreused:        	1
+vecopt tried:    	0
+vecopt success:  	0
+Total # of loops:	2
+Total # of bridges:	11
+Freed # of loops:	0
+Freed # of bridges:	0
+[3a9f61cf4a4] jit-summary}

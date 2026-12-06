@@ -1,0 +1,645 @@
+{
+ "date": "2026-12-06 21:13",
+ "runs": 10,
+ "examples": [
+  "countdown",
+  "let-loop",
+  "fib",
+  "sum",
+  "callcc",
+  "clos-naive",
+  "clos-letrec",
+  "clos-global",
+  "vector"
+ ],
+ "times": {
+  "CEKbefore-jit/countdown": {
+   "times": [
+    0.024732063999863385,
+    0.02161782000007406,
+    0.02366763399982119,
+    0.02276619400004165,
+    0.02152035600011004,
+    0.021080406000010043,
+    0.021873881000146866,
+    0.021219754999947327,
+    0.02135567200002697,
+    0.021048286999985066
+   ],
+   "output": "0",
+   "rc": 0
+  },
+  "CEKbefore-jit/let-loop": {
+   "times": [
+    0.09694735600010063,
+    0.0976397619999716,
+    0.09283697300020322,
+    0.09071380500017767,
+    0.09795743399990897,
+    0.09885424399999465,
+    0.10745332900000903,
+    0.09817638599997736,
+    0.09709239499989053,
+    0.09252169700016566
+   ],
+   "output": "10000000",
+   "rc": 0
+  },
+  "CEKbefore-jit/fib": {
+   "times": [
+    0.16475581400004558,
+    0.17774456200004352,
+    0.16185827499998595,
+    0.17059676300004867,
+    0.16844127900003514,
+    0.16569354700004624,
+    0.1626707160000933,
+    0.1602020549998997,
+    0.15671011600011298,
+    0.1635026490000655
+   ],
+   "output": "832040",
+   "rc": 0
+  },
+  "CEKbefore-jit/sum": {
+   "times": [
+    0.9444380780000756,
+    1.0463085219998902,
+    0.9605916719999641,
+    0.964988921999975,
+    1.0885269539999172,
+    1.0087359510000624,
+    1.050563961999842,
+    0.973525367000093,
+    1.0706409780000286,
+    0.9596559110000271
+   ],
+   "output": "500000500000",
+   "rc": 0
+  },
+  "CEKbefore-jit/callcc": {
+   "times": [
+    0.010070804999941174,
+    0.009738205999838101,
+    0.009371420999968905,
+    0.02494033799985118,
+    0.01015886599998339,
+    0.009742211999991923,
+    0.010162477999983821,
+    0.009840187000008882,
+    0.00956528699998671,
+    0.009625065999898652
+   ],
+   "output": "0",
+   "rc": 0
+  },
+  "CEKbefore-jit/clos-naive": {
+   "times": [
+    0.08870316200000161,
+    0.12148322500001996,
+    0.0966176340000402,
+    0.09348718600017492,
+    0.08294870999998238,
+    0.08357755999986693,
+    0.0873332080000182,
+    0.08404302099984307,
+    0.08461802200008606,
+    0.08574624200014114
+   ],
+   "output": "91\n82\n73\n64\n55\n46\n37\n28\n19\n#t",
+   "rc": 0
+  },
+  "CEKbefore-jit/clos-letrec": {
+   "times": [
+    0.08280992200002402,
+    0.08405414300000302,
+    0.08555893900006595,
+    0.09191016599993418,
+    0.08355349699991166,
+    0.0857030610000038,
+    0.0829471070001091,
+    0.08698345399989194,
+    0.08493996399988646,
+    0.09789757200019267
+   ],
+   "output": "91\n82\n73\n64\n55\n46\n37\n28\n19\n#t",
+   "rc": 0
+  },
+  "CEKbefore-jit/clos-global": {
+   "times": [
+    0.0848233930000788,
+    0.08142261199986933,
+    0.0869674269999905,
+    0.0850898869998673,
+    0.09714338000003409,
+    0.11150435800004743,
+    0.08721816100000979,
+    0.08583451000004061,
+    0.08712785399984568,
+    0.09011217399984162
+   ],
+   "output": "91\n82\n73\n64\n55\n46\n37\n28\n19\n#t",
+   "rc": 0
+  },
+  "CEKbefore-jit/vector": {
+   "times": [
+    0.009683356000095955,
+    0.00991830899965862,
+    0.010042300000350224,
+    0.009958047000054648,
+    0.00992321500007165,
+    0.009843055000146705,
+    0.010524330999942322,
+    0.010503506000077323,
+    0.010484665000149107,
+    0.010975560000133555
+   ],
+   "output": "#(10 20 30)#t60error",
+   "rc": 1
+  },
+  "CEKbefore-jit/empty": {
+   "times": [
+    0.010337441000046965,
+    0.00969915099994978,
+    0.009855293999862624,
+    0.009233880000010686,
+    0.010058584000034898,
+    0.009383268999954453,
+    0.009972743000162154,
+    0.010228650000044581,
+    0.009469025999806036,
+    0.010170757000196318
+   ],
+   "output": "0",
+   "rc": 0
+  },
+  "CEKafter-jit/countdown": {
+   "times": [
+    0.023341746000369312,
+    0.02046789499991064,
+    0.021088462000079744,
+    0.022021430999757285,
+    0.024212734999764507,
+    0.021889673999794468,
+    0.021863713000129792,
+    0.024337904000276467,
+    0.022016885000084585,
+    0.02272700100002112
+   ],
+   "output": "0",
+   "rc": 0
+  },
+  "CEKafter-jit/let-loop": {
+   "times": [
+    0.09142163700016681,
+    0.09532498799990208,
+    0.10065143600013471,
+    0.09211815999969986,
+    0.09381381399998645,
+    0.09592877400018551,
+    0.09215988400001152,
+    0.09451244800038694,
+    0.0905008180002369,
+    0.09265710499994384
+   ],
+   "output": "10000000",
+   "rc": 0
+  },
+  "CEKafter-jit/fib": {
+   "times": [
+    0.1794927959999768,
+    0.19852865500024564,
+    0.1607298119997722,
+    0.16063329999997222,
+    0.16835346400011986,
+    0.15420218700000987,
+    0.17278237299979082,
+    0.18151950599985867,
+    0.16807559800008676,
+    0.15304505600033735
+   ],
+   "output": "832040",
+   "rc": 0
+  },
+  "CEKafter-jit/sum": {
+   "times": [
+    0.9963055270000041,
+    0.9927739689996997,
+    1.1198784279999927,
+    0.9413613179999629,
+    0.9908431499998187,
+    0.9653923639998538,
+    1.1357022490001327,
+    0.9591731979999167,
+    1.0864263720000054,
+    0.9772813980002866
+   ],
+   "output": "500000500000",
+   "rc": 0
+  },
+  "CEKafter-jit/callcc": {
+   "times": [
+    0.009333655999853363,
+    0.009304651999627822,
+    0.009034955000061018,
+    0.00941622099981032,
+    0.00936963599997398,
+    0.008922219999931258,
+    0.009679333000349288,
+    0.009650938000049791,
+    0.009632776999751513,
+    0.009544724000079441
+   ],
+   "output": "0",
+   "rc": 0
+  },
+  "CEKafter-jit/clos-naive": {
+   "times": [
+    0.07669226600000911,
+    0.08088123800007452,
+    0.07711623800014422,
+    0.07893293200004337,
+    0.0805314389999694,
+    0.08008875999985321,
+    0.07644302000016978,
+    0.0747874500002581,
+    0.07890996400010408,
+    0.09147263699969699
+   ],
+   "output": "91\n82\n73\n64\n55\n46\n37\n28\n19\n#t",
+   "rc": 0
+  },
+  "CEKafter-jit/clos-letrec": {
+   "times": [
+    0.07664947699959157,
+    0.07623535999982778,
+    0.07730780300016704,
+    0.0744792570003483,
+    0.08319160600012765,
+    0.07430522999993627,
+    0.07574250899961044,
+    0.07910459000004266,
+    0.07354834400030086,
+    0.07494813300036185
+   ],
+   "output": "91\n82\n73\n64\n55\n46\n37\n28\n19\n#t",
+   "rc": 0
+  },
+  "CEKafter-jit/clos-global": {
+   "times": [
+    0.09462818399970274,
+    0.07326588800015088,
+    0.07371771699990859,
+    0.08051609900030599,
+    0.0761463509998066,
+    0.07511014700003216,
+    0.08202327600019998,
+    0.07523925799978315,
+    0.07628023799998118,
+    0.08005631400010316
+   ],
+   "output": "91\n82\n73\n64\n55\n46\n37\n28\n19\n#t",
+   "rc": 0
+  },
+  "CEKafter-jit/vector": {
+   "times": [
+    0.009967395999865403,
+    0.010214776000339043,
+    0.009014308000132587,
+    0.009528249000140931,
+    0.010462720999839803,
+    0.010339230000226962,
+    0.009859143000085169,
+    0.009869350999906601,
+    0.009493990999999369,
+    0.00921066000000792
+   ],
+   "output": "#(10 20 30)#t60error",
+   "rc": 1
+  },
+  "CEKafter-jit/empty": {
+   "times": [
+    0.009477283999785868,
+    0.009579402999861486,
+    0.009325285000159056,
+    0.010004355000091891,
+    0.009107775999837031,
+    0.00958929199987324,
+    0.009725268999773107,
+    0.008788789999925939,
+    0.010458614000071975,
+    0.009669842999755929
+   ],
+   "output": "0",
+   "rc": 0
+  }
+ },
+ "logs": {
+  "CEKbefore/countdown": {
+   "full": "/mnt/c/B4/research/eval_applicability_metaJIT/bench/results/runs/20261206-2112-cek-should-enter/logs/CEKbefore-countdown.full.log",
+   "min": [
+    {
+     "path": "/mnt/c/B4/research/eval_applicability_metaJIT/bench/results/runs/20261206-2112-cek-should-enter/logs/CEKbefore-countdown.min0.log",
+     "wall": 0.02387811900007364
+    },
+    {
+     "path": "/mnt/c/B4/research/eval_applicability_metaJIT/bench/results/runs/20261206-2112-cek-should-enter/logs/CEKbefore-countdown.min1.log",
+     "wall": 0.021655145999829983
+    },
+    {
+     "path": "/mnt/c/B4/research/eval_applicability_metaJIT/bench/results/runs/20261206-2112-cek-should-enter/logs/CEKbefore-countdown.min2.log",
+     "wall": 0.022475489000044035
+    }
+   ]
+  },
+  "CEKbefore/let-loop": {
+   "full": "/mnt/c/B4/research/eval_applicability_metaJIT/bench/results/runs/20261206-2112-cek-should-enter/logs/CEKbefore-let-loop.full.log",
+   "min": [
+    {
+     "path": "/mnt/c/B4/research/eval_applicability_metaJIT/bench/results/runs/20261206-2112-cek-should-enter/logs/CEKbefore-let-loop.min0.log",
+     "wall": 0.10121277300004294
+    },
+    {
+     "path": "/mnt/c/B4/research/eval_applicability_metaJIT/bench/results/runs/20261206-2112-cek-should-enter/logs/CEKbefore-let-loop.min1.log",
+     "wall": 0.10281591200009643
+    },
+    {
+     "path": "/mnt/c/B4/research/eval_applicability_metaJIT/bench/results/runs/20261206-2112-cek-should-enter/logs/CEKbefore-let-loop.min2.log",
+     "wall": 0.09214565199999925
+    }
+   ]
+  },
+  "CEKbefore/fib": {
+   "full": "/mnt/c/B4/research/eval_applicability_metaJIT/bench/results/runs/20261206-2112-cek-should-enter/logs/CEKbefore-fib.full.log",
+   "min": [
+    {
+     "path": "/mnt/c/B4/research/eval_applicability_metaJIT/bench/results/runs/20261206-2112-cek-should-enter/logs/CEKbefore-fib.min0.log",
+     "wall": 0.1567947240000649
+    },
+    {
+     "path": "/mnt/c/B4/research/eval_applicability_metaJIT/bench/results/runs/20261206-2112-cek-should-enter/logs/CEKbefore-fib.min1.log",
+     "wall": 0.159543818000202
+    },
+    {
+     "path": "/mnt/c/B4/research/eval_applicability_metaJIT/bench/results/runs/20261206-2112-cek-should-enter/logs/CEKbefore-fib.min2.log",
+     "wall": 0.16724706200011497
+    }
+   ]
+  },
+  "CEKbefore/sum": {
+   "full": "/mnt/c/B4/research/eval_applicability_metaJIT/bench/results/runs/20261206-2112-cek-should-enter/logs/CEKbefore-sum.full.log",
+   "min": [
+    {
+     "path": "/mnt/c/B4/research/eval_applicability_metaJIT/bench/results/runs/20261206-2112-cek-should-enter/logs/CEKbefore-sum.min0.log",
+     "wall": 0.9665837150000698
+    },
+    {
+     "path": "/mnt/c/B4/research/eval_applicability_metaJIT/bench/results/runs/20261206-2112-cek-should-enter/logs/CEKbefore-sum.min1.log",
+     "wall": 0.9400208829997609
+    },
+    {
+     "path": "/mnt/c/B4/research/eval_applicability_metaJIT/bench/results/runs/20261206-2112-cek-should-enter/logs/CEKbefore-sum.min2.log",
+     "wall": 1.09556748399973
+    }
+   ]
+  },
+  "CEKbefore/callcc": {
+   "full": "/mnt/c/B4/research/eval_applicability_metaJIT/bench/results/runs/20261206-2112-cek-should-enter/logs/CEKbefore-callcc.full.log",
+   "min": [
+    {
+     "path": "/mnt/c/B4/research/eval_applicability_metaJIT/bench/results/runs/20261206-2112-cek-should-enter/logs/CEKbefore-callcc.min0.log",
+     "wall": 0.010114871000041603
+    },
+    {
+     "path": "/mnt/c/B4/research/eval_applicability_metaJIT/bench/results/runs/20261206-2112-cek-should-enter/logs/CEKbefore-callcc.min1.log",
+     "wall": 0.011312282999824674
+    },
+    {
+     "path": "/mnt/c/B4/research/eval_applicability_metaJIT/bench/results/runs/20261206-2112-cek-should-enter/logs/CEKbefore-callcc.min2.log",
+     "wall": 0.00970372599977054
+    }
+   ]
+  },
+  "CEKbefore/clos-naive": {
+   "full": "/mnt/c/B4/research/eval_applicability_metaJIT/bench/results/runs/20261206-2112-cek-should-enter/logs/CEKbefore-clos-naive.full.log",
+   "min": [
+    {
+     "path": "/mnt/c/B4/research/eval_applicability_metaJIT/bench/results/runs/20261206-2112-cek-should-enter/logs/CEKbefore-clos-naive.min0.log",
+     "wall": 0.08733812800028318
+    },
+    {
+     "path": "/mnt/c/B4/research/eval_applicability_metaJIT/bench/results/runs/20261206-2112-cek-should-enter/logs/CEKbefore-clos-naive.min1.log",
+     "wall": 0.0832612600001994
+    },
+    {
+     "path": "/mnt/c/B4/research/eval_applicability_metaJIT/bench/results/runs/20261206-2112-cek-should-enter/logs/CEKbefore-clos-naive.min2.log",
+     "wall": 0.0847715730001255
+    }
+   ]
+  },
+  "CEKbefore/clos-letrec": {
+   "full": "/mnt/c/B4/research/eval_applicability_metaJIT/bench/results/runs/20261206-2112-cek-should-enter/logs/CEKbefore-clos-letrec.full.log",
+   "min": [
+    {
+     "path": "/mnt/c/B4/research/eval_applicability_metaJIT/bench/results/runs/20261206-2112-cek-should-enter/logs/CEKbefore-clos-letrec.min0.log",
+     "wall": 0.08990695199963739
+    },
+    {
+     "path": "/mnt/c/B4/research/eval_applicability_metaJIT/bench/results/runs/20261206-2112-cek-should-enter/logs/CEKbefore-clos-letrec.min1.log",
+     "wall": 0.0854807850000725
+    },
+    {
+     "path": "/mnt/c/B4/research/eval_applicability_metaJIT/bench/results/runs/20261206-2112-cek-should-enter/logs/CEKbefore-clos-letrec.min2.log",
+     "wall": 0.08768097000029229
+    }
+   ]
+  },
+  "CEKbefore/clos-global": {
+   "full": "/mnt/c/B4/research/eval_applicability_metaJIT/bench/results/runs/20261206-2112-cek-should-enter/logs/CEKbefore-clos-global.full.log",
+   "min": [
+    {
+     "path": "/mnt/c/B4/research/eval_applicability_metaJIT/bench/results/runs/20261206-2112-cek-should-enter/logs/CEKbefore-clos-global.min0.log",
+     "wall": 0.08544514300001538
+    },
+    {
+     "path": "/mnt/c/B4/research/eval_applicability_metaJIT/bench/results/runs/20261206-2112-cek-should-enter/logs/CEKbefore-clos-global.min1.log",
+     "wall": 0.08479202399985297
+    },
+    {
+     "path": "/mnt/c/B4/research/eval_applicability_metaJIT/bench/results/runs/20261206-2112-cek-should-enter/logs/CEKbefore-clos-global.min2.log",
+     "wall": 0.10521288399968398
+    }
+   ]
+  },
+  "CEKbefore/vector": {
+   "full": "/mnt/c/B4/research/eval_applicability_metaJIT/bench/results/runs/20261206-2112-cek-should-enter/logs/CEKbefore-vector.full.log",
+   "min": [
+    {
+     "path": "/mnt/c/B4/research/eval_applicability_metaJIT/bench/results/runs/20261206-2112-cek-should-enter/logs/CEKbefore-vector.min0.log",
+     "wall": 0.012174073000096541
+    },
+    {
+     "path": "/mnt/c/B4/research/eval_applicability_metaJIT/bench/results/runs/20261206-2112-cek-should-enter/logs/CEKbefore-vector.min1.log",
+     "wall": 0.01000431300008131
+    },
+    {
+     "path": "/mnt/c/B4/research/eval_applicability_metaJIT/bench/results/runs/20261206-2112-cek-should-enter/logs/CEKbefore-vector.min2.log",
+     "wall": 0.011307770000257733
+    }
+   ]
+  },
+  "CEKafter/countdown": {
+   "full": "/mnt/c/B4/research/eval_applicability_metaJIT/bench/results/runs/20261206-2112-cek-should-enter/logs/CEKafter-countdown.full.log",
+   "min": [
+    {
+     "path": "/mnt/c/B4/research/eval_applicability_metaJIT/bench/results/runs/20261206-2112-cek-should-enter/logs/CEKafter-countdown.min0.log",
+     "wall": 0.021086267000100634
+    },
+    {
+     "path": "/mnt/c/B4/research/eval_applicability_metaJIT/bench/results/runs/20261206-2112-cek-should-enter/logs/CEKafter-countdown.min1.log",
+     "wall": 0.028585712000221974
+    },
+    {
+     "path": "/mnt/c/B4/research/eval_applicability_metaJIT/bench/results/runs/20261206-2112-cek-should-enter/logs/CEKafter-countdown.min2.log",
+     "wall": 0.02426735400013058
+    }
+   ]
+  },
+  "CEKafter/let-loop": {
+   "full": "/mnt/c/B4/research/eval_applicability_metaJIT/bench/results/runs/20261206-2112-cek-should-enter/logs/CEKafter-let-loop.full.log",
+   "min": [
+    {
+     "path": "/mnt/c/B4/research/eval_applicability_metaJIT/bench/results/runs/20261206-2112-cek-should-enter/logs/CEKafter-let-loop.min0.log",
+     "wall": 0.09174709699982486
+    },
+    {
+     "path": "/mnt/c/B4/research/eval_applicability_metaJIT/bench/results/runs/20261206-2112-cek-should-enter/logs/CEKafter-let-loop.min1.log",
+     "wall": 0.0972085819998938
+    },
+    {
+     "path": "/mnt/c/B4/research/eval_applicability_metaJIT/bench/results/runs/20261206-2112-cek-should-enter/logs/CEKafter-let-loop.min2.log",
+     "wall": 0.09459565899987865
+    }
+   ]
+  },
+  "CEKafter/fib": {
+   "full": "/mnt/c/B4/research/eval_applicability_metaJIT/bench/results/runs/20261206-2112-cek-should-enter/logs/CEKafter-fib.full.log",
+   "min": [
+    {
+     "path": "/mnt/c/B4/research/eval_applicability_metaJIT/bench/results/runs/20261206-2112-cek-should-enter/logs/CEKafter-fib.min0.log",
+     "wall": 0.19395986200015614
+    },
+    {
+     "path": "/mnt/c/B4/research/eval_applicability_metaJIT/bench/results/runs/20261206-2112-cek-should-enter/logs/CEKafter-fib.min1.log",
+     "wall": 0.16835213200010912
+    },
+    {
+     "path": "/mnt/c/B4/research/eval_applicability_metaJIT/bench/results/runs/20261206-2112-cek-should-enter/logs/CEKafter-fib.min2.log",
+     "wall": 0.1546322459998919
+    }
+   ]
+  },
+  "CEKafter/sum": {
+   "full": "/mnt/c/B4/research/eval_applicability_metaJIT/bench/results/runs/20261206-2112-cek-should-enter/logs/CEKafter-sum.full.log",
+   "min": [
+    {
+     "path": "/mnt/c/B4/research/eval_applicability_metaJIT/bench/results/runs/20261206-2112-cek-should-enter/logs/CEKafter-sum.min0.log",
+     "wall": 0.9769215129999793
+    },
+    {
+     "path": "/mnt/c/B4/research/eval_applicability_metaJIT/bench/results/runs/20261206-2112-cek-should-enter/logs/CEKafter-sum.min1.log",
+     "wall": 0.9405570379999517
+    },
+    {
+     "path": "/mnt/c/B4/research/eval_applicability_metaJIT/bench/results/runs/20261206-2112-cek-should-enter/logs/CEKafter-sum.min2.log",
+     "wall": 1.113867109000239
+    }
+   ]
+  },
+  "CEKafter/callcc": {
+   "full": "/mnt/c/B4/research/eval_applicability_metaJIT/bench/results/runs/20261206-2112-cek-should-enter/logs/CEKafter-callcc.full.log",
+   "min": [
+    {
+     "path": "/mnt/c/B4/research/eval_applicability_metaJIT/bench/results/runs/20261206-2112-cek-should-enter/logs/CEKafter-callcc.min0.log",
+     "wall": 0.012590164999892295
+    },
+    {
+     "path": "/mnt/c/B4/research/eval_applicability_metaJIT/bench/results/runs/20261206-2112-cek-should-enter/logs/CEKafter-callcc.min1.log",
+     "wall": 0.015290849999928469
+    },
+    {
+     "path": "/mnt/c/B4/research/eval_applicability_metaJIT/bench/results/runs/20261206-2112-cek-should-enter/logs/CEKafter-callcc.min2.log",
+     "wall": 0.010463823000009143
+    }
+   ]
+  },
+  "CEKafter/clos-naive": {
+   "full": "/mnt/c/B4/research/eval_applicability_metaJIT/bench/results/runs/20261206-2112-cek-should-enter/logs/CEKafter-clos-naive.full.log",
+   "min": [
+    {
+     "path": "/mnt/c/B4/research/eval_applicability_metaJIT/bench/results/runs/20261206-2112-cek-should-enter/logs/CEKafter-clos-naive.min0.log",
+     "wall": 0.0794092940000155
+    },
+    {
+     "path": "/mnt/c/B4/research/eval_applicability_metaJIT/bench/results/runs/20261206-2112-cek-should-enter/logs/CEKafter-clos-naive.min1.log",
+     "wall": 0.07502833199987435
+    },
+    {
+     "path": "/mnt/c/B4/research/eval_applicability_metaJIT/bench/results/runs/20261206-2112-cek-should-enter/logs/CEKafter-clos-naive.min2.log",
+     "wall": 0.07821668600035991
+    }
+   ]
+  },
+  "CEKafter/clos-letrec": {
+   "full": "/mnt/c/B4/research/eval_applicability_metaJIT/bench/results/runs/20261206-2112-cek-should-enter/logs/CEKafter-clos-letrec.full.log",
+   "min": [
+    {
+     "path": "/mnt/c/B4/research/eval_applicability_metaJIT/bench/results/runs/20261206-2112-cek-should-enter/logs/CEKafter-clos-letrec.min0.log",
+     "wall": 0.0775562860003447
+    },
+    {
+     "path": "/mnt/c/B4/research/eval_applicability_metaJIT/bench/results/runs/20261206-2112-cek-should-enter/logs/CEKafter-clos-letrec.min1.log",
+     "wall": 0.0739325419999659
+    },
+    {
+     "path": "/mnt/c/B4/research/eval_applicability_metaJIT/bench/results/runs/20261206-2112-cek-should-enter/logs/CEKafter-clos-letrec.min2.log",
+     "wall": 0.07476936900002329
+    }
+   ]
+  },
+  "CEKafter/clos-global": {
+   "full": "/mnt/c/B4/research/eval_applicability_metaJIT/bench/results/runs/20261206-2112-cek-should-enter/logs/CEKafter-clos-global.full.log",
+   "min": [
+    {
+     "path": "/mnt/c/B4/research/eval_applicability_metaJIT/bench/results/runs/20261206-2112-cek-should-enter/logs/CEKafter-clos-global.min0.log",
+     "wall": 0.07623365500012369
+    },
+    {
+     "path": "/mnt/c/B4/research/eval_applicability_metaJIT/bench/results/runs/20261206-2112-cek-should-enter/logs/CEKafter-clos-global.min1.log",
+     "wall": 0.07515814099997442
+    },
+    {
+     "path": "/mnt/c/B4/research/eval_applicability_metaJIT/bench/results/runs/20261206-2112-cek-should-enter/logs/CEKafter-clos-global.min2.log",
+     "wall": 0.09569936699972459
+    }
+   ]
+  },
+  "CEKafter/vector": {
+   "full": "/mnt/c/B4/research/eval_applicability_metaJIT/bench/results/runs/20261206-2112-cek-should-enter/logs/CEKafter-vector.full.log",
+   "min": [
+    {
+     "path": "/mnt/c/B4/research/eval_applicability_metaJIT/bench/results/runs/20261206-2112-cek-should-enter/logs/CEKafter-vector.min0.log",
+     "wall": 0.008854717999838613
+    },
+    {
+     "path": "/mnt/c/B4/research/eval_applicability_metaJIT/bench/results/runs/20261206-2112-cek-should-enter/logs/CEKafter-vector.min1.log",
+     "wall": 0.010557398999935685
+    },
+    {
+     "path": "/mnt/c/B4/research/eval_applicability_metaJIT/bench/results/runs/20261206-2112-cek-should-enter/logs/CEKafter-vector.min2.log",
+     "wall": 0.009025764999933017
+    }
+   ]
+  }
+ }
+}

@@ -1,0 +1,95 @@
+[3a984906e38] {gc-hardware
+L2cache = 524288
+[3a984b0255c] gc-hardware}
+[3a984b1c6b4] {gc-hardware
+memtotal = 7981953024.000000
+[3a984b5f52c] gc-hardware}
+[3a9851a98a8] {jit-tracing
+JIT starting (x86)
+if
+app/1
+prim(zero?)
+var(n)
+direct-app(loop)/1
+app/2
+prim(-)
+var(n)
+const(1)
+if
+compiled new loop
+[3a9855de52c] {jit-log-opt-loop
+# Loop 1 (if) : loop with 35 ops
+[p0, p1]
++200: label(p0, p1, descr=TargetToken(130886569222176))
+debug_merge_point(0, 0, 'if')
+debug_merge_point(0, 0, 'app/1')
+debug_merge_point(0, 0, 'prim(zero?)')
+debug_merge_point(0, 0, 'var(n)')
++221: p2 = getfield_gc_r(p0, descr=<FieldP env.Frame.inst_vals 16>)
++232: p4 = getarrayitem_gc_r(p2, 0, descr=<ArrayP 8>)
++236: guard_nonnull_class(p4, ConstClass(IntVal), descr=<Guard0x770a6776a0b0>) [p4, p1, p0]
++254: i6 = getfield_gc_i(p4, descr=<FieldS value.IntVal.inst_value 8 pure>)
++258: i7 = int_is_zero(i6)
++261: guard_false(i7, descr=<Guard0x770a67766110>) [p4, p1, p0]
+debug_merge_point(0, 0, 'direct-app(loop)/1')
+debug_merge_point(0, 0, 'app/2')
+debug_merge_point(0, 0, 'prim(-)')
+debug_merge_point(0, 0, 'var(n)')
+debug_merge_point(0, 0, 'const(1)')
++267: i9 = int_sub_ovf(i6, 1)
++271: guard_no_overflow(descr=<Guard0x770a67766140>) [p4, p1, p0]
+debug_merge_point(0, 0, 'if')
++277: label(i9, p1, descr=TargetToken(130886569222240))
+debug_merge_point(0, 0, 'if')
+debug_merge_point(0, 0, 'app/1')
+debug_merge_point(0, 0, 'prim(zero?)')
+debug_merge_point(0, 0, 'var(n)')
++301: i10 = int_is_zero(i9)
++304: guard_false(i10, descr=<Guard0x770a6776a0f8>) [i9, p1]
+debug_merge_point(0, 0, 'direct-app(loop)/1')
+debug_merge_point(0, 0, 'app/2')
+debug_merge_point(0, 0, 'prim(-)')
+debug_merge_point(0, 0, 'var(n)')
+debug_merge_point(0, 0, 'const(1)')
++310: i12 = int_sub_ovf(i9, 1)
++317: guard_no_overflow(descr=<Guard0x770a67766170>) [i9, p1]
+debug_merge_point(0, 0, 'if')
++323: jump(i12, p1, descr=TargetToken(130886569222240))
++336: --end of the loop--
+[3a985609790] jit-log-opt-loop}
+[3a985619348] jit-tracing}
+[3a986bf840c] {jit-summary
+Tracing:      	1	0.001663
+Backend:      	1	0.000224
+TOTAL:      		0.013376
+ops:             	294
+heapcached ops:  	61
+recorded ops:    	241
+  calls:         	14
+guards:          	68
+opt ops:         	34
+opt guards:      	6
+opt guards shared:	3
+forcings:        	0
+abort: trace too long:	0
+abort: compiling:	0
+abort: vable escape:	0
+abort: bad loop: 	0
+abort: force quasi-immut:	0
+abort: segmenting trace:	0
+virtualizables forced:	0
+nvirtuals:       	5
+nvholes:         	0
+nvreused:        	0
+vecopt tried:    	0
+vecopt success:  	0
+Total # of loops:	1
+Total # of bridges:	0
+Freed # of loops:	0
+Freed # of bridges:	0
+[3a986c46c2c] jit-summary}
+[3a986c54908] {jit-backend-counts
+entry 1:1
+TargetToken(130886569222176):1
+TargetToken(130886569222240):9998960
+[3a986c56eec] jit-backend-counts}

@@ -1,0 +1,53 @@
+[3ab75884a94] {gc-hardware
+L2cache = 524288
+[3ab75a72b08] gc-hardware}
+[3ab75a888b8] {gc-hardware
+memtotal = 7981953024.000000
+[3ab75aab854] gc-hardware}
+[3ab761fbec4] {jit-tracing
+JIT starting (x86)
+if
+app/1
+prim(zero?)
+var(n)
+app/2
+prim(+)
+var(n)
+direct-app(sum)/1
+app/2
+prim(-)
+var(n)
+const(1)
+if
+compiled new loop
+[3ab76674b54] jit-tracing}
+[3abf0f61300] {jit-summary
+Tracing:      	1	0.001789
+Backend:      	1	0.000325
+TOTAL:      		1.032139
+ops:             	379
+heapcached ops:  	80
+recorded ops:    	311
+  calls:         	18
+guards:          	81
+opt ops:         	55
+opt guards:      	6
+opt guards shared:	3
+forcings:        	0
+abort: trace too long:	0
+abort: compiling:	0
+abort: vable escape:	0
+abort: bad loop: 	0
+abort: force quasi-immut:	0
+abort: segmenting trace:	0
+virtualizables forced:	0
+nvirtuals:       	7
+nvholes:         	0
+nvreused:        	0
+vecopt tried:    	0
+vecopt success:  	0
+Total # of loops:	1
+Total # of bridges:	0
+Freed # of loops:	0
+Freed # of bridges:	0
+[3abf0f6c6c4] jit-summary}
