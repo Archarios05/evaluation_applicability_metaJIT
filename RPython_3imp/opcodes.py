@@ -26,13 +26,15 @@ MAKE_CLOSURE = 20   #            a = (スタックから 1 個おろした値 . 
 MAKE_ENV = 21       # n          a = スタック上の n 個を要素とする新しいベクタ。n 個おろす
 ENV_REF = 22        # i          a = ベクタ a の i 番目
 OPEN_CLOSURE = 23   #            a がペアなら car と cdr を積む (apply-closure の前半)
+# 手続き定義の変数による呼出し (仕様書 4.3.1 節)
+APPLY_DIRECT = 24   # n body     スタック上の n 引数で body を呼ぶ。手続きのスロットは読まない
 
 NAMES = ["halt", "constant", "refer", "refer-free", "refer-global", "indirect",
          "functional", "close", "box", "test", "jump", "assign", "assign-global",
          "frame", "argument", "shift", "apply", "return", "assign-free", "define-global",
-         "make-closure", "make-env", "env-ref", "open-closure"]
+         "make-closure", "make-env", "env-ref", "open-closure", "apply-direct"]
 
-ARGC = [0, 1, 2, 1, 1, 0, 2, 3, 1, 1, 1, 2, 1, 1, 0, 2, 1, 1, 1, 1, 0, 1, 1, 0]
+ARGC = [0, 1, 2, 1, 1, 0, 2, 3, 1, 1, 1, 2, 1, 1, 0, 2, 1, 1, 1, 1, 0, 1, 1, 0, 2]
 
 
 def describe(code, pc):

@@ -11,13 +11,15 @@ import sys
 sys.path.append(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "s-reader"))
 
 from syntax import (IntExp, BoolExp, NilExp, VarExp, LambdaExp, IfExp, SetExp, LetrecExp,
-                    AppExp, MakeClosureExp, MakeEnvExp, EnvRefExp, ApplyClosureExp, PRIMITIVES)
-from RPython_3imp.value import (W_Int, W_TRUE, W_FALSE, W_NIL, W_UNDEFINED, W_Primitive)
+                    AppExp, DirectAppExp, MakeClosureExp, MakeEnvExp, EnvRefExp, ApplyClosureExp,
+                    PRIMITIVES)
+from RPython_3imp.value import (W_Int, W_TRUE, W_FALSE, W_NIL, W_UNDEFINED, W_UNSPECIFIED,
+                                W_Primitive)
 from RPython_3imp.primitives import ARITY
 from RPython_3imp.opcodes import (HALT, CONSTANT, REFER, REFER_FREE, REFER_GLOBAL, INDIRECT,
                      FUNCTIONAL, CLOSE, BOX, TEST, JUMP, ASSIGN, ASSIGN_GLOBAL,
                      FRAME, ARGUMENT, SHIFT, APPLY, RETURN, ASSIGN_FREE, DEFINE_GLOBAL,
-                     MAKE_CLOSURE, MAKE_ENV, ENV_REF, OPEN_CLOSURE, describe)
+                     MAKE_CLOSURE, MAKE_ENV, ENV_REF, OPEN_CLOSURE, APPLY_DIRECT, describe)
 
 
 class Code(object):
@@ -87,6 +89,8 @@ def operator_subexps(exp):
         return [exp.exp]
     if isinstance(exp, ApplyClosureExp):
         return [exp.clos] + exp.rands
+    if isinstance(exp, DirectAppExp):
+        return exp.rands
     return None
 
 
@@ -152,6 +156,8 @@ class Compiler(object):
     def __init__(self, global_names):
         self.ops = []
         self.consts = []
+        self.proc_body = {}
+        self.direct_calls = []
         self.global_index = {}
         for i in range(len(global_names)):
             self.global_index[global_names[i]] = i
@@ -262,6 +268,8 @@ class Compiler(object):
             self.emit_return(tail, k)
         elif isinstance(exp, ApplyClosureExp):
             self.compile_apply_closure(exp, env, tail, k)
+        elif isinstance(exp, DirectAppExp):
+            self.compile_direct_call(exp, env, tail, k)
         else:
             assert False
 
@@ -307,9 +315,11 @@ class Compiler(object):
         to_end = self.emit3(CLOSE, len(free), nparams, 0)
         rib = make_param_rib(lam.params, lam.body)
         inner = CEnv([rib], free)
+        body = self.here()
         emit_boxes(self, rib)
         self.compile(lam.body, inner, True, nparams + 1)
         self.patch(to_end)
+        return body
 
     def compile_call(self, exp, env, tail, k):
         n = len(exp.rands)
@@ -324,6 +334,24 @@ class Compiler(object):
         if tail:
             self.emit2(SHIFT, n + 1, k)
         self.emit1(APPLY, n)
+        if not tail:
+            self.patch(ret)
+
+    def compile_direct_call(self, exp, env, tail, k):
+        # 手続き定義の変数を演算子として評価しない。並びをクロージャ呼出しとそろえるため
+        # 手続きのスロットには未規定値を積む。body は compile_program で埋める
+        n = len(exp.rands)
+        ret = 0
+        if not tail:
+            ret = self.emit1(FRAME, 0)
+        self.emit_constant(W_UNSPECIFIED)
+        self.emit0(ARGUMENT)
+        for rand in exp.rands:
+            self.compile(rand, env, False, 0)
+            self.emit0(ARGUMENT)
+        if tail:
+            self.emit2(SHIFT, n + 1, k)
+        self.direct_calls.append((self.emit2(APPLY_DIRECT, n, 0), exp.name))
         if not tail:
             self.patch(ret)
 
@@ -420,10 +448,16 @@ def compile_program(program):
     comp = Compiler(names)
     top = CEnv([], [])
     for d in program.defines:
-        comp.compile(d.exp, top, False, 0)
+        lam = d.exp
+        if isinstance(lam, LambdaExp):
+            comp.proc_body[d.name] = comp.compile_close(lam, top)
+        else:
+            comp.compile(lam, top, False, 0)
         comp.emit1(DEFINE_GLOBAL, comp.global_index[d.name])
     comp.compile(program.body, top, False, 0)
     comp.emit0(HALT)
+    for pos, name in comp.direct_calls:
+        comp.ops[pos] = comp.proc_body[name]
 
     consts = [None] * len(comp.consts)
     for i in range(len(comp.consts)):

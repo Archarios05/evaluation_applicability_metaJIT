@@ -444,10 +444,35 @@ def test_closure_operators():
     check("(define make-env 1) 1", "error")
 
 
+def test_direct_call():
+    # 手続き定義の変数による呼出しは直接呼出し (仕様書 4.3.1 節)
+    check("(define f (lambda (x y) (- x y))) (display (f 5 3))", "2")
+    check("(define f (lambda () 42)) (display (f))", "42")
+    check("(define even (lambda (n) (if (= n 0) #t (odd (- n 1)))))"
+          "(define odd (lambda (n) (if (= n 0) #f (even (- n 1)))))"
+          "(display (even 10001))", "#f")
+    check("(define loop (lambda (n) (if (= n 0) 7 (loop (- n 1))))) (display (loop 100000))", "7")
+    check(SEQ + "(define g (lambda (a b c) c)) (display (g (display 1) (display 2) 3))", "123")
+    # 定義より前に呼んでも呼び先は決まっている
+    check("(define a (f 1)) (define f (lambda (x) (+ x 1))) (display a)", "2")
+    # 値として使うときは変数を評価する
+    check("(define inc (lambda (x) (+ x 1)))"
+          "(define map (lambda (f xs) (if (null? xs) '() (cons (f (car xs)) (map f (cdr xs))))))"
+          "(display (map inc (cons 1 (cons 2 '()))))", "(2 3)")
+    check("(define f (lambda (x) x)) (display (eq? f f))", "#t")
+    check("(define f (lambda (x) 1)) (display ((lambda (f) (f 5)) (lambda (x) 2)))", "2")
+    # 継続は直接呼出しをまたいでも使える
+    check(SEQ + "(define f (lambda (k) (k 5)))"
+          "(display (+ 1 (call-with-current-continuation (lambda (k) (seq (f k) 0)))))", "6")
+    # 引数の個数違いと手続き定義の変数への set! は実行前エラー
+    check(SEQ + "(define f (lambda (x) x)) (seq (display 1) (f))", "error")
+    check("(define f (lambda (x) x)) (set! f 1)", "error")
+
+
 TESTS = [test_constants, test_arith, test_overflow, test_predicates, test_display_lists,
          test_spec_examples, test_errors, test_define_order, test_evaluation_order,
          test_lexical_scope, test_letrec, test_tail_calls, test_deep_recursion,
-         test_callcc, test_set, test_vector, test_closure_operators]
+         test_callcc, test_set, test_vector, test_closure_operators, test_direct_call]
 
 if __name__ == "__main__":
     for t in TESTS:

@@ -15,13 +15,14 @@ import sys
 sys.path.append(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "s-reader"))
 
 from syntax import (IntExp, BoolExp, NilExp, VarExp, LambdaExp, IfExp, SetExp, LetrecExp,
-                    AppExp, PRIMITIVES)
-from RPython_3imp_vable.value import (W_Int, W_TRUE, W_FALSE, W_NIL, W_UNDEFINED, W_Primitive)
+                    AppExp, DirectAppExp, PRIMITIVES)
+from RPython_3imp_vable.value import (W_Int, W_TRUE, W_FALSE, W_NIL, W_UNDEFINED, W_UNSPECIFIED,
+                                      W_Primitive)
 from RPython_3imp_vable.primitives import ARITY
 from RPython_3imp_vable.opcodes import (HALT, CONSTANT, REFER, REFER_FREE, REFER_GLOBAL, INDIRECT,
                      FUNCTIONAL, CLOSE, BOX, TEST, JUMP, ASSIGN, ASSIGN_GLOBAL,
                      FRAME, ARGUMENT, SHIFT, APPLY, RETURN, ASSIGN_FREE, DEFINE_GLOBAL,
-                     ARGC, describe)
+                     APPLY_DIRECT, ARGC, describe)
 
 
 class Code(object):
@@ -106,6 +107,9 @@ def find_free(exp, bound, acc):
         find_free(exp.rator, bound, acc)
         for rand in exp.rands:
             find_free(rand, bound, acc)
+    elif isinstance(exp, DirectAppExp):
+        for rand in exp.rands:
+            find_free(rand, bound, acc)
 
 
 def find_sets(exp, names, acc):
@@ -129,12 +133,17 @@ def find_sets(exp, names, acc):
         find_sets(exp.rator, names, acc)
         for rand in exp.rands:
             find_sets(rand, names, acc)
+    elif isinstance(exp, DirectAppExp):
+        for rand in exp.rands:
+            find_sets(rand, names, acc)
 
 
 class Compiler(object):
     def __init__(self, global_names):
         self.ops = []
         self.consts = []
+        self.proc_body = {}
+        self.direct_calls = []
         self.global_index = {}
         for i in range(len(global_names)):
             self.global_index[global_names[i]] = i
@@ -227,6 +236,8 @@ class Compiler(object):
                 self.compile_functional_call(rator, exp.rands, env, tail, k)
             else:
                 self.compile_call(exp, env, tail, k)
+        elif isinstance(exp, DirectAppExp):
+            self.compile_direct_call(exp, env, tail, k)
         else:
             assert False
 
@@ -272,9 +283,29 @@ class Compiler(object):
         to_end = self.emit3(CLOSE, len(free), nparams, 0)
         rib = make_param_rib(lam.params, lam.body)
         inner = CEnv([rib], free)
+        body = self.here()
         emit_boxes(self, rib)
         self.compile(lam.body, inner, True, nparams + 1)
         self.patch(to_end)
+        return body
+
+    def compile_direct_call(self, exp, env, tail, k):
+        # 手続き定義の変数を演算子として評価しない。並びをクロージャ呼出しとそろえるため
+        # 手続きのスロットには未規定値を積む。body は compile_program で埋める
+        n = len(exp.rands)
+        ret = 0
+        if not tail:
+            ret = self.emit1(FRAME, 0)
+        self.emit_constant(W_UNSPECIFIED)
+        self.emit0(ARGUMENT)
+        for rand in exp.rands:
+            self.compile(rand, env, False, 0)
+            self.emit0(ARGUMENT)
+        if tail:
+            self.emit2(SHIFT, n + 1, k)
+        self.direct_calls.append((self.emit2(APPLY_DIRECT, n, 0), exp.name))
+        if not tail:
+            self.patch(ret)
 
     def compile_call(self, exp, env, tail, k):
         n = len(exp.rands)
@@ -376,7 +407,7 @@ def max_depth(ops):
             work.append((nxt, d + 1))
         elif op == SHIFT:
             work.append((nxt, d - ops[pc + 2]))
-        elif op != APPLY and op != RETURN and op != HALT:
+        elif op != APPLY and op != APPLY_DIRECT and op != RETURN and op != HALT:
             work.append((nxt, d))
     return best
 
@@ -406,10 +437,16 @@ def compile_program(program):
     comp = Compiler(names)
     top = CEnv([], [])
     for d in program.defines:
-        comp.compile(d.exp, top, False, 0)
+        lam = d.exp
+        if isinstance(lam, LambdaExp):
+            comp.proc_body[d.name] = comp.compile_close(lam, top)
+        else:
+            comp.compile(lam, top, False, 0)
         comp.emit1(DEFINE_GLOBAL, comp.global_index[d.name])
     comp.compile(program.body, top, False, 0)
     comp.emit0(HALT)
+    for pos, name in comp.direct_calls:
+        comp.ops[pos] = comp.proc_body[name]
 
     consts = [None] * len(comp.consts)
     for i in range(len(comp.consts)):

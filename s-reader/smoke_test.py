@@ -17,6 +17,7 @@ from syntax import (
     MakeEnvExp,
     EnvRefExp,
     ApplyClosureExp,
+    DirectAppExp,
 )
 
 
@@ -301,6 +302,31 @@ def test_closure_operators():
     assert_error("(set! apply-closure 1)")
 
 
+def test_direct_call():
+    # 4.3.1 節: 手続き定義の変数が演算子なら直接呼出し
+    p = parse_program("(define f (lambda (x) (f x))) (f 1)")
+    assert isinstance(p.body, DirectAppExp) and p.body.name == "f"
+    assert isinstance(p.defines[0].exp.body, DirectAppExp)
+    assert p.body.to_string() == "(f 1)"
+    # 値としての参照・手続き定義でない変数・局所変数で隠された名前は今までどおり
+    p = parse_program("(define f (lambda (x) x)) (define g 1) (cons f (g 1))")
+    assert isinstance(p.body, AppExp)
+    assert isinstance(p.body.rands[0], VarExp)
+    assert isinstance(p.body.rands[1], AppExp)
+    e = parse_exp_text("(define f (lambda (x) x)) (lambda (f) (f 1))")
+    assert isinstance(e.body, AppExp)
+    e = parse_exp_text("(define f (lambda (x) x)) (letrec ((f (lambda () 1))) (f))")
+    assert isinstance(e.body, AppExp)
+    # 標準手続きの名前を手続き定義で束縛し直した場合も直接呼出し
+    assert isinstance(parse_exp_text("(define car (lambda (p) p)) (car 1)"), DirectAppExp)
+    # 引数の個数違いと手続き定義の変数への set! は実行前エラー
+    assert_error("(define f (lambda (x) x)) (f)")
+    assert_error("(define f (lambda (x) x)) (f 1 2)")
+    assert_error("(define f (lambda (x) x)) (set! f 1)")
+    assert_error("(define f (lambda (x) x)) (lambda () (set! f 1))")
+    parse_program("(define f (lambda (x) x)) (lambda (f) (set! f 1))")
+
+
 def test_reader():
     data = read_all("(a (b 1) '() #t)")
     assert len(data) == 1
@@ -326,5 +352,6 @@ if __name__ == "__main__":
     test_call_cc()
     test_vector()
     test_closure_operators()
+    test_direct_call()
     test_reader()
     print("all tests passed")

@@ -9,7 +9,7 @@ from RPython_3imp.primitives import P_CWCC, call_primitive
 from RPython_3imp.opcodes import (HALT, CONSTANT, REFER, REFER_FREE, REFER_GLOBAL, INDIRECT,
                      FUNCTIONAL, CLOSE, BOX, TEST, JUMP, ASSIGN, ASSIGN_GLOBAL,
                      FRAME, ARGUMENT, SHIFT, APPLY, RETURN, ASSIGN_FREE, DEFINE_GLOBAL,
-                     MAKE_CLOSURE, MAKE_ENV, ENV_REF, OPEN_CLOSURE)
+                     MAKE_CLOSURE, MAKE_ENV, ENV_REF, OPEN_CLOSURE, APPLY_DIRECT)
 
 INITIAL_STACK = 1024
 
@@ -195,6 +195,16 @@ class VM(object):
                     newpc = frame.ret
                     f = frame.fp
                     c = frame.closure
+                back = newpc < pc
+                pc = newpc
+                if back:
+                    jitdriver.can_enter_jit(pc=pc, code=code, a=a, f=f, c=c, s=s, vm=self)
+            elif op == APPLY_DIRECT:
+                # 手続き定義の lambda 式には自由変数がないので c は読まれない。
+                # c = None にすると can_enter_jit の red が定数になり JIT 版の翻訳が壊れるので、c はそのまま
+                n = ops[pc + 1]
+                newpc = ops[pc + 2]
+                f = s - n
                 back = newpc < pc
                 pc = newpc
                 if back:

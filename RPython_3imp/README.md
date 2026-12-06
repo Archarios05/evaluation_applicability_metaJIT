@@ -12,6 +12,7 @@ RPython で書き直したもの。受け付ける言語は `../sotsuron_scheme/
 `assign-free` `return` `halt`) に `jump` `shift` `define-global` を足した 20 個と、
 クロージャ変換用の演算子 (仕様書 第 5 版 4.8 節) の 4 個。
 `assign` `assign-free` `assign-global` は a を未規定値にする (set! 式の値)。
+手続き定義の直接呼出し (仕様書 第 6 版 4.3.1 節) 用の `apply-direct` もある。
 
 | 演算子 | 命令列 |
 | --- | --- |
@@ -19,6 +20,14 @@ RPython で書き直したもの。受け付ける言語は `../sotsuron_scheme/
 | `(make-env e1 … en)` | e1, `argument`, …, en, `argument`, `make-env n` (n 個おろして直接ベクタにする) |
 | `(env-ref e i)` | e, `env-ref i` (添字は命令のオペランド) |
 | `(apply-closure c e1 … en)` | [`frame`], c, `open-closure` (car と cdr を積む), e1, `argument`, …, [`shift n+2 k`], `apply n+1` |
+
+| 直接呼出し | 命令列 |
+| --- | --- |
+| `(f e1 … en)` | [`frame`], `constant` 未規定値, `argument`, e1, `argument`, …, [`shift n+1 k`], `apply-direct n body` |
+
+`f` を評価しない (`refer-global` がない)。スタック上の並びをクロージャ呼出しとそろえるため、手続きのスロットには
+未規定値を積む (本体からは読まれない)。`apply-direct` は `f = s - n` にして (`c` は変えない。手続き定義の lambda 式には自由変数がないので読まれない)
+`body` へ飛ぶ。`body` は `define` が作るクロージャの本体と同じ位置で、`compile_program` が最後に埋める。
 
 ```sh
 python target.py --dis examples/let-loop.scm   # 平坦なコードを表示

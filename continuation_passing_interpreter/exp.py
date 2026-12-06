@@ -9,7 +9,8 @@ from rpy import unroll_safe
 from value import SchemeError, UNDEFINED, VectorVal
 from env import Frame, lookup
 from proc import ClosureVal, PrimVal
-from cont import (apply_cont, if_cont, app_cont, set_local_cont, set_global_cont, define_cont,
+from bounce import ApplyProcBounce
+from cont import (apply_cont, if_cont, app_cont, direct_app_cont, set_local_cont, set_global_cont, define_cont,
                   make_closure_cont, make_env_cont, env_ref_cont, apply_closure_cont)
 
 
@@ -114,6 +115,25 @@ class AppExp(Exp):
 
     def to_string(self):
         return "app/%d" % (len(self.rands),)
+
+
+class DirectAppExp(Exp):
+    # 手続き定義の変数による呼出し。演算子を評価せず lam の本体へ進む
+    #   (value-of/k e_0 env (direct-app-cont e* ⟨⟩ env cont))
+    _immutable_fields_ = ["name", "lam", "rands[*]"]
+
+    def __init__(self, name, lam, rands):
+        self.name = name
+        self.lam = lam
+        self.rands = rands
+
+    def eval_cps(self, env, cont):
+        if len(self.rands) == 0:
+            return ApplyProcBounce(self.lam.body, Frame([], None), cont)
+        return self.rands[0].eval_cps(env, direct_app_cont(self, [], env, cont))
+
+    def to_string(self):
+        return "direct-app(%s)/%d" % (self.name, len(self.rands))
 
 
 class SetLocalExp(Exp):

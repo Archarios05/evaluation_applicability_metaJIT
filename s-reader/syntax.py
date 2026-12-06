@@ -115,6 +115,19 @@ class AppExp(Exp):
         return "(" + " ".join(parts) + ")"
 
 
+class DirectAppExp(Exp):
+    # (<手続き定義の変数> <式>*)。演算子を評価せず、定義の lambda 式を直接呼ぶ (仕様書 4.3.1 節)
+    def __init__(self, name, rands):
+        self.name = name
+        self.rands = rands
+
+    def to_string(self):
+        parts = [self.name]
+        for rand in self.rands:
+            parts.append(rand.to_string())
+        return "(" + " ".join(parts) + ")"
+
+
 # ---- クロージャ変換用の演算子 (仕様書 4.8 節) ----
 # 標準手続きではなく構文なので、呼出しの手間 (演算子の評価・引数の個数検査) がかからず、
 # make-env / apply-closure は部分式の個数が自由になる (方針 5 は標準手続きについての制限)
@@ -188,12 +201,14 @@ class Program(object):
 
 class Scope(object):
     # assignable: このスコープの変数に set! できるか (初期環境だけ False)
+    # procs: 手続き定義の変数 -> 仮引数の個数 (トップ・レベルのスコープだけが持つ)
     def __init__(self, names, parent, assignable=True):
         self.names = {}
         for name in names:
             self.names[name] = True
         self.parent = parent
         self.assignable = assignable
+        self.procs = {}
 
     def find(self, name):
         scope = self
@@ -209,6 +224,13 @@ class Scope(object):
     def is_assignable(self, name):
         scope = self.find(name)
         return scope is not None and scope.assignable
+
+    def proc_arity(self, name):
+        # name が手続き定義の変数なら仮引数の個数、そうでなければ -1
+        scope = self.find(name)
+        if scope is not None and name in scope.procs:
+            return scope.procs[name]
+        return -1
 
 
 # ---- データ -> 構文木 ----
@@ -311,7 +333,7 @@ def parse_set(datum, scope):
     if len(items) != 3:
         raise ParseError("bad set!: %s" % (datum.to_string(),))
     name = parse_variable(items[1])
-    if not scope.is_assignable(name):
+    if not scope.is_assignable(name) or scope.proc_arity(name) >= 0:
         raise ParseError("cannot assign: %s" % (name,))
     return SetExp(name, parse_exp(items[2], scope))
 
@@ -351,9 +373,17 @@ def parse_exps(items, start, scope):
 
 
 def parse_app(datum, scope):
-    # (<式> <式>*)
+    # (<式> <式>*)。演算子が手続き定義の変数なら直接呼出し
     items = datum.items
-    rator = parse_exp(items[0], scope)
+    head = items[0]
+    if isinstance(head, SSym):
+        name = parse_variable(head)
+        arity = scope.proc_arity(name)
+        if arity >= 0:
+            if arity != len(items) - 1:
+                raise ParseError("wrong number of arguments: %s" % (datum.to_string(),))
+            return DirectAppExp(name, parse_exps(items, 1, scope))
+    rator = parse_exp(head, scope)
     return AppExp(rator, parse_exps(items, 1, scope))
 
 
@@ -419,6 +449,15 @@ def parse_program_data(data):
     # 定義の束縛はプログラム全体から見え、標準手続きの名前を覆い隠してよい 
     #スコープの構築
     scope = Scope(names, Scope(PRIMITIVES, None, False))
+    for i in range(len(names)):
+        init = def_data[i]
+        if head_symbol(init) != "lambda":
+            continue
+        assert isinstance(init, SList)
+        if len(init.items) == 3 and isinstance(init.items[1], SList):
+            formals = init.items[1]
+            assert isinstance(formals, SList)
+            scope.procs[names[i]] = len(formals.items)
     defines = []
     for i in range(len(names)):
         defines.append(Define(names[i], parse_exp(def_data[i], scope)))

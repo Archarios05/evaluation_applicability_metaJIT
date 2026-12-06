@@ -15,7 +15,8 @@ from RPython_3imp_vable.value import (SchemeError, W_Object, W_Box, W_Frame, W_C
 from RPython_3imp_vable.primitives import P_CWCC, call_primitive
 from RPython_3imp_vable.opcodes import (HALT, CONSTANT, REFER, REFER_FREE, REFER_GLOBAL,
                      INDIRECT, FUNCTIONAL, CLOSE, BOX, TEST, JUMP, ASSIGN, ASSIGN_GLOBAL,
-                     FRAME, ARGUMENT, SHIFT, APPLY, RETURN, ASSIGN_FREE, DEFINE_GLOBAL)
+                     FRAME, ARGUMENT, SHIFT, APPLY, RETURN, ASSIGN_FREE, DEFINE_GLOBAL,
+                     APPLY_DIRECT)
 
 
 def get_location(pc, code):
@@ -250,6 +251,45 @@ class VM(object):
                     s = restore_frame(frame, proc.saved)
                 else:
                     raise SchemeError()
+                if s == 0:
+                    return a
+                frame_w = frame.get(s - 1)
+                assert isinstance(frame_w, W_Frame)
+                s -= 1
+                newpc = frame_w.ret
+                f = frame_w.fp
+                c = frame_w.closure
+                back = newpc < pc
+                pc = newpc
+                if back:
+                    jitdriver.can_enter_jit(pc=pc, code=code, a=a, f=f, c=c, s=s,
+                                            frame=frame, vm=self)
+            elif op == APPLY_DIRECT:
+                # APPLY の W_Closure の場合と同じ。手続き定義の lambda 式には自由変数がないので c は読まれない
+                # (c = None にすると can_enter_jit の red が定数になり JIT 版の翻訳が壊れるので、c はそのまま)
+                n = ops[pc + 1]
+                newpc = ops[pc + 2]
+                if s - n - 1 == 0:
+                    f = 1
+                    back = newpc < pc
+                    pc = newpc
+                    if back:
+                        jitdriver.can_enter_jit(pc=pc, code=code, a=a, f=f, c=c, s=s,
+                                                frame=frame, vm=self)
+                    continue
+                callee = Frame(code.frame_size)
+                for i in range(n):
+                    callee.set(i + 1, frame.get(s - n + i))
+                try:
+                    a = self.execute(callee, newpc, 1, n + 1, None)
+                    callee.live = False
+                    s -= n + 1
+                except ContinuationThrow as e:
+                    callee.live = False
+                    if e.k.frame is not frame:
+                        raise
+                    a = e.val
+                    s = restore_frame(frame, e.k.saved)
                 if s == 0:
                     return a
                 frame_w = frame.get(s - 1)

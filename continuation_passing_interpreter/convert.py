@@ -12,7 +12,7 @@ from value import IntVal, TRUE, FALSE, NIL, UNDEFINED
 from env import GlobalCell
 from proc import PrimVal
 from primitives import ARITY
-from exp import (ConstExp, LocalVarExp, GlobalVarExp, LambdaExp, IfExp, AppExp,
+from exp import (ConstExp, LocalVarExp, GlobalVarExp, LambdaExp, IfExp, AppExp, DirectAppExp,
                  SetLocalExp, SetGlobalExp, LetrecExp, DefineExp,
                  MakeClosureExp, MakeEnvExp, EnvRefExp, ApplyClosureExp)
 
@@ -27,10 +27,12 @@ class Scope(object):
 
 
 class Globals(object):
+    # procs: 手続き定義の変数 -> その lambda 式 (直接呼出しの呼び先)
     def __init__(self, cells):
         self.cells = {}
         for cell in cells:
             self.cells[cell.name] = cell
+        self.procs = {}
 
 
 def find_local(scope, name):
@@ -90,6 +92,9 @@ def convert(e, scope, glob):
     if isinstance(e, syntax.AppExp):
         rands = [convert(rand, scope, glob) for rand in e.rands]
         return AppExp(convert(e.rator, scope, glob), rands)
+    if isinstance(e, syntax.DirectAppExp):
+        rands = [convert(rand, scope, glob) for rand in e.rands]
+        return DirectAppExp(e.name, glob.procs[e.name], rands)
     if isinstance(e, syntax.MakeClosureExp):
         return MakeClosureExp(convert(e.code, scope, glob), convert(e.env, scope, glob))
     if isinstance(e, syntax.MakeEnvExp):
@@ -104,9 +109,23 @@ def convert(e, scope, glob):
 
 def convert_program(program):
     # 定義の列と主式を DefineExp の連鎖 1 本にする
+    # 手続き定義の lambda 式は先に作っておき、本体は後から埋める (相互再帰の直接呼出しのため)
     cells = [GlobalCell(d.name, UNDEFINED) for d in program.defines]
     glob = Globals(cells)
+    for d in program.defines:
+        lam = d.exp
+        if isinstance(lam, syntax.LambdaExp):
+            glob.procs[d.name] = LambdaExp(len(lam.params), None)
+    for d in program.defines:
+        lam = d.exp
+        if isinstance(lam, syntax.LambdaExp):
+            glob.procs[d.name].body = convert(lam.body, Scope(lam.params, None), glob)
     exp = convert(program.body, None, glob)
     for i in range(len(program.defines) - 1, -1, -1):
-        exp = DefineExp(cells[i], convert(program.defines[i].exp, None, glob), exp)
+        d = program.defines[i]
+        if d.name in glob.procs:
+            init = glob.procs[d.name]
+        else:
+            init = convert(d.exp, None, glob)
+        exp = DefineExp(cells[i], init, exp)
     return exp

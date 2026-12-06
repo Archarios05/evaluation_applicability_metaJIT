@@ -11,7 +11,8 @@
 # IfCont(...) などの代わりに if_cont(...) などを呼ぶ。
 # Exp 側のモジュールは import しない
 from value import SchemeError, FALSE, UNSPECIFIED, UNDEFINED, PairVal, VectorVal
-from env import assign
+from env import Frame, assign
+from bounce import ApplyProcBounce
 
 
 class Cont(object):
@@ -96,6 +97,36 @@ def app_k(k, val):
 
 def app_cont(app, vals, env, cont):
     return AppCont(app_k, app, vals, env, cont)
+
+
+# ---- direct-app-cont --------------------------------------------------------
+# 手続き定義の変数による呼出しのオペランドを左から右へ評価する途中
+#   残りがある: (value-of/k e_i env (direct-app-cont e* vals§⟨val⟩ env cont))
+#   残りがない: 呼び先の lambda 本体へ (クロージャ適用と同じく Bounce を返す)
+
+class DirectAppCont(Cont):
+    _immutable_fields_ = ["app", "vals[*]", "env", "cont"]
+
+    def __init__(self, fn, app, vals, env, cont):
+        Cont.__init__(self, fn)
+        self.app = app
+        self.vals = vals
+        self.env = env
+        self.cont = cont
+
+
+def direct_app_k(k, val):
+    assert isinstance(k, DirectAppCont)
+    vals = k.vals + [val]
+    rands = k.app.rands
+    i = len(vals)
+    if i < len(rands):
+        return rands[i].eval_cps(k.env, direct_app_cont(k.app, vals, k.env, k.cont))
+    return ApplyProcBounce(k.app.lam.body, Frame(vals, None), k.cont)
+
+
+def direct_app_cont(app, vals, env, cont):
+    return DirectAppCont(direct_app_k, app, vals, env, cont)
 
 
 # ---- set-cont (lambda / letrec の変数) -------------------------------------

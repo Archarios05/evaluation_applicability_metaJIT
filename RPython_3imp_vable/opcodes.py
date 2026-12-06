@@ -21,12 +21,15 @@ APPLY = 16          # n          スタック上の手続きを n 引数で呼�
 RETURN = 17         # k          k 個捨ててフレームから x, f, c を戻す
 ASSIGN_FREE = 18    # i          c の自由変数 i の box に a を入れ、a = 未規定値
 DEFINE_GLOBAL = 19  # i          大域変数 i に a を入れる (define)
+# 手続き定義の変数による呼出し (仕様書 4.3.1 節)
+APPLY_DIRECT = 20   # n body     スタック上の n 引数で body を呼ぶ。手続きのスロットは読まない
 
 NAMES = ["halt", "constant", "refer", "refer-free", "refer-global", "indirect",
          "functional", "close", "box", "test", "jump", "assign", "assign-global",
-         "frame", "argument", "shift", "apply", "return", "assign-free", "define-global"]
+         "frame", "argument", "shift", "apply", "return", "assign-free", "define-global",
+         "apply-direct"]
 
-ARGC = [0, 1, 2, 1, 1, 0, 2, 3, 1, 1, 1, 2, 1, 1, 0, 2, 1, 1, 1, 1]
+ARGC = [0, 1, 2, 1, 1, 0, 2, 3, 1, 1, 1, 2, 1, 1, 0, 2, 1, 1, 1, 1, 2]
 
 
 def describe(code, pc):
