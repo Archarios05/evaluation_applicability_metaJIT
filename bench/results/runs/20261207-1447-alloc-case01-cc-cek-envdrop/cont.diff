@@ -1,0 +1,103 @@
+diff --git a/RPythonCEK/cont.py b/RPythonCEK/cont.py
+index c144de0..e1709d0 100644
+--- a/RPythonCEK/cont.py
++++ b/RPythonCEK/cont.py
+@@ -52,6 +52,13 @@ class IfKont(Kont):
+         return "if"
+ 
+ 
++def kont_env(env, i, exps):
++    # exps[i] が最後の部分式なら、その値を待つ継続は環境を読まないので持たせない
++    if i + 1 == len(exps):
++        return None
++    return env
++
++
+ class AppKont(Kont):
+     # 手続き呼出しの演算子・オペランドを左から右へ評価する途中。
+     # vals はここまでに求めた値 (vals[0] が演算子)
+@@ -71,7 +78,7 @@ class AppKont(Kont):
+         rands = self.app.rands
+         i = len(vals) - 1
+         if i < len(rands):#評価していないオペランドがまだ残っていれば、
+-            return EvalState(rands[i], self.env, AppKont(self.app, vals, self.env, self.kont))#次のオペランドの評価
++            return EvalState(rands[i], self.env, AppKont(self.app, vals, kont_env(self.env, i, rands), self.kont))#次のオペランドの評価
+         return vals[0].apply_procedure(vals[1:], self.kont)
+ 
+     def to_string(self):
+@@ -95,7 +102,7 @@ class DirectAppKont(Kont):
+         rands = self.app.rands
+         i = len(vals)
+         if i < len(rands):
+-            return EvalState(rands[i], self.env, DirectAppKont(self.app, vals, self.env, self.kont))
++            return EvalState(rands[i], self.env, DirectAppKont(self.app, vals, kont_env(self.env, i, rands), self.kont))
+         return EvalState(self.app.lam.body, Frame(vals, None), self.kont)
+ 
+     def to_string(self):
+@@ -208,7 +215,7 @@ class MakeEnvKont(Kont):
+         exps = self.mexp.exps
+         i = len(vals)
+         if i < len(exps):
+-            return EvalState(exps[i], self.env, MakeEnvKont(self.mexp, vals, self.env, self.kont))
++            return EvalState(exps[i], self.env, MakeEnvKont(self.mexp, vals, kont_env(self.env, i, exps), self.kont))
+         return ContState(VectorVal(vals), self.kont)
+ 
+     def to_string(self):
+@@ -239,7 +246,7 @@ def apply_closure_args(aexp, vals, env, kont):
+     i = len(vals) - 2
+     rands = aexp.rands
+     if i < len(rands):
+-        return EvalState(rands[i], env, ApplyClosureArgsKont(aexp, vals, env, kont))
++        return EvalState(rands[i], env, ApplyClosureArgsKont(aexp, vals, kont_env(env, i, rands), kont))
+     return vals[0].apply_procedure(vals[1:], kont)
+ 
+ 
+diff --git a/RPythonCEK/exp.py b/RPythonCEK/exp.py
+index 1f134bb..0950ba6 100644
+--- a/RPythonCEK/exp.py
++++ b/RPythonCEK/exp.py
+@@ -15,7 +15,7 @@ from value import SchemeError, UNDEFINED, VectorVal
+ from env import Frame, lookup
+ from proc import ClosureVal, PrimVal
+ from state import EvalState, ContState
+-from cont import (IfKont, AppKont, DirectAppKont, SetLocalKont, SetGlobalKont, DefineKont,
++from cont import (kont_env, IfKont, AppKont, DirectAppKont, SetLocalKont, SetGlobalKont, DefineKont,
+                   MakeClosureKont, MakeEnvKont, EnvRefKont, ApplyClosureKont)
+ 
+ 
+@@ -120,7 +120,7 @@ class AppExp(Exp):
+         self.rands = rands
+ 
+     def eval_step(self, env, kont):
+-        return EvalState(self.rator, env, AppKont(self, [], env, kont))
++        return EvalState(self.rator, env, AppKont(self, [], kont_env(env, -1, self.rands), kont))
+ 
+     def to_string(self):
+         return "app/%d" % (len(self.rands),)
+@@ -140,7 +140,7 @@ class DirectAppExp(Exp):
+     def eval_step(self, env, kont):
+         if len(self.rands) == 0:
+             return EvalState(self.lam.body, Frame([], None), kont)
+-        return EvalState(self.rands[0], env, DirectAppKont(self, [], env, kont))
++        return EvalState(self.rands[0], env, DirectAppKont(self, [], kont_env(env, 0, self.rands), kont))
+ 
+     def to_string(self):
+         return "direct-app(%s)/%d" % (self.name, len(self.rands))
+@@ -247,7 +247,7 @@ class MakeEnvExp(Exp):
+     def eval_step(self, env, kont):
+         if len(self.exps) == 0:
+             return ContState(VectorVal([]), kont)
+-        return EvalState(self.exps[0], env, MakeEnvKont(self, [], env, kont))
++        return EvalState(self.exps[0], env, MakeEnvKont(self, [], kont_env(env, 0, self.exps), kont))
+ 
+     def to_string(self):
+         return "make-env/%d" % (len(self.exps),)
+@@ -279,7 +279,7 @@ class ApplyClosureExp(Exp):
+         self.rands = rands
+ 
+     def eval_step(self, env, kont):
+-        return EvalState(self.clos, env, ApplyClosureKont(self, env, kont))
++        return EvalState(self.clos, env, ApplyClosureKont(self, kont_env(env, -1, self.rands), kont))
+ 
+     def to_string(self):
+         return "apply-closure/%d" % (len(self.rands),)

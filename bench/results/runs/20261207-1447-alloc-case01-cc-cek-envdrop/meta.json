@@ -1,0 +1,34 @@
+{
+ "id": "20261207-1447-alloc-case01-cc-cek-envdrop",
+ "date": "2026-12-07 14:47",
+ "note": "case01-cc。CEK の should_enter (f47d4e6) に①(最後のオペランドを待つ継続は env を持たない: AppKont, DirectAppKont, MakeEnvKont, ApplyClosureKont, ApplyClosureArgsKont と、それらを最初に作る AppExp/DirectAppExp/MakeEnvExp/ApplyClosureExp) を入れた版。差分は ~/metajit_build_20261207_cek-envdrop2/cont.diff。比較対象は同じ時間帯の alloc-case01-cc-cek-base",
+ "n": 100000,
+ "runs": 3,
+ "impls": [
+  "CEK"
+ ],
+ "examples": [
+  "case01-cc"
+ ],
+ "ex_dir": "test_20261127/lambda-cases",
+ "log_kinds": [
+  "gcnojit",
+  "gcjit",
+  "noopt"
+ ],
+ "pypylog": {
+  "gc": "gc-hardware,gc-set-nursery-size,gc-minor,gc-collect-step,gc-collect-done",
+  "noopt": "jit-tracing,jit-log-noopt,jit-log-opt,jit-summary,jit-backend-counts"
+ },
+ "cpu": "AMD Ryzen 7 7730U with Radeon Graphics (taskset -c 2)",
+ "host": "Linux KAGAJOTAISHIHP 6.6.87.2-microsoft-standard-WSL2 #1 SMP PREEMPT_DYNAMIC Thu Jun  5 18:30:46 UTC 2025 x86_64 x86_64",
+ "bin_dir": "/home/hiyay/metajit_build_20261207_cek-envdrop2",
+ "source_commit": "46bcf9d0357bf7923dae7c75c9fd34ae169a0802",
+ "binaries": {
+  "CEK-jit": "090c4b48aa0695ad78d484fff0e4be58098799a54e2cd747be3535acea102721",
+  "CEK-nojit": "42f9a9cc2de94f8fee0331fdb6264e01fdcb8bc261c10497123bafdac0c7f888"
+ },
+ "examples_sha256": {
+  "case01-cc.scm": "e0cff9a015cf6a3077f81c8fd895d6dfe13ad80f7bcd7d2173829e17b8f24599"
+ }
+}

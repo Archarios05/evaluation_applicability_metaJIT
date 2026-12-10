@@ -1,0 +1,34 @@
+{
+ "id": "20261208-1237-alloc-map-cc-cek-envdrop2",
+ "date": "2026-12-08 12:38",
+ "note": "計測案20261203/map.scm を現状の作業ツリーの CEK (should_enter f47d4e6 + 未コミットの kont_env = envdrop2) で",
+ "n": 100000,
+ "runs": 3,
+ "impls": [
+  "CEK"
+ ],
+ "examples": [
+  "map"
+ ],
+ "ex_dir": "計測案20261203",
+ "log_kinds": [
+  "gcnojit",
+  "gcjit",
+  "noopt"
+ ],
+ "pypylog": {
+  "gc": "gc-hardware,gc-set-nursery-size,gc-minor,gc-collect-step,gc-collect-done",
+  "noopt": "jit-tracing,jit-log-noopt,jit-log-opt,jit-summary,jit-backend-counts"
+ },
+ "cpu": "AMD Ryzen 7 7730U with Radeon Graphics (taskset -c 2)",
+ "host": "Linux KAGAJOTAISHIHP 6.6.87.2-microsoft-standard-WSL2 #1 SMP PREEMPT_DYNAMIC Thu Jun  5 18:30:46 UTC 2025 x86_64 x86_64",
+ "bin_dir": "/home/hiyay/metajit_build_20261207_cek-envdrop2",
+ "source_commit": "46bcf9d0357bf7923dae7c75c9fd34ae169a0802",
+ "binaries": {
+  "CEK-jit": "090c4b48aa0695ad78d484fff0e4be58098799a54e2cd747be3535acea102721",
+  "CEK-nojit": "42f9a9cc2de94f8fee0331fdb6264e01fdcb8bc261c10497123bafdac0c7f888"
+ },
+ "examples_sha256": {
+  "map.scm": "152ad913b1ba6fbdf923807e46928062147888d7d7e7802fb99340ea8d8a56e0"
+ }
+}

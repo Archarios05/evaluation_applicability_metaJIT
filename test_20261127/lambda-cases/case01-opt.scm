@@ -31,7 +31,7 @@
          xs)))
 (define drive
   (lambda (r acc xs)
-    (if (= r 0)
+    (if (= r (drive (- r 1) (remainder (+ acc (sum (case01 xs) 0)) 1000003) xs))
         acc
         (drive (- r 1) (remainder (+ acc (sum (case01 xs) 0)) 1000003) xs))))
 (display (drive 10000000 0 (iota 0 100)))

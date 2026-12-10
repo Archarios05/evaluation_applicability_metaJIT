@@ -15,7 +15,7 @@ from value import SchemeError, UNDEFINED, VectorVal
 from env import Frame, lookup
 from proc import ClosureVal, PrimVal
 from state import EvalState, ContState
-from cont import (IfKont, AppKont, DirectAppKont, SetLocalKont, SetGlobalKont, DefineKont,
+from cont import (kont_env, IfKont, AppKont, DirectAppKont, SetLocalKont, SetGlobalKont, DefineKont,
                   MakeClosureKont, MakeEnvKont, EnvRefKont, ApplyClosureKont)
 
 
@@ -120,7 +120,7 @@ class AppExp(Exp):
         self.rands = rands
 
     def eval_step(self, env, kont):
-        return EvalState(self.rator, env, AppKont(self, [], env, kont))
+        return EvalState(self.rator, env, AppKont(self, [], kont_env(env, -1, self.rands), kont))
 
     def to_string(self):
         return "app/%d" % (len(self.rands),)
@@ -140,7 +140,7 @@ class DirectAppExp(Exp):
     def eval_step(self, env, kont):
         if len(self.rands) == 0:
             return EvalState(self.lam.body, Frame([], None), kont)
-        return EvalState(self.rands[0], env, DirectAppKont(self, [], env, kont))
+        return EvalState(self.rands[0], env, DirectAppKont(self, [], kont_env(env, 0, self.rands), kont))
 
     def to_string(self):
         return "direct-app(%s)/%d" % (self.name, len(self.rands))
@@ -247,7 +247,7 @@ class MakeEnvExp(Exp):
     def eval_step(self, env, kont):
         if len(self.exps) == 0:
             return ContState(VectorVal([]), kont)
-        return EvalState(self.exps[0], env, MakeEnvKont(self, [], env, kont))
+        return EvalState(self.exps[0], env, MakeEnvKont(self, [], kont_env(env, 0, self.exps), kont))
 
     def to_string(self):
         return "make-env/%d" % (len(self.exps),)
@@ -279,7 +279,7 @@ class ApplyClosureExp(Exp):
         self.rands = rands
 
     def eval_step(self, env, kont):
-        return EvalState(self.clos, env, ApplyClosureKont(self, env, kont))
+        return EvalState(self.clos, env, ApplyClosureKont(self, kont_env(env, -1, self.rands), kont))
 
     def to_string(self):
         return "apply-closure/%d" % (len(self.rands),)

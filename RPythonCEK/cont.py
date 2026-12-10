@@ -52,9 +52,17 @@ class IfKont(Kont):
         return "if"
 
 
+def kont_env(env, i, exps):
+    # exps[i] が最後の部分式なら、その評価の間 K に置く継続は値を受け取って適用するだけで環境を読まないので持たせない
+    if i + 1 == len(exps):
+        return None
+    return env
+
+
 class AppKont(Kont):
     # 手続き呼出しの演算子・オペランドを左から右へ評価する途中。
-    # vals はここまでに求めた値 (vals[0] が演算子)
+    # vals はここまでに求めた値 
+    # vals[0] が演算子
     #   <v, (app e* vals ρ κ)>_cont -> <e_i, ρ, (app e* vals§⟨v⟩ ρ κ)>  (残りがある)
     #                                -> vals§⟨v⟩ を適用                (残りがない)
     _immutable_fields_ = ["app", "vals[*]", "env", "kont"]
@@ -71,7 +79,9 @@ class AppKont(Kont):
         rands = self.app.rands
         i = len(vals) - 1
         if i < len(rands):#評価していないオペランドがまだ残っていれば、
-            return EvalState(rands[i], self.env, AppKont(self.app, vals, self.env, self.kont))#次のオペランドの評価
+            return EvalState(rands[i], self.env, AppKont(self.app, vals, kont_env(self.env, i, rands), self.kont))#次のオペランドの評価
+                                                #AppKont(self.app, vals, kont_env(self.env, i, rands)←残りの引数の評価をするための継続
+                                                        
         return vals[0].apply_procedure(vals[1:], self.kont)
 
     def to_string(self):
@@ -95,7 +105,7 @@ class DirectAppKont(Kont):
         rands = self.app.rands
         i = len(vals)
         if i < len(rands):
-            return EvalState(rands[i], self.env, DirectAppKont(self.app, vals, self.env, self.kont))
+            return EvalState(rands[i], self.env, DirectAppKont(self.app, vals, kont_env(self.env, i, rands), self.kont))
         return EvalState(self.app.lam.body, Frame(vals, None), self.kont)
 
     def to_string(self):
@@ -208,7 +218,7 @@ class MakeEnvKont(Kont):
         exps = self.mexp.exps
         i = len(vals)
         if i < len(exps):
-            return EvalState(exps[i], self.env, MakeEnvKont(self.mexp, vals, self.env, self.kont))
+            return EvalState(exps[i], self.env, MakeEnvKont(self.mexp, vals, kont_env(self.env, i, exps), self.kont))
         return ContState(VectorVal(vals), self.kont)
 
     def to_string(self):
@@ -239,7 +249,7 @@ def apply_closure_args(aexp, vals, env, kont):
     i = len(vals) - 2
     rands = aexp.rands
     if i < len(rands):
-        return EvalState(rands[i], env, ApplyClosureArgsKont(aexp, vals, env, kont))
+        return EvalState(rands[i], env, ApplyClosureArgsKont(aexp, vals, kont_env(env, i, rands), kont))
     return vals[0].apply_procedure(vals[1:], kont)
 
 

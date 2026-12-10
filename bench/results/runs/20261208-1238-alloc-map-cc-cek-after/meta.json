@@ -1,0 +1,34 @@
+{
+ "id": "20261208-1238-alloc-map-cc-cek-after",
+ "date": "2026-12-08 12:38",
+ "note": "計測案20261203/map.scm を HEAD コミットの CEK (should_enter after, f47d4e6) で",
+ "n": 100000,
+ "runs": 3,
+ "impls": [
+  "CEK"
+ ],
+ "examples": [
+  "map"
+ ],
+ "ex_dir": "計測案20261203",
+ "log_kinds": [
+  "gcnojit",
+  "gcjit",
+  "noopt"
+ ],
+ "pypylog": {
+  "gc": "gc-hardware,gc-set-nursery-size,gc-minor,gc-collect-step,gc-collect-done",
+  "noopt": "jit-tracing,jit-log-noopt,jit-log-opt,jit-summary,jit-backend-counts"
+ },
+ "cpu": "AMD Ryzen 7 7730U with Radeon Graphics (taskset -c 2)",
+ "host": "Linux KAGAJOTAISHIHP 6.6.87.2-microsoft-standard-WSL2 #1 SMP PREEMPT_DYNAMIC Thu Jun  5 18:30:46 UTC 2025 x86_64 x86_64",
+ "bin_dir": "/home/hiyay/metajit_should_enter/after",
+ "source_commit": null,
+ "binaries": {
+  "CEK-jit": "8d996efd41166af525d4cadd41460a276582c7b1c1f60c640b19002b20d4d32c",
+  "CEK-nojit": "d5df0eac44704e3c8cd996eb357b878d0a28da56b517b8c73a4d0f128b72a396"
+ },
+ "examples_sha256": {
+  "map.scm": "152ad913b1ba6fbdf923807e46928062147888d7d7e7802fb99340ea8d8a56e0"
+ }
+}

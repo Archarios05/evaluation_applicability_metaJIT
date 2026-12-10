@@ -1,0 +1,37 @@
+{
+ "id": "20261208-1237-alloc-map-cc-cps-3imp-direct",
+ "date": "2026-12-08 12:37",
+ "note": "計測案20261203/map.scm を現状の CPS・3imp (metajit_build_20261206_direct, 作業ツリーと同じソース) で。条件は 20261203-1816-alloc-map-cc と同じ",
+ "n": 100000,
+ "runs": 3,
+ "impls": [
+  "CPS",
+  "3imp"
+ ],
+ "examples": [
+  "map"
+ ],
+ "ex_dir": "計測案20261203",
+ "log_kinds": [
+  "gcnojit",
+  "gcjit",
+  "noopt"
+ ],
+ "pypylog": {
+  "gc": "gc-hardware,gc-set-nursery-size,gc-minor,gc-collect-step,gc-collect-done",
+  "noopt": "jit-tracing,jit-log-noopt,jit-log-opt,jit-summary,jit-backend-counts"
+ },
+ "cpu": "AMD Ryzen 7 7730U with Radeon Graphics (taskset -c 2)",
+ "host": "Linux KAGAJOTAISHIHP 6.6.87.2-microsoft-standard-WSL2 #1 SMP PREEMPT_DYNAMIC Thu Jun  5 18:30:46 UTC 2025 x86_64 x86_64",
+ "bin_dir": "/home/hiyay/metajit_build_20261206_direct",
+ "source_commit": "9aca36d09941ea2ec5a7505cf0adfa092f4767c5\n M RPythonCEK/README.md\n M RPythonCEK/cont.py\n M RPythonCEK/convert.py\n M RPythonCEK/exp.py\n M RPythonCEK/smoke_test.py\n M RPython_3imp/README.md\n M RPython_3imp/codegen.py\n M RPython_3imp/opcodes.py\n M RPython_3imp/smoke_test.py\n M RPython_3imp/vm.py\n M RPython_3imp_vable/README.md\n M RPython_3imp_vable/codegen.py\n M RPython_3imp_vable/opcodes.py\n M RPython_3imp_vable/smoke_test.py\n M RPython_3imp_vable/vm.py\n M continuation_passing_interpreter/README.md\n M continuation_passing_interpreter/cont.py\n M continuation_passing_interpreter/convert.py\n M continuation_passing_interpreter/exp.py\n M continuation_passing_interpreter/smoke_test.py\n M s-reader/README.md\n M s-reader/smoke_test.py\n M s-reader/syntax.py\n M sotsuron_scheme/specification.md\n M やること20261203.md",
+ "binaries": {
+  "3imp-jit": "d111518f6d407306218e441d8fffb51d6beab7a5dd98eeed452ce085ef6dd951",
+  "3imp-nojit": "b54698de504e57b41fbf015e7e1edd7b833456aa02ce6f89a391341461804ca6",
+  "CPS-jit": "8cd86f512cfd97fbb8d0df9836eca7acbdaa7bae0fe208fe5c6f88228eac92b9",
+  "CPS-nojit": "e597d8f44798baef0c8cd1e46d16934be23ab97117c62d07a9fcb18cd2e06ffd"
+ },
+ "examples_sha256": {
+  "map.scm": "152ad913b1ba6fbdf923807e46928062147888d7d7e7802fb99340ea8d8a56e0"
+ }
+}
